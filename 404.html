@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bg" class="h-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Страницата не е намерена | Corté Studio</title>
+<meta name="description" content="Тази страница е преместена или никога не е съществувала. Върни се в начална страница или запази час.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/corte-logo.png" type="image/png">
+<!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
+     loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="interior.css">
+<link rel="stylesheet" href="prose.css">
+
+<!-- ==========================================================================
+     404 SHELL. Six elements in one centred column, and nothing else.
+
+     Three deliberate divergences from the source, each recorded so the next
+     reader does not "fix" them back:
+
+     1. THE SOURCE HAS NO HEADER, NO FOOTER AND NO MENU. Both are restored
+        here, because INTERIOR-CONTRACT.md section 4 lists the 404 as a
+        header-yes / footer-yes route, and because the teardown itself files
+        the original's choice as a defect: a visitor who lands on the source's
+        404 has exactly two links and no navigation at all. The consequence is
+        that the document is no longer exactly one viewport tall; the .nf
+        block still owns 100vh on its own and the footer follows it in flow,
+        as on every other interior route.
+
+     2. TITLE IS 404-SPECIFIC. The source falls back to the site default,
+        which makes every 404 report as the home page in analytics. Fixed,
+        and noindex added.
+
+     3. THE CTA POLARITY INVERSION IS PRESERVED, BUT WITHOUT RED. The source
+        is the one page where Book Now is not the solid pill: Home is solid,
+        Book Now is the outline. That reading is right, a 404 should point you
+        home first. Under the Corté ration, red means the one primary action
+        in a view, and a recovery link back to the home page is not it. So
+        Home takes .pill--solid, the chrome fill, and Book Now takes
+        .pill--outline. The inversion survives, no red is spent on the body,
+        and the page's whole red budget stays with the fixed progress bar and
+        the footer wordmark.
+
+     No new JavaScript, no GSAP, no imagery, no icons.
+     ========================================================================== -->
+</head>
+<body>
+
+<!-- 0.7 route transition curtain -->
+<div class="route-curtain" aria-hidden="true"></div>
+
+<div class="route-content">
+  <div class="ishell">
+
+  <!-- ======================================================================
+       INTERIOR HEADER. See INTERIOR-CONTRACT.md section 4. The back button
+       falls back to index.html, which is the only sensible target from a
+       route that does not exist.
+       ====================================================================== -->
+  <header class="ihead">
+    <div class="ihead__left">
+      <button type="button" class="ihead__btn" aria-label="Назад" data-ihead-back="index.html">
+        <svg class="ico ico--20"><use href="#i-arrow-left"/></svg>
+      </button>
+      <a href="index.html" class="ihead__logo" aria-label="Начална страница">
+        <img src="assets/corte-logo.png" width="44" height="44" alt="">
+      </a>
+    </div>
+    <div class="ihead__right">
+      <div class="langswitch" aria-label="Език / Language">
+        <button type="button" class="langswitch__btn is-active" aria-current="true">BG</button>
+        <button type="button" class="langswitch__btn">EN</button>
+      </div>
+      <button type="button" class="burger burger--sm" aria-label="Меню" aria-expanded="false" aria-controls="menu-overlay" data-menu-open>
+        <span class="burger__bars"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="imain">
+
+    <!-- ==================================================================
+         N1 THE SHELL. Static. No entrance, no reveal, no data-cursor.
+         The 404 glyph is 22vw below 640px and a flat 160px above it,
+         which is the one display size in the build that stops scaling
+         instead of clamping. Reproduced, not corrected.
+         ================================================================== -->
+    <section class="nf">
+      <p class="nf__eyebrow">Нещо не е наред</p>
+      <h1 class="nf__code">404</h1>
+      <p class="nf__body">Страницата, която търсиш, може да е преместена или никога да не е съществувала.</p>
+      <div class="nf__row">
+        <a href="index.html" class="pill pill--solid">Начало</a>
+        <a href="randevu.html" class="pill pill--outline">Запази час</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot foot--flow">
+    <div class="foot__inner">
+      <div class="foot__grid">
+        <nav class="foot__nav">
+          <h3 class="foot__h3">Разгледай</h3>
+          <ul class="foot__links">
+            <li><a href="hakkimizda.html">За нас</a></li>
+            <li><a href="hakkimizda.html#ekibimiz">Екипът</a></li>
+            <li><a href="portfoy.html">Портфолио</a></li>
+            <li><a href="index.html#yorumlar">Отзиви</a></li>
+            <li><a href="index.html#sss">Въпроси</a></li>
+            <li><a href="randevu.html">Запази час</a></li>
+            <li><a href="randevu-sorgula.html">Провери часа си</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="foot__h3">Контакти</h3>
+          <!-- placeholders pending the client's real details -->
+          <ul class="foot__contact">
+            <li>ул. „Рафаил Попов“ 20, 9703 Шумен</li>
+            <li>Пон до Пет 10:00-19:00 · Съб 10:00-16:00 · Нед почивен</li>
+            <li><a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot__h3">Последвай ни</h3>
+          <div class="foot__socials">
+            <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico"><use href="#i-message-circle"/></svg></a>
+            <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+            <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico"><use href="#i-phone"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot__bottom">
+        <p class="foot__copy">© 2026 Corté Studio</p>
+        <p class="foot__rights">Шумен. Всички права запазени.</p>
+      </div>
+      <p class="foot__credit">Дизайн от <a href="#" data-inert aria-label="Кредит за дизайна, запазено място до получаване на данните">Агенцията предстои</a></p>
+    </div>
+
+    <div class="foot__markwrap" aria-hidden="true">
+      <span class="foot__mark">CORT<span class="wordmark__accent">É</span></span>
+    </div>
+  </footer>
+
+  </div><!-- /.ishell -->
+</div><!-- /.route-content -->
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="film-grain" aria-hidden="true"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__bubble" id="cursor-bubble"><span id="cursor-label"></span></div>
+  <div class="cursor__ring" id="cursor-ring"></div>
+  <div class="cursor__dot" id="cursor-dot"></div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<button type="button" class="totop" id="totop" tabindex="-1" aria-hidden="true"></button>
+
+<div class="menuov" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="menuov__top">
+    <span class="menuov__mark" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
+    <button type="button" class="menuov__close" aria-label="Затвори" data-menu-close><span></span><span></span></button>
+  </div>
+  <div class="menuov__grid">
+    <div class="menuov__left">
+      <ul class="menuov__links">
+        <li class="menuov__stagger"><a href="hakkimizda.html" data-menu-img="assets/barber-01.jpg" data-menu-link>За нас</a></li>
+        <li class="menuov__stagger"><a href="portfoy.html" data-menu-img="assets/barber-02.jpg" data-menu-link>Портфолио</a></li>
+      </ul>
+      <div class="menuov__stagger menuov__bookwrap">
+        <a href="randevu.html" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
+      </div>
+    </div>
+    <div class="menuov__divider" aria-hidden="true"></div>
+    <div class="menuov__right menuov__stagger">
+      <div class="menuov__panel corte-photo">
+        <img id="menu-img" src="assets/barber-01.jpg" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+  <div class="menuov__foot menuov__stagger">
+    <nav class="menuov__small">
+      <a href="index.html" data-menu-link>Начало</a><span>·</span>
+      <a href="hakkimizda.html#ekibimiz" data-menu-link>Екипът</a><span>·</span>
+      <a href="index.html#yorumlar" data-menu-link>Отзиви</a><span>·</span>
+      <a href="index.html#sss" data-menu-link>Въпроси</a><span>·</span>
+      <a href="index.html#iletisim" data-menu-link>Контакти</a>
+    </nav>
+    <!-- placeholders pending the client's real details -->
+    <div class="menuov__contact">
+      <a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a>
+      <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram">@cortethename</a>
+    </div>
+    <div class="menuov__socials">
+      <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
+      <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--14"><use href="#i-instagram"/></svg></a>
+      <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico ico--14"><use href="#i-phone"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Required stub, see INTERIOR-CONTRACT.md section 3. Do not add gsap here. -->
+<div class="intro" id="intro" aria-hidden="true"></div>
+
+<script src="assets/lenis.min.js"></script>
+<script src="script.js"></script>
+<script src="interior.js"></script>
+</body>
+</html>

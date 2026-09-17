@@ -1,0 +1,190 @@
+/* ==========================================================================
+   CORTÉ STUDIO / PROSE + 404
+   Additive layer for the two document-shaped routes: the privacy notice
+   (gizlilik.html) and the 404 shell (404.html).
+
+   Loads AFTER styles.css and interior.css and overrides neither. Every
+   value here is either a Corté token or a geometry taken from the page
+   teardowns in specs/.
+
+   Nothing in this file belongs in interior.css: these are the only two
+   routes that use it.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   L1  LEGAL SHELL
+   `main` padding 144/24/96 at 390 and 192/48/96 at md, matching the source's
+   pt-36 px-6 pb-24 / md:pt-48 md:px-12. The header floats, so the 144px of
+   top padding is what keeps the H1 clear of it.
+   -------------------------------------------------------------------------- */
+.legal { background: var(--corte-ground); padding: 144px 24px 96px; }
+@media (min-width: 768px) { .legal { padding: 192px 48px 96px; } }
+
+/* The measure. The source ran 768px at 14px, about 105 characters, which is
+   long for continuous legal prose. 680px at 15px lands near 88, so the
+   column is narrowed on purpose and the change is recorded here. */
+.legal__col { margin: 0 auto; max-width: 680px; }
+
+.legal__title {
+  margin: 0;
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(32px, 6vw, 64px); line-height: 1;
+  letter-spacing: var(--corte-track-display);
+  text-transform: uppercase;
+  color: var(--corte-text);
+}
+
+/* Serif italic standfirst. 15px, no tracking: the source's own new variant. */
+.legal__sub {
+  margin: 16px 0 0;
+  font-family: var(--corte-font-display);
+  font-style: italic; font-weight: var(--corte-weight-regular);
+  font-size: 15px; line-height: 1.5; letter-spacing: 0;
+  color: var(--corte-text-secondary);
+}
+
+/* The placeholder flag. Mono, so it reads as build metadata rather than as
+   part of the notice. Deliberately the first thing under the standfirst. */
+.legal__flag {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin: 24px 0 0; padding: 0 0 0 14px;
+  border-left: 2px solid var(--corte-line);
+  font-family: var(--corte-font-mono);
+  font-weight: var(--corte-weight-regular);
+  font-size: 11px; line-height: 1.6; letter-spacing: .04em;
+  color: var(--corte-text-muted);
+}
+.legal__flag b {
+  font-weight: var(--corte-weight-bold);
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--corte-text-secondary);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   L2  CLAUSE STACK
+   `<section>` here is a document division, not a page section, so it must
+   inherit none of .isec's padding. 40px between clauses, 12px between a
+   heading and its first paragraph.
+   -------------------------------------------------------------------------- */
+.legal__body { margin-top: 48px; }
+.legal__body > section + section { margin-top: 40px; }
+
+.legal__h2 {
+  margin: 0 0 12px;
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-bold);
+  font-stretch: var(--corte-width-tight);
+  font-size: 16px; line-height: 24px;
+  letter-spacing: .06em; text-transform: uppercase;
+  color: var(--corte-text);
+}
+
+/* Plain sentence case at weight 400. The house small-body style is 300,
+   uppercase and tracked, which is unreadable at legal-notice length. */
+.legal__body p {
+  margin: 0;
+  font-family: var(--corte-font-body);
+  font-weight: var(--corte-weight-regular);
+  font-size: 15px; line-height: 1.7; letter-spacing: 0;
+  color: var(--corte-text-secondary);
+}
+.legal__body p + p { margin-top: 14px; }
+
+/* The only emphasis in the build. Weight plus a lift to the full text ramp,
+   because Instrument Sans at 700 alone is a thin signal on this ground. */
+.legal__body b {
+  font-weight: var(--corte-weight-semibold);
+  color: var(--corte-text);
+}
+
+/* The contact block: lines separated by <br> inside one paragraph. */
+.legal__meta {
+  font-family: var(--corte-font-mono) !important;
+  font-size: 12.5px !important; line-height: 2 !important;
+  color: var(--corte-text-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   L3  BOXED NOTE
+   The only panel on the page. Restates the placeholder status at the foot
+   of the notice so it cannot be missed by a reader who scrolled past L1.
+   -------------------------------------------------------------------------- */
+.legal__note {
+  margin-top: 40px;
+  border: var(--corte-border);
+  border-radius: var(--corte-radius-md);
+  background: rgba(28, 24, 22, .55);
+  padding: 16px 18px;
+}
+.legal__note p {
+  font-size: 12.5px; line-height: 1.6;
+  color: var(--corte-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   L4  BACK LINK
+   Literal arrow glyph in the text node, mirroring the source. Not an icon.
+   -------------------------------------------------------------------------- */
+.legal__back { margin-top: 48px; }
+.legal__back a {
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-semibold);
+  font-size: 14px; line-height: 20px;
+  letter-spacing: var(--corte-track-label);
+  text-transform: uppercase;
+  color: var(--corte-text-secondary);
+  transition: color 400ms var(--corte-ease-blade);
+}
+.legal__back a:hover { color: var(--corte-text); }
+
+/* --------------------------------------------------------------------------
+   N1  404 SHELL
+   One centred column filling the viewport. The interior header floats over
+   it and the footer follows in flow, so this block owns exactly 100vh.
+   -------------------------------------------------------------------------- */
+.nf {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 100vh; padding: 0 24px;
+  background: var(--corte-ground); text-align: center;
+}
+
+.nf__eyebrow {
+  margin: 0;
+  font-family: var(--corte-font-display);
+  font-style: italic; font-weight: var(--corte-weight-regular);
+  font-size: 16px; line-height: 24px; letter-spacing: 0;
+  color: var(--corte-text-secondary);
+}
+
+/* 22vw below 640, then a flat 160px. The source stops scaling at sm rather
+   than clamping; that is reproduced, not fixed. */
+.nf__code {
+  margin: 12px 0 0;
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: 22vw; line-height: 1;
+  letter-spacing: var(--corte-track-hero);
+  text-transform: uppercase;
+  color: var(--corte-text);
+}
+@media (min-width: 640px) { .nf__code { font-size: 160px; } }
+
+.nf__body {
+  margin: 16px 0 0; max-width: 384px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 12px; line-height: 1.7; letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--corte-text-secondary);
+}
+@media (min-width: 640px) { .nf__body { font-size: 13px; } }
+
+.nf__row {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 12px; margin-top: 40px;
+}
+@media (min-width: 640px) { .nf__row { flex-direction: row; } }

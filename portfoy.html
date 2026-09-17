@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bg" class="h-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Портфолио | Corté Studio</title>
+<meta name="description" content="Портфолиото на Corté Studio: класически подстрижки, модерни преходи и оформени бради, направени от майстори.">
+<link rel="icon" href="assets/corte-logo.png" type="image/png">
+<!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
+     loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="interior.css">
+<!-- JSON-LD stripped, not reskinned. See INTERIOR-CONTRACT.md section 8. -->
+</head>
+<body>
+
+<div class="route-curtain" aria-hidden="true"></div>
+
+<div class="route-content">
+  <div class="ishell">
+
+  <header class="ihead">
+    <div class="ihead__left">
+      <button type="button" class="ihead__btn" aria-label="Назад" data-ihead-back="index.html">
+        <svg class="ico ico--20"><use href="#i-arrow-left"/></svg>
+      </button>
+      <a href="index.html" class="ihead__logo" aria-label="Начална страница">
+        <img src="assets/corte-logo.png" width="44" height="44" alt="">
+      </a>
+    </div>
+    <div class="ihead__right">
+      <div class="langswitch" aria-label="Език / Language">
+        <button type="button" class="langswitch__btn is-active" aria-current="true">BG</button>
+        <button type="button" class="langswitch__btn">EN</button>
+      </div>
+      <button type="button" class="burger burger--sm" aria-label="Меню" aria-expanded="false" aria-controls="menu-overlay" data-menu-open>
+        <span class="burger__bars"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="imain">
+
+    <!-- ==================================================================
+         P1 TYPOGRAPHIC HERO (pattern P2). 24px gutter at every width, which
+         is what separates this hero from the Careers and Franchise ones.
+         The source lets tracking-tight resolve against the parent's 16px,
+         so both lines ship at -0.4px. That is corrected here: each line
+         tracks against its own size. Deliberate, documented, not drift.
+         ================================================================== -->
+    <section class="thero">
+      <h1 class="thero__h1">
+        <span class="thero__l1">Витрина на стила:</span>
+        <span class="thero__l2">Портфолио</span>
+      </h1>
+      <p class="thero__lead">От класически стилове до модерни тенденции, разгледай галерията ни от майсторски изпълнени подстрижки.</p>
+    </section>
+
+    <!-- P2 the arch rule. The one rounded-arch motif in the build. -->
+    <div class="parch" aria-hidden="true"></div>
+
+    <!-- ==================================================================
+         P3a DESKTOP GALLERY. Three columns, items-start, heights
+         560 / 380 / 470 / 470. The ragged bottom edge and the two empty
+         cells in row 2 are the composition, not a bug.
+
+         ALL FOUR SOURCE ASSETS ARE UNUSABLE. They are finished poster
+         composites with the original wordmark, its emblem and the names of
+         identifiable people set at display size across the frame; no crop
+         survives. Each slot is held by a ground-ramp plate at the exact
+         tile geometry, varied a/c/d/b so the grid does not read as one
+         grey slab. Replace with commissioned photography, never with an
+         upscale of something smaller.
+         ================================================================== -->
+    <section class="pgridwrap">
+      <div class="pgrid">
+        <div>
+          <span class="pnum">(01)</span>
+          <!-- slot 01: 426x560 at 1440. plate stands in for unusable source -->
+          <button type="button" class="ptile ptile--a" data-cursor="Виж" data-cursor-invert="true"
+                  data-lightbox-item data-lb-caption="Мирена Валдис" aria-label="Виж, Мирена Валдис">
+            <span class="plate plate--a" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 01</span></span>
+            </span>
+            <span class="ptile__tint" aria-hidden="true"></span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Мирена Валдис</div>
+        </div>
+
+        <div>
+          <span class="pnum">(02)</span>
+          <!-- slot 02: 426x380 at 1440 -->
+          <button type="button" class="ptile ptile--b" data-cursor="Виж" data-cursor-invert="true"
+                  data-lightbox-item data-lb-caption="Corté Studio" aria-label="Виж, Corté Studio">
+            <span class="plate plate--c" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър на студиото 02</span></span>
+            </span>
+            <span class="ptile__tint" aria-hidden="true"></span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Corté Studio</div>
+        </div>
+
+        <div>
+          <span class="pnum">(03)</span>
+          <!-- slot 03: 426x470 at 1440 -->
+          <button type="button" class="ptile ptile--c" data-cursor="Виж" data-cursor-invert="true"
+                  data-lightbox-item data-lb-caption="Кадем Брион" aria-label="Виж, Кадем Брион">
+            <span class="plate plate--d" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 03</span></span>
+            </span>
+            <span class="ptile__tint" aria-hidden="true"></span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Кадем Брион</div>
+        </div>
+
+        <div>
+          <span class="pnum">(04)</span>
+          <!-- slot 04: 426x470 at 1440 -->
+          <button type="button" class="ptile ptile--c" data-cursor="Виж" data-cursor-invert="true"
+                  data-lightbox-item data-lb-caption="Андерс Мускана" aria-label="Виж, Андерс Мускана">
+            <span class="plate plate--b" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 04</span></span>
+            </span>
+            <span class="ptile__tint" aria-hidden="true"></span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Андерс Мускана</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         P3b MOBILE GALLERY. A separate tree, as the source has it: no hover
+         chrome, no data-cursor, and alternating 3:4 / 4:5 aspects instead of
+         fixed heights. The source labels this tree {01}..{04} while the
+         desktop tree uses (01)..(04); that inconsistency is normalised to
+         parentheses here. Deliberate.
+         ================================================================== -->
+    <section class="plistwrap">
+      <div class="plist">
+        <div>
+          <span class="pnum">(01)</span>
+          <button type="button" class="plist__tile plist__tile--34"
+                  data-lightbox-item data-lb-caption="Мирена Валдис" aria-label="Виж, Мирена Валдис">
+            <span class="plate plate--a" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 01</span></span>
+            </span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Мирена Валдис</div>
+        </div>
+        <div>
+          <span class="pnum">(02)</span>
+          <button type="button" class="plist__tile plist__tile--45"
+                  data-lightbox-item data-lb-caption="Corté Studio" aria-label="Виж, Corté Studio">
+            <span class="plate plate--c" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър на студиото 02</span></span>
+            </span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Corté Studio</div>
+        </div>
+        <div>
+          <span class="pnum">(03)</span>
+          <button type="button" class="plist__tile plist__tile--34"
+                  data-lightbox-item data-lb-caption="Кадем Брион" aria-label="Виж, Кадем Брион">
+            <span class="plate plate--d" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 03</span></span>
+            </span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Кадем Брион</div>
+        </div>
+        <div>
+          <span class="pnum">(04)</span>
+          <button type="button" class="plist__tile plist__tile--45"
+                  data-lightbox-item data-lb-caption="Андерс Мускана" aria-label="Виж, Андерс Мускана">
+            <span class="plate plate--b" aria-hidden="true">
+              <span class="plate__note"><b>Фотографията предстои</b><span class="plate__rule"></span><span>Кадър от сесия 04</span></span>
+            </span>
+          </button>
+          <div class="pcap"><span class="pcap__k">Стил:</span> Андерс Мускана</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         P4 CLOSING CTA (pattern P5). No lead, no secondary link.
+         The source uses chevron-right on this pill and arrow-right on the
+         About one; standardised on arrow-right across the build.
+         ================================================================== -->
+    <section class="ctaband">
+      <div class="ctaband__inner">
+        <h2 class="ctaband__title">Нека следващата е твоя</h2>
+        <div class="ctaband__row">
+          <a href="randevu.html" class="pill pill--primary" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot foot--flow">
+    <div class="foot__inner">
+      <div class="foot__grid">
+        <nav class="foot__nav">
+          <h3 class="foot__h3">Разгледай</h3>
+          <ul class="foot__links">
+            <li><a href="hakkimizda.html">За нас</a></li>
+            <li><a href="hakkimizda.html#ekibimiz">Екипът</a></li>
+            <li><a href="portfoy.html">Портфолио</a></li>
+            <li><a href="index.html#yorumlar">Отзиви</a></li>
+            <li><a href="index.html#sss">Въпроси</a></li>
+            <li><a href="randevu.html">Запази час</a></li>
+            <li><a href="randevu-sorgula.html">Провери часа си</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="foot__h3">Контакти</h3>
+          <!-- placeholders pending the client's real details -->
+          <ul class="foot__contact">
+            <li>ул. „Рафаил Попов“ 20, 9703 Шумен</li>
+            <li>Пон до Пет 10:00-19:00 · Съб 10:00-16:00 · Нед почивен</li>
+            <li><a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="foot__h3">Последвай ни</h3>
+          <div class="foot__socials">
+            <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico"><use href="#i-message-circle"/></svg></a>
+            <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+            <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico"><use href="#i-phone"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot__bottom">
+        <p class="foot__copy">© 2026 Corté Studio</p>
+        <p class="foot__rights">Шумен. Всички права запазени.</p>
+      </div>
+      <p class="foot__credit">Дизайн от <a href="#" data-inert aria-label="Кредит за дизайна, запазено място до получаване на данните">Агенцията предстои</a></p>
+    </div>
+
+    <div class="foot__markwrap" aria-hidden="true">
+      <span class="foot__mark">CORT<span class="wordmark__accent">É</span></span>
+    </div>
+  </footer>
+
+  </div><!-- /.ishell -->
+</div><!-- /.route-content -->
+
+<!-- P3c LIGHTBOX. Driven by interior.js. -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Преглед на портфолиото" hidden>
+  <button type="button" class="lightbox__close" data-lightbox-close aria-label="Затвори">
+    <svg class="ico ico--20"><use href="#i-x"/></svg>
+  </button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Назад">
+    <svg class="ico ico--20"><use href="#i-chevron-left"/></svg>
+  </button>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Напред">
+    <svg class="ico ico--20"><use href="#i-chevron-right"/></svg>
+  </button>
+  <div class="lightbox__inner">
+    <div class="lightbox__frame" data-lightbox-frame></div>
+    <p class="lightbox__cap" data-lightbox-cap></p>
+  </div>
+</div>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="film-grain" aria-hidden="true"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor__bubble" id="cursor-bubble"><span id="cursor-label"></span></div>
+  <div class="cursor__ring" id="cursor-ring"></div>
+  <div class="cursor__dot" id="cursor-dot"></div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<button type="button" class="totop" id="totop" tabindex="-1" aria-hidden="true"></button>
+
+<div class="menuov" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+  <div class="menuov__top">
+    <span class="menuov__mark" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
+    <button type="button" class="menuov__close" aria-label="Затвори" data-menu-close><span></span><span></span></button>
+  </div>
+  <div class="menuov__grid">
+    <div class="menuov__left">
+      <ul class="menuov__links">
+        <li class="menuov__stagger"><a href="hakkimizda.html" data-menu-img="assets/barber-01.jpg" data-menu-link>За нас</a></li>
+        <li class="menuov__stagger"><a href="portfoy.html" data-menu-img="assets/barber-02.jpg" data-menu-link>Портфолио</a></li>
+      </ul>
+      <div class="menuov__stagger menuov__bookwrap">
+        <a href="randevu.html" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
+      </div>
+    </div>
+    <div class="menuov__divider" aria-hidden="true"></div>
+    <div class="menuov__right menuov__stagger">
+      <div class="menuov__panel corte-photo">
+        <img id="menu-img" src="assets/barber-01.jpg" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+  <div class="menuov__foot menuov__stagger">
+    <nav class="menuov__small">
+      <a href="index.html" data-menu-link>Начало</a><span>·</span>
+      <a href="hakkimizda.html#ekibimiz" data-menu-link>Екипът</a><span>·</span>
+      <a href="index.html#yorumlar" data-menu-link>Отзиви</a><span>·</span>
+      <a href="index.html#sss" data-menu-link>Въпроси</a><span>·</span>
+      <a href="index.html#iletisim" data-menu-link>Контакти</a>
+    </nav>
+    <!-- placeholders pending the client's real details -->
+    <div class="menuov__contact">
+      <a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a>
+      <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram">@cortethename</a>
+    </div>
+    <div class="menuov__socials">
+      <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
+      <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--14"><use href="#i-instagram"/></svg></a>
+      <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico ico--14"><use href="#i-phone"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<!-- Required stub, see INTERIOR-CONTRACT.md section 3. Do not add gsap here. -->
+<div class="intro" id="intro" aria-hidden="true"></div>
+
+<script src="assets/lenis.min.js"></script>
+<script src="script.js"></script>
+<script src="interior.js"></script>
+</body>
+</html>

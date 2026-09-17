@@ -1,0 +1,246 @@
+/* ==========================================================================
+   CORTÉ STUDIO / APPLICATION FORM COMPONENT
+   Loaded AFTER styles.css and interior.css, on the two form routes only:
+   kariyer.html (Careers) and franchise.html (Franchise).
+
+   Scope. This file holds ONLY what INTERIOR-CONTRACT.md does not already
+   provide. Nothing here redefines a contract class. In particular:
+
+     - .thero / .thero--wide / .eyebrow           come from interior.css
+     - .cellgrid--open / .cell--rule / .cell__*   come from interior.css
+     - .pill / .pill--primary / .ico / .spin      come from styles.css
+     - .consent-check / .form__honeypot           come from styles.css
+     - the whole shell, header, footer, overlay   come from interior.css
+
+   Colour. Every value resolves to a brand/tokens.css variable. No new hues.
+
+   Two deliberate remaps away from the source's Tailwind geometry, both
+   required by brand/tokens.css section 7 ("the brand is hard, square is the
+   default, anything above 6px is off brand except the deliberate pill"):
+
+     source rounded-2xl (16px) card  -> --corte-radius-md  (6px)
+     source rounded-lg    (8px) input -> --corte-radius-xs  (2px)
+
+   The 46px control height, the 20px field gap, the 341px two-up columns and
+   the 12px/16px control padding are all kept from the source measurement.
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   P2 HERO, two additions.
+
+   interior.css ships .thero for Portfolio, whose H1 is two spans at two
+   sizes and whose lead is small uppercase body copy. Careers and Franchise
+   share the same section shell but take a single-span H1 and a display-serif
+   italic lead (the same lead role as the .ihero pages). Both are additive
+   modifiers; .thero itself is untouched.
+   -------------------------------------------------------------------------- */
+
+/* single-line H1. Sits in place of .thero__l1 + .thero__l2. */
+.thero__solo {
+  display: block;
+  margin-top: 20px;
+  font-size: clamp(46px, 11vw, 140px);
+  line-height: .9;
+}
+
+/* display-serif italic lead. Matches .ihero__lead's role at the P2 scale. */
+.thero__lead--serif {
+  font-family: var(--corte-font-display);
+  font-style: italic;
+  font-weight: var(--corte-weight-regular);
+  font-size: 18px;
+  line-height: 1.625;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) {
+  .thero__lead--serif { font-size: 24px; line-height: 1.625; }
+}
+
+
+/* --------------------------------------------------------------------------
+   BENEFITS SECTION.
+
+   The open cell grid itself is interior.css's .cellgrid--open. What is new
+   here is the section that holds it, which differs from .isec twice:
+     - it is 1024px wide, not 1152px  (source max-w-5xl, not max-w-6xl)
+     - it is 96/112px tall, not 96/128 (source py-24 md:py-28)
+   and it carries NO section head, so the grid loses its 64px top margin.
+
+   It must never take .isec--rule: .cell--rule already draws the row's top
+   hairline and a section rule would draw double above the first row.
+   -------------------------------------------------------------------------- */
+.bensec { background: var(--corte-ground); padding: 96px 24px; }
+@media (min-width: 768px) { .bensec { padding: 112px 48px; } }
+
+.bensec__inner { margin: 0 auto; max-width: 1024px; }
+.bensec .cellgrid--open { margin-top: 0; }
+
+
+/* --------------------------------------------------------------------------
+   APPLICATION SECTION shell.
+   -------------------------------------------------------------------------- */
+.appsec {
+  border-top: var(--corte-border);
+  background: var(--corte-ground);
+  padding: 96px 24px;
+}
+@media (min-width: 768px) { .appsec { padding: 128px 48px; } }
+
+.appsec__inner { margin: 0 auto; max-width: 768px; }
+
+.appsec__head { margin-bottom: 40px; text-align: center; }
+
+.appsec__h2 {
+  margin-top: 16px;
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: .98;
+  letter-spacing: var(--corte-track-display);
+  text-transform: uppercase;
+  color: var(--corte-text);
+}
+
+.appsec__lead {
+  margin: 16px auto 0;
+  max-width: 448px;
+  font-family: var(--corte-font-body);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.625;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--corte-text-secondary);
+}
+
+
+/* --------------------------------------------------------------------------
+   THE FORM CARD.
+   -------------------------------------------------------------------------- */
+.appform {
+  position: relative;              /* the honeypot is absolutely positioned */
+  border-radius: var(--corte-radius-md);
+  border: 1px solid var(--corte-line);
+  background: var(--corte-raised);
+  padding: 24px;
+}
+@media (min-width: 768px) { .appform { padding: 32px; } }
+
+/* Field grid: one column below 640, two 341px columns above, 20px gap.
+   Careers puts six fields in here, Franchise five. The fifth sits alone in
+   its row on purpose; do not span it. */
+.appform__grid { display: grid; gap: 20px; }
+@media (min-width: 640px) { .appform__grid { grid-template-columns: 1fr 1fr; } }
+
+/* the two full-width fields that follow the grid */
+.appform__wide { display: block; margin-top: 20px; }
+
+
+/* --------------------------------------------------------------------------
+   BOXED CONTROL FAMILY.
+
+   Note this is NOT styles.css's .form__input, which is the landing contact
+   form's bottom-rule control. The two families coexist on the site.
+   -------------------------------------------------------------------------- */
+.fbox { display: block; }
+
+.fbox__label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--corte-font-heading);
+  font-weight: var(--corte-weight-semibold);
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--corte-text-muted);
+}
+
+/* The boxed input family itself lives in interior.css, which both this sheet
+   and randevu.css load under. Only the radius is this page's own: 2px, so
+   the fields sit square against the application form's own boxed shell. */
+.finput { border-radius: var(--corte-radius-xs); }
+
+.fselect {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  /* room for the caret, drawn below */
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2384837F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+/* Load-bearing on Windows and Linux: without an explicit option background
+   the native dropdown renders light-on-light against a dark control. */
+.fselect option { background: var(--corte-elevated); color: var(--corte-text); }
+
+.ftextarea { resize: none; display: block; }
+
+
+/* --------------------------------------------------------------------------
+   CONSENT ROW and SUBMIT.
+   .form__consent, .form__consent-text, .form__link, .consent-check and
+   .form__honeypot all come from styles.css unchanged.
+   -------------------------------------------------------------------------- */
+.appform__consent { margin-top: 24px; cursor: pointer; }
+
+.appform__submit { margin-top: 28px; }
+
+/* The source nudges this arrow 4px; the booking pills nudge 6px. Two values
+   on one site, so the smaller one is a modifier rather than a global change. */
+.pill--nudge:hover .ico { transform: translateX(4px); }
+.pill[disabled] { cursor: default; }
+
+/* The submit pill carries both its arrow and its spinner from first paint so
+   the pending swap never re-injects a <use> after interior.js has resolved
+   the sprite. Belt and braces over the UA [hidden] rule. */
+.pill .ico[hidden] { display: none; }
+
+
+/* --------------------------------------------------------------------------
+   SUBMIT STATES.
+
+   Two panels, both token-only. They are told apart by the icon and by the
+   border weight, not by hue, for the ration reason recorded above.
+   -------------------------------------------------------------------------- */
+.appform__msg {
+  display: none;
+  margin-top: 20px;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: var(--corte-radius-xs);
+  border: 1px solid var(--corte-hairline);
+  background: var(--corte-elevated);
+  padding: 16px;
+  font-family: var(--corte-font-body);
+  font-size: 12px;
+  line-height: 1.625;
+  color: var(--corte-text-secondary);
+}
+.appform__msg.is-on { display: flex; }
+.appform__msg .ico { margin-top: 2px; color: var(--corte-text-muted); }
+
+.appform__msg--ok {
+  border-color: var(--corte-chrome-dark);
+  border-left: 2px solid var(--corte-chrome-plate);
+  color: var(--corte-text);
+}
+.appform__msg--ok .ico { color: var(--corte-chrome-plate); }
+
+.appform__msg--err {
+  border-color: var(--corte-line);
+  border-left: 2px solid var(--corte-chrome-mid);
+  color: var(--corte-text);
+}
+.appform__msg--err .ico { color: var(--corte-chrome-mid); }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .pill--nudge:hover .ico { transition: none; }
+}

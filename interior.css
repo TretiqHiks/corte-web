@@ -1,0 +1,679 @@
+/* ==========================================================================
+   CORTÉ STUDIO / SHARED INTERIOR CHROME
+   Loaded AFTER styles.css on every interior route. Never on the landing.
+
+   Source of truth for geometry: the interior-page teardowns in specs/,
+   section 4 of the sitemap. Global chrome layers (curtain, vignette,
+   grain, cursor, Lenis, progress, menu overlay, footer contents) are NOT
+   redefined here: they come from styles.css unchanged.
+
+   The one structural rule this file exists to enforce:
+
+     INTERIOR PAGES DO NOT USE THE LANDING SHELL.
+
+     The landing's footer is fixed behind a .footer-well and a
+     ResizeObserver writes margin-bottom onto #page to uncover it. On an
+     interior page the footer sits in normal flow. Carrying the landing
+     shell over leaves a footer-height hole at the bottom of the document.
+     Interior pages therefore:
+       - omit .footer-well entirely,
+       - omit id="page" and id="foot" (which is what the observer keys on),
+       - wrap content in .ishell > .ihead + main.imain + footer.foot.foot--flow
+
+   Colour: every value below resolves to a brand/tokens.css variable or a
+   documented alpha of one. No new hues.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PAGE-LOCAL DERIVED VALUES. Alphas of --corte-ground-rgb / --corte-void.
+   -------------------------------------------------------------------------- */
+:root {
+  --iscrim-30: rgba(20, 17, 15, 0.30);
+  --iscrim-40: rgba(20, 17, 15, 0.40);
+  --iscrim-55: rgba(20, 17, 15, 0.55);
+  --iscrim-70: rgba(20, 17, 15, 0.70);
+  --iscrim-80: rgba(20, 17, 15, 0.80);
+  --iglass:    rgba(20, 17, 15, 0.30);   /* bg-page/30 on the header buttons */
+  --ihair-06:  rgba(224, 223, 219, 0.06);/* tile hover tint  */
+  --ihair-14:  rgba(224, 223, 219, 0.14);/* tile hover ring  */
+  --ivoid-95:  rgba(8, 7, 6, 0.95);      /* lightbox backdrop */
+
+  /* interior header height, exported so pages can offset against it */
+  --ihead-h: 84px;
+}
+@media (min-width: 768px) { :root { --ihead-h: 92px; } }
+
+/* --------------------------------------------------------------------------
+   SHELL. Landing-only chrome that must be neutralised on interior routes.
+   Both elements stay in the DOM because styles.css's script.js dereferences
+   them without a null guard; they are simply never shown.
+   -------------------------------------------------------------------------- */
+.ishell { position: relative; z-index: 10; background: var(--corte-ground); }
+.imain  { display: block; background: var(--corte-ground); }
+
+.totop { display: none !important; }   /* no back-to-top on interior routes */
+.intro { display: none !important; }   /* no intro loader on interior routes */
+
+/* The footer in normal flow. No .footer-well, no observer, no margin. */
+.foot--flow { position: relative; z-index: 1; margin: 0; }
+
+/* The menu overlay's circle wipe originates at the burger. The interior
+   burger sits further in than the landing hero's, so re-origin it. */
+.menuov { --menu-origin: calc(100% - 46px) 42px; }
+@media (min-width: 768px) { .menuov { --menu-origin: calc(100% - 62px) 46px; } }
+
+/* --------------------------------------------------------------------------
+   FIXED INTERIOR HEADER.  1440x92 at y0, 390x84.
+   No background, no scroll state. Floats over whatever is beneath it, which
+   is why every interior page's first section keeps its 128px / 144px of top
+   padding. Reduce that padding and the H1 slides under the header.
+   -------------------------------------------------------------------------- */
+.ihead {
+  position: fixed; inset-inline: 0; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px;
+}
+@media (min-width: 768px) { .ihead { padding: 24px 40px; } }
+
+.ihead__left  { display: flex; align-items: center; gap: 12px; }
+.ihead__right { display: flex; align-items: center; gap: 16px; }
+
+/* 44px round buttons, versus 48px in the landing hero, on a translucent
+   blurred ground the landing hero does not have. */
+.ihead__btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--corte-line);
+  background: var(--iglass);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  color: var(--corte-text);
+  transition: border-color 400ms var(--corte-ease-blade);
+}
+.ihead__btn:hover { border-color: var(--corte-chrome-plate); }
+
+/* the hamburger reuses .burger.burger--sm from styles.css and only gains
+   the interior fill and blur */
+.ihead .burger {
+  background: var(--iglass);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+
+.ihead__logo { display: block; flex: 0 0 auto; width: 44px; height: 44px; }
+/* The mark renders in chrome, not red. The interior header is fixed, so a
+   red E here would be permanently on screen and would, per brand-brief.md
+   section 2, forbid every other red in every viewport of the page,
+   including the one Book Now pill. This is the same call the landing hero
+   header already made for its text lockup. */
+.ihead__logo img { width: 44px; height: 44px; object-fit: contain; filter: grayscale(1) brightness(1.06); }
+
+/* 35px tall here. styles.css's base .langswitch already resolves to 35px
+   (13px cap + 16px padding + 4px inner padding + 2px border), so the
+   interior header deliberately adds no override. Measured, not assumed. */
+
+/* --------------------------------------------------------------------------
+   PLACEHOLDER PLATE.
+   Stands in for any source asset ruled unusable. Built from the ground ramp
+   with a hairline edge and a small low-contrast mono note. It always fills
+   the exact slot it replaces so the page geometry is unchanged; it is never
+   an upscale of a smaller image and never a hole.
+   Variants a/b/c/d exist so a grid of plates does not read as one grey slab.
+   -------------------------------------------------------------------------- */
+.plate {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(158deg,
+    var(--corte-raised) 0%, var(--corte-ground) 52%, var(--corte-void) 100%);
+  border: 1px solid var(--corte-hairline);
+}
+.plate::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 80% at 22% 12%, var(--ihair-06), transparent 62%);
+}
+.plate--b { background: linear-gradient(200deg,
+    var(--corte-ground) 0%, var(--corte-raised) 46%, var(--corte-void) 100%); }
+.plate--b::after {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 26px, var(--ihair-06) 26px 27px),
+    radial-gradient(110% 70% at 78% 18%, var(--ihair-06), transparent 58%);
+}
+.plate--c { background: linear-gradient(122deg,
+    var(--corte-void) 0%, var(--corte-ground) 40%, var(--corte-elevated) 100%); }
+.plate--c::after {
+  background:
+    repeating-linear-gradient(58deg, transparent 0 54px, var(--ihair-06) 54px 55px),
+    radial-gradient(120% 90% at 50% 108%, var(--ihair-06), transparent 60%);
+}
+.plate--d { background: linear-gradient(90deg,
+    var(--corte-raised) 0%, var(--corte-raised) 49.9%,
+    var(--corte-hairline) 49.9%, var(--corte-hairline) 50.1%,
+    var(--corte-void) 50.1%, var(--corte-ground) 100%); }
+.plate--d::after {
+  background: radial-gradient(90% 60% at 50% 50%, var(--ihair-06), transparent 66%);
+}
+
+.plate__note {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 0 16px; text-align: center;
+  font-family: var(--corte-font-mono);
+  font-size: 9px; line-height: 1.6; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--corte-text-faint);
+}
+.plate__note b { font-weight: 400; color: var(--corte-text-muted); letter-spacing: 2.6px; }
+.plate__rule { display: block; width: 34px; height: 1px; background: var(--corte-hairline); }
+
+/* --------------------------------------------------------------------------
+   P1  INTERIOR HERO, image.            About, Home Service.
+   1440x828 / 390x776. min-height is 92vh, not 100vh: the 8% sliver of the
+   next section is the only scroll affordance, there is no scroll cue.
+   -------------------------------------------------------------------------- */
+.ihero {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 92vh;
+  padding: 128px 24px 64px;
+}
+@media (min-width: 768px) { .ihero { padding: 128px 48px 96px; } }
+
+.ihero__bg { position: absolute; inset: 0; z-index: 0; }
+.ihero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ihero__scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top,
+    var(--corte-ground) 0%, var(--iscrim-55) 50%, var(--iscrim-30) 100%);
+}
+.ihero__inner { position: relative; z-index: 2; margin: 0 auto; width: 100%; max-width: 1152px; }
+
+.ihero__title {
+  margin-top: 20px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(52px, 13vw, 150px); line-height: .86;
+  letter-spacing: var(--corte-track-hero); text-transform: uppercase;
+  color: var(--corte-text);
+}
+.ihero__lead {
+  margin-top: 28px; max-width: 576px;
+  font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
+  font-size: 17px; line-height: 1.6; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .ihero__lead { font-size: 22px; } }
+
+/* Home Service variant: different crop and a heavier top stop. */
+.ihero--vip .ihero__bg img { object-position: 50% 25%; }
+.ihero--vip .ihero__scrim {
+  background: linear-gradient(to top,
+    var(--corte-ground) 0%, var(--iscrim-55) 50%, var(--iscrim-40) 100%);
+}
+
+/* the only iconised eyebrow in the build */
+.eyebrow--icon { display: inline-flex; align-items: center; gap: 8px; }
+
+/* --------------------------------------------------------------------------
+   P2  INTERIOR HERO, typographic.      Portfolio, Careers, Franchise.
+   No image, no scrim. Portfolio keeps a 24px gutter at every width; the
+   other two step up to 48px, hence the --wide modifier.
+   -------------------------------------------------------------------------- */
+.thero { padding: 144px 24px 0; text-align: center; }
+@media (min-width: 768px) {
+  .thero { padding-top: 192px; }
+  .thero--wide { padding-left: 48px; padding-right: 48px; }
+}
+.thero__h1 {
+  margin: 0 auto; max-width: 896px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  text-transform: uppercase; letter-spacing: var(--corte-track-display);
+  color: var(--corte-text);
+}
+.thero__l1 { display: block; font-size: clamp(30px, 6.2vw, 74px); line-height: 1.04; }
+.thero__l2 { display: block; margin-top: 12px; font-size: clamp(42px, 10vw, 132px); line-height: .95; }
+@media (min-width: 768px) { .thero__l2 { margin-top: 20px; } }
+.thero__lead {
+  margin: 40px auto 0; max-width: 576px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 11px; line-height: 1.625; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .thero__lead { margin-top: 48px; font-size: 12px; } }
+
+/* --------------------------------------------------------------------------
+   P3  TWO-COLUMN STATEMENT.            About, Home Service.
+   The right column is self-end. Losing that flips the section from composed
+   to stacked at every width above 768.
+   -------------------------------------------------------------------------- */
+.split { background: var(--corte-ground); padding: 112px 24px; }
+@media (min-width: 768px) { .split { padding: 160px 48px; } }
+.split__grid { margin: 0 auto; max-width: 1152px; display: grid; gap: 48px; }
+@media (min-width: 768px) {
+  .split__grid { grid-template-columns: 1fr 1.1fr; gap: 80px; }
+}
+.split__h2 {
+  margin-top: 24px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(30px, 4.6vw, 62px); line-height: 1.02;
+  letter-spacing: var(--corte-track-display); text-transform: uppercase;
+  color: var(--corte-text);
+}
+.split__h2 .script { font-size: .96em; }
+.split__right {
+  display: flex; flex-direction: column; gap: 24px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 12px; line-height: 1.7; letter-spacing: .05em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .split__right { align-self: end; font-size: 13px; } }
+.split__sig {
+  margin-top: 8px;
+  font-family: var(--corte-font-display); font-style: italic;
+  font-size: var(--corte-size-h5); line-height: 1.3;
+  text-transform: none; letter-spacing: 0; color: var(--corte-text);
+}
+
+/* --------------------------------------------------------------------------
+   SECTION HEAD used by P4 sections.
+   -------------------------------------------------------------------------- */
+.isec { background: var(--corte-ground); padding: 96px 24px; }
+@media (min-width: 768px) { .isec { padding: 128px 48px; } }
+.isec--rule { border-top: var(--corte-border); }
+.isec__inner { margin: 0 auto; max-width: 1152px; }
+.isec__head { max-width: 672px; }
+.isec__h2 {
+  margin-top: 20px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(30px, 5vw, 66px); line-height: .95;
+  letter-spacing: var(--corte-track-display); text-transform: uppercase;
+  color: var(--corte-text);
+}
+.isec__lead {
+  margin-top: 20px; max-width: 448px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 11px; line-height: 1.625; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .isec__lead { font-size: 12px; } }
+
+/* --------------------------------------------------------------------------
+   P4a HAIRLINE ICON-CELL GRID, boxed.  About values, Home Service process.
+   The dividers are the 1px gaps letting the container's --corte-hairline
+   through. The cells carry NO border of their own; adding one doubles every
+   rule at every intersection.
+   -------------------------------------------------------------------------- */
+.cellgrid {
+  margin-top: 64px; display: grid; gap: 1px;
+  overflow: hidden; border-radius: var(--corte-radius-md);
+  border: 1px solid var(--corte-hairline);
+  background: var(--corte-hairline);
+}
+@media (min-width: 640px)  { .cellgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .cellgrid { grid-template-columns: repeat(4, 1fr); } }
+
+.cell { display: flex; flex-direction: column; background: var(--corte-ground); padding: 32px; }
+@media (min-width: 768px) { .cell { padding: 40px; } }
+.cell__icon { color: var(--corte-chrome-base); }
+.cell__num {
+  font-family: var(--corte-font-display); font-style: italic;
+  font-size: 34px; line-height: 1.1; color: var(--corte-text-secondary);
+}
+.cell__h3 {
+  margin-top: 24px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: 16px; line-height: 1.55; letter-spacing: .5px;
+  text-transform: uppercase; color: var(--corte-text);
+}
+.cellgrid--num .cell__h3 { margin-top: 20px; }
+.cell__p {
+  margin-top: 12px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 11px; line-height: 1.625; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   P4b HAIRLINE ICON-CELL GRID, open.   Home Service inclusions, Careers,
+   Franchise benefits. Each cell rules itself; the SECTION must not also
+   carry a border-top or the first row draws double.
+   -------------------------------------------------------------------------- */
+.cellgrid--open {
+  margin-top: 64px; display: grid; gap: 48px 40px;
+  border: 0; border-radius: 0; background: none; overflow: visible;
+}
+@media (min-width: 640px) { .cellgrid--open { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .cellgrid--open { grid-template-columns: 1fr 1fr; } }
+.cell--rule {
+  flex-direction: row; gap: 20px; padding: 28px 0 0;
+  background: none; border-top: var(--corte-border);
+}
+.cell--rule .cell__icon { flex: 0 0 auto; }
+.cell--rule .cell__h3 { margin-top: 0; }
+.cell--rule .cell__p { margin-top: 8px; }
+
+/* --------------------------------------------------------------------------
+   P5  CLOSING CTA BAND.                About, Portfolio.
+   -------------------------------------------------------------------------- */
+.ctaband {
+  border-top: var(--corte-border); background: var(--corte-ground);
+  padding: 112px 24px; text-align: center;
+}
+@media (min-width: 768px) { .ctaband { padding: 160px 48px; } }
+.ctaband__inner { margin: 0 auto; max-width: 768px; }
+.ctaband__title {
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(36px, 7vw, 92px); line-height: .9;
+  letter-spacing: var(--corte-track-display); text-transform: uppercase;
+  color: var(--corte-text);
+}
+.ctaband__lead {
+  margin: 24px auto 0; max-width: 448px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 11px; line-height: 1.625; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .ctaband__lead { font-size: 12px; } }
+.ctaband__row {
+  margin-top: 40px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 16px;
+}
+@media (min-width: 640px) { .ctaband__row { flex-direction: row; } }
+.ctaband__link {
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--corte-text-secondary);
+  transition: color 150ms var(--corte-ease-blade);
+}
+.ctaband__link:hover { color: var(--corte-text); }
+
+/* --------------------------------------------------------------------------
+   QUOTE BAND.                          About A4.
+   Height is viewport-relative on purpose: 60vh with a 420px floor. Do not
+   hard-code it; it measures differently at 900 and at 844 tall.
+   -------------------------------------------------------------------------- */
+.quoteband { position: relative; overflow: hidden; }
+.quoteband__frame { position: relative; width: 100%; height: 60vh; min-height: 420px; }
+.quoteband__bg { position: absolute; inset: 0; border-left: 0; border-right: 0; }
+.quoteband__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.quoteband__scrim { position: absolute; inset: 0; background: var(--iscrim-70); }
+.quoteband__inner {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center; padding: 0 24px;
+}
+.quoteband__q {
+  margin: 0 auto; max-width: 896px; text-align: center;
+  font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(28px, 5.4vw, 66px); line-height: 1.15;
+  color: var(--corte-text);
+}
+/* when the band is a plate rather than a photograph the flat scrim is
+   dropped to 40% and the plate note is lifted clear of it */
+.quoteband--plate .quoteband__scrim { background: var(--iscrim-40); }
+.quoteband--plate .plate__note {
+  position: absolute; right: 20px; bottom: 16px; z-index: 3;
+  align-items: flex-end; text-align: right; padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   TEAM GRID.                           About A5.
+   A plain static grid. This is NOT the landing's pinned horizontal rail:
+   no sticky, no runtime measurement, no scroll cursor, no per-card pill.
+   -------------------------------------------------------------------------- */
+.tgrid { margin-top: 64px; display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (min-width: 640px)  { .tgrid { grid-template-columns: 1fr 1fr; gap: 64px 40px; } }
+@media (min-width: 1024px) { .tgrid { grid-template-columns: repeat(3, 1fr); } }
+
+.tgrid__card { display: flex; flex-direction: column; gap: 20px; }
+.tgrid__frame {
+  position: relative; width: 100%; aspect-ratio: 4 / 5;
+  overflow: hidden; border-radius: var(--corte-radius-md);
+  border: 1px solid var(--corte-line); background: var(--corte-void);
+}
+.tgrid__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.tgrid__num {
+  position: absolute; left: 16px; top: 12px; z-index: 1;
+  font-family: var(--corte-font-display); font-style: italic;
+  font-size: 16px; line-height: 1; color: var(--corte-text);
+  text-shadow: 0 1px 6px rgba(8, 7, 6, .8);
+}
+.tgrid__name {
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: 24px; line-height: 1.2; letter-spacing: var(--corte-track-display);
+  text-transform: uppercase; color: var(--corte-text);
+}
+@media (min-width: 768px) { .tgrid__name { font-size: 28px; } }
+.tgrid__role {
+  margin-top: 4px;
+  font-family: var(--corte-font-display); font-style: italic;
+  font-size: 15px; line-height: 1.5; color: var(--corte-text-secondary);
+}
+@media (min-width: 768px) { .tgrid__role { font-size: 17px; } }
+.tgrid__bio {
+  margin-top: 12px;
+  font-family: var(--corte-font-body); font-weight: 300;
+  font-size: 11px; line-height: 1.625; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PORTFOLIO.                           Portfolio only.
+   Two DOM trees, deliberately. .pgrid is md-and-up, .plist is below md.
+   Do not unify them: the labels, the aspect handling and the hover chrome
+   all differ, exactly as the source has them.
+   -------------------------------------------------------------------------- */
+.parch {
+  margin: 48px 24px 0; height: 36px;
+  border: 1px solid var(--corte-hairline); border-bottom: 0;
+  border-radius: 70px 70px 0 0;
+}
+@media (min-width: 768px) { .parch { margin: 64px 48px 0; } }
+
+.pgridwrap { display: none; }
+.plistwrap { display: block; padding: 40px 24px; }
+@media (min-width: 768px) {
+  .pgridwrap { display: block; padding: 48px 48px 40px; }
+  .plistwrap { display: none; }
+}
+
+.pgrid {
+  margin: 0 auto; max-width: 1500px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  align-items: start; gap: 64px 24px;
+}
+@media (min-width: 1024px) { .pgrid { gap: 80px 32px; } }
+
+.pnum {
+  display: block; margin-bottom: 12px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
+  font-size: 12px; line-height: 16px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+
+.ptile {
+  position: relative; display: block; width: 100%; overflow: hidden;
+  border-radius: 12px; box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow 500ms var(--corte-ease-blade);
+  background: var(--corte-void);
+}
+.ptile:hover { box-shadow: 0 0 0 1px var(--ihair-14); }
+.ptile > img,
+.ptile > .plate {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 25%;
+  transition: transform 700ms ease-out;
+}
+.ptile:hover > img,
+.ptile:hover > .plate { transform: scale(1.05); }
+.ptile__tint {
+  pointer-events: none; position: absolute; inset: 0; z-index: 2;
+  background: transparent; transition: background-color 500ms var(--corte-ease-blade);
+}
+.ptile:hover .ptile__tint { background: var(--ihair-06); }
+
+/* the measured height sequence. Continue 560, 380, 470, 470 if more land. */
+.ptile--a { height: clamp(380px, 40vw, 560px); }
+.ptile--b { height: clamp(260px, 28vw, 380px); }
+.ptile--c { height: clamp(320px, 34vw, 470px); }
+
+.pcap {
+  margin-top: 16px; text-align: center;
+  font-family: var(--corte-font-body); font-weight: 400;
+  font-size: 11px; line-height: 1.5; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--corte-text-secondary);
+}
+.pcap__k { font-weight: var(--corte-weight-semibold); color: var(--corte-text); }
+
+.plist { display: flex; flex-direction: column; gap: 48px; }
+.plist__tile {
+  position: relative; display: block; width: 100%; overflow: hidden;
+  border-radius: 12px; background: var(--corte-void);
+}
+.plist__tile--34 { aspect-ratio: 3 / 4; }
+.plist__tile--45 { aspect-ratio: 4 / 5; }
+.plist__tile > img,
+.plist__tile > .plate {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 25%;
+}
+
+/* --------------------------------------------------------------------------
+   LIGHTBOX.
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 70;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  background: var(--ivoid-95);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity 250ms var(--house);
+}
+@media (min-width: 768px) { .lightbox { padding: 40px; } }
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+
+.lightbox__close, .lightbox__nav {
+  position: absolute; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--corte-line); color: var(--corte-text);
+  background: var(--iglass);
+  transition: border-color 400ms var(--corte-ease-blade);
+}
+.lightbox__close:hover, .lightbox__nav:hover { border-color: var(--corte-chrome-plate); }
+.lightbox__close { right: 20px; top: 20px; }
+.lightbox__nav--prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox__nav--next { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (min-width: 768px) {
+  .lightbox__close { right: 32px; top: 32px; }
+  .lightbox__nav--prev { left: 32px; }
+  .lightbox__nav--next { right: 32px; }
+}
+
+.lightbox__inner {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 768px; max-height: 82vh;
+  opacity: 0; transform: scale(.98);
+  transition: opacity 350ms var(--house), transform 350ms var(--house);
+}
+.lightbox.is-open .lightbox__inner { opacity: 1; transform: none; }
+.lightbox__frame {
+  position: relative; width: 100%; height: 70vh; overflow: hidden;
+  border-radius: var(--corte-radius-md);
+  transition: opacity 250ms var(--corte-ease-blade);
+}
+.lightbox__frame.is-swapping { opacity: 0; }
+.lightbox__frame > img,
+.lightbox__frame > .plate {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain;
+}
+.lightbox__cap {
+  margin-top: 16px; text-align: center;
+  font-family: var(--corte-font-body); font-size: 12px; line-height: 16px;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--corte-text-secondary);
+}
+.lightbox__cap b { font-weight: var(--corte-weight-semibold); color: var(--corte-text); }
+
+/* --------------------------------------------------------------------------
+   FULL-BLEED CTA WITH A BACKGROUND.    Home Service H5.
+   Largest section padding in the build: 176px at md.
+   -------------------------------------------------------------------------- */
+.vipcta { position: relative; overflow: hidden; border-top: var(--corte-border); }
+.vipcta__bg { position: absolute; inset: 0; z-index: 0; }
+.vipcta__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.vipcta__scrim { position: absolute; inset: 0; z-index: 1; background: var(--iscrim-80); }
+.vipcta__inner {
+  position: relative; z-index: 2; margin: 0 auto; max-width: 768px;
+  padding: 128px 24px; text-align: center;
+}
+@media (min-width: 768px) { .vipcta__inner { padding: 176px 24px; } }
+.vipcta__row {
+  margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.vipcta__note {
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
+  font-size: 10px; line-height: 15px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--corte-text-faint);
+}
+/* the one pill in the build whose icon leads rather than trails */
+.pill--lead { gap: 10px; letter-spacing: 1.5px; }
+.pill--lead:hover .ico { transform: none; }
+
+/* --------------------------------------------------------------------------
+   .finput: THE BOXED INPUT FAMILY
+   One declaration for the whole build. Was written twice, once in forms.css
+   for the Careers and Franchise application forms and once in randevu.css
+   for the booking funnel and the lookup page, at two different radii. The
+   two are merged here because every page that uses a boxed control already
+   loads interior.css, and both of the sheets that used to own a copy load
+   after it.
+
+   Everything except the corner radius is shared. The radius stays a
+   per-context treatment, declared by the sheet that owns the context, and
+   both values are unchanged from before the merge:
+
+     forms.css    --corte-radius-xs (2px)  matches the application form's
+                                           boxed fieldset and its neighbours
+     randevu.css  --corte-radius-md (6px)  matches the option cards, day
+                                           cards and time slots the funnel's
+                                           fields sit among
+   -------------------------------------------------------------------------- */
+.finput {
+  width: 100%;
+  border: var(--corte-border-active);
+  background: var(--corte-ground);
+  padding: 12px 16px;
+  font-family: var(--corte-font-body);
+  font-weight: var(--corte-weight-regular);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--corte-text);
+  outline: none;
+  transition: border-color 150ms var(--corte-ease-blade);
+}
+.finput::placeholder { color: var(--corte-text-muted); opacity: 1; }
+.finput:hover { border-color: var(--corte-chrome-dark); }
+.finput:focus { border-color: var(--corte-chrome-plate); }
+.finput--area { resize: none; }
+
+/* Invalid state.
+
+   Deliberately chrome, not red. brand-brief's red ration allows one red per
+   view and the application-form view has already spent it on the Submit
+   pill, with the giant footer E and the fixed progress bar sharing the tail
+   screenful. Marking several fields red at once would blow the ration on the
+   exact screenful that is already at three. Bright chrome plus the summary
+   message carries the state instead. */
+.finput.is-invalid { border-color: var(--corte-chrome-spec); }
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .finput { transition: none; }
+  .ptile > img, .ptile > .plate { transition: none; }
+  .ptile:hover > img, .ptile:hover > .plate { transform: none; }
+  .lightbox, .lightbox__inner, .lightbox__frame { transition: none; }
+}
