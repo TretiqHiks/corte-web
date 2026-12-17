@@ -16,14 +16,17 @@ const day = (s) => { const d = new Date(s); d.setHours(0, 0, 0, 0); return d; };
 test('hours', async () => {
   const B = fresh(MON);
   const days = await B.getSlots('gyoko', day('2026-11-16'), 7, 30); // Mon..Sun
-  const sun = days[6];
-  assert.equal(sun.date.getDay(), 0);
-  assert.equal(sun.closed, true);
-  assert.deepEqual(sun.starts, []);
+  // Tue-Sat 09:00-18:00; Sunday and Monday closed
+  for (const i of [0, 6]) {
+    assert.equal(days[i].closed, true);
+    assert.deepEqual(days[i].starts, []);
+  }
+  assert.equal(days[6].date.getDay(), 0);
   const sat = days[5];
-  assert.ok(sat.starts.every((m) => m <= 15 * 60 + 30));
-  const combo = await B.getSlots('gyoko', day('2026-11-16'), 5, 60);
-  combo.forEach((d) => assert.ok(d.starts.every((m) => m >= 600 && m <= 18 * 60)));
+  assert.equal(sat.closed, false);
+  assert.ok(sat.starts.length > 0 && sat.starts.every((m) => m >= 9 * 60 && m <= 17 * 60 + 30));
+  const combo = await B.getSlots('gyoko', day('2026-11-16'), 7, 60);
+  combo.forEach((d) => assert.ok(d.starts.every((m) => m >= 540 && m <= 17 * 60)));
 });
 
 test('combo needs two halves', async () => {

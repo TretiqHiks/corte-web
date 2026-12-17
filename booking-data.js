@@ -31,8 +31,8 @@
     { id: 'aleks', name: 'Александър', short: 'Алекс', hello: 'Добре дошъл. Сядай, аз ще се погрижа.', img: 'https://corte-studio.b-cdn.net/assets/barber-clips/aleks/f_097.webp' }
   ];
   var ADDRESS = 'ул. „Рафаил Попов“ 20, Шумен';
-  var OPEN = 600;                                   /* 10:00 */
-  function closeAt(wd) { return wd === 0 ? 0 : wd === 6 ? 960 : 1140; } /* Sun closed, Sat 16:00, else 19:00 */
+  var OPEN = 540;                                   /* 09:00, demo data mirrors Altegio: Tue-Sat 09-18 */
+  function closeAt(wd) { return wd === 0 || wd === 1 ? 0 : 1080; } /* Sun + Mon closed, else 18:00 */
   var BUSY = { gyoko: 0.45, aleks: 0.53 }, BUSY_TODAY = 0.7;
   var MEM_KEY = 'corte.booking.last';
 
@@ -118,7 +118,7 @@
     var out = [], d0 = midnight(fromDate);
     for (var i = 0; i < days; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);
-      out.push({ date: d, closed: d.getDay() === 0, starts: startsFor(barberId, d, durMin) });
+      out.push({ date: d, closed: !closeAt(d.getDay()), starts: startsFor(barberId, d, durMin) });
     }
     return later(out);
   };
