@@ -52,7 +52,7 @@
 .ishell {
   background:
     linear-gradient(rgba(14, 12, 10, .55), rgba(14, 12, 10, .55)),
-    url("https://corte-studio.b-cdn.net/assets/texture/concrete-tile.jpg") 0 0 / 1024px 1024px repeat,
+    url("https://corte-studio.b-cdn.net/assets/texture/concrete-tile.webp") 0 0 / 1024px 1024px repeat,
     var(--corte-ground);
 }
 .imain, .ctaband { background: transparent; }

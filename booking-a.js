@@ -125,15 +125,30 @@
   }
 
   /* ---------- frames ---------- */
-  function loadFrames(id) {
-    if (frames[id]) return frames[id];
-    var a = [];
-    for (var i = 1; i <= FRAMES; i++) {
-      var im = new Image(); im.decoding = 'async';
-      im.src = 'https://corte-studio.b-cdn.net/assets/barber-clips/' + id + '/f_' + ('00' + i).slice(-3) + '.webp';
-      a.push(im);
+  function frameSrc(id, i) { return 'https://corte-studio.b-cdn.net/assets/barber-clips/' + id + '/f_' + ('00' + i).slice(-3) + '.webp'; }
+  /* lite: only the first and last frames (the stills the barber step and the
+     team-card jump show) now, the other 95 when the browser is idle. Any
+     plain call fetches whatever is still missing at once. */
+  function loadFrames(id, lite) {
+    var a = frames[id];
+    if (!a) {
+      a = frames[id] = [];
+      for (var i = 1; i <= FRAMES; i++) { var im = new Image(); im.decoding = 'async'; a.push(im); }
     }
-    return (frames[id] = a);
+    if (a.full) return a;
+    if (!lite) {
+      a.full = true;
+      a.forEach(function (im, k) { if (!im.src) im.src = frameSrc(id, k + 1); });
+      return a;
+    }
+    if (!a[0].src) a[0].src = frameSrc(id, 1);
+    if (!a[FRAMES - 1].src) a[FRAMES - 1].src = frameSrc(id, FRAMES);
+    if (!a.idle) {
+      a.idle = true;
+      var later = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1200); };
+      later(function () { loadFrames(id); }, { timeout: 3000 });
+    }
+    return a;
   }
   function canvasFor(id) { return root.querySelector('.bk-bar[data-barber="' + id + '"] canvas'); }
   function draw(cv, im) {
@@ -426,7 +441,7 @@
       var io = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         io.disconnect();
-        BARBERS.forEach(function (b) { loadFrames(b.id); });
+        BARBERS.forEach(function (b) { loadFrames(b.id, true); });
         /* and the free times for a haircut, the usual pick, so the barber step is instant */
         BARBERS.forEach(function (b) {
           var k = b.id + '|30';

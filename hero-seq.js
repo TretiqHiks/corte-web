@@ -75,20 +75,51 @@
     setTimeout(play, wait);
   }
 
-  for (var i = 0; i < COUNT; i++) {
-    var img = new Image();
-    img.decoding = 'async';
-    img.onload = img.onerror = (function (idx) {
-      return function () {
-        loaded++;
-        if (idx === FIRST) draw(FIRST, true);
-        if (loaded === COUNT) onAllLoaded();
-      };
-    })(i);
-    img.src = src(i);
-    frames[i] = img;
+  /* Perf: the canvas lives in the desktop tree, which is display:none below
+     768px. Loading and drawing 158 full-HD frames there cost phones ~7 s of
+     main-thread image decoding for nothing, so nothing loads until the
+     desktop layout is actually shown. If it only appears later (rotate,
+     resize) the intro is long over and the clip would already be on its
+     last frame, so then only that frame is fetched and drawn. */
+  var mqDesk = window.matchMedia('(min-width: 768px)');
+  var PLAY_END = (START_AT + (COUNT - FIRST) / FPS) * 1000;
+
+  function loadAll() {
+    for (var i = 0; i < COUNT; i++) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = img.onerror = (function (idx) {
+        return function () {
+          loaded++;
+          if (idx === FIRST) draw(FIRST, true);
+          if (loaded === COUNT) onAllLoaded();
+        };
+      })(i);
+      img.src = src(i);
+      frames[i] = img;
+    }
   }
 
-  size();
+  function loadLast() {
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function () { draw(COUNT - 1, true); };
+    img.src = src(COUNT - 1);
+    frames[COUNT - 1] = img;
+  }
+
+  var started = false;
+  function activate() {
+    if (started || !mqDesk.matches) return;
+    started = true;
+    size();
+    if (performance.now() - t0 > PLAY_END) loadLast(); else loadAll();
+  }
+
+  activate();
+  if (!started) {
+    if (mqDesk.addEventListener) mqDesk.addEventListener('change', activate);
+    else if (mqDesk.addListener) mqDesk.addListener(activate);
+  }
   window.addEventListener('resize', size);
 })();

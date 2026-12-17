@@ -2,7 +2,7 @@
 
 Website for Corté Studio, a barbershop in Shumen, Bulgaria.
 
-Static site. No build step, no framework, no dependencies to install. Open `index.html`
+Static site. No framework, no dependencies to install. One small build step: the pages load generated `*.bundle.css` files, so after editing any stylesheet run `python tools/build.py` and bump the `?v=` tag in the HTML files. Open `index.html`
 directly, or deploy the repository root as-is.
 
 ## Pages

@@ -9,14 +9,8 @@
 <link rel="icon" href="https://corte-studio.b-cdn.net/assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css?v=1217j">
-<link rel="stylesheet" href="styles.css?v=1217j">
-<link rel="stylesheet" href="hero-seq.css?v=1217j">
-<link rel="stylesheet" href="booking.css?v=1217j">
-<link rel="stylesheet" href="team.css?v=1217j">
-<link rel="stylesheet" href="bg-texture.css?v=1217j">
-<link rel="stylesheet" href="layout-tighten.css?v=1217j">
-<link rel="stylesheet" href="hero-mob.css?v=1217j">
+<link rel="preload" href="assets/fonts/s_bodonimoda_v28_aFTQ7PxzY382XsXX63LUYJSKSKg.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="index.bundle.css?v=1217k">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,11 +35,6 @@
   "priceRange": "5-15 €"
 }
 </script>
-<link rel="stylesheet" href="type-scale.css?v=1217j">
-<link rel="stylesheet" href="mobile-fixes.css?v=1217j">
-<link rel="stylesheet" href="peek-nav.css?v=1217j">
-<link rel="stylesheet" href="clipper-progress.css?v=1217j">
-<link rel="stylesheet" href="big-snip.css?v=1217j">
 </head>
 <body>
 
@@ -141,9 +130,13 @@
     <!-- ---------- mobile tree ---------- -->
     <div class="hero__mob">
       <div class="hero__bg hero__bg--mob" aria-hidden="true">
-        <video class="hero__mobvid" muted playsinline preload="auto" poster="https://corte-studio.b-cdn.net/assets/hero-mob/hero-mob-first.jpg">
+        <video class="hero__mobvid" muted playsinline preload="none" poster="https://corte-studio.b-cdn.net/assets/hero-mob/hero-mob-first.jpg">
           <source src="https://corte-studio.b-cdn.net/assets/hero-mob/hero-mob-480p.mp4" type="video/mp4">
         </video>
+        <!-- preload="none" keeps desktops (this tree is display:none there) from
+             fetching the clip; phones upgrade it to "auto" right here, at parse
+             time, so the clip starts buffering as early as it always did. -->
+        <script>(function(v){var m=window.matchMedia;if(v&&!m('(min-width: 768px)').matches&&!m('(prefers-reduced-motion: reduce)').matches)v.preload='auto';})(document.querySelector('.hero__mobvid'));</script>
       </div>
       <div class="hero__scrim hero__scrim--mob" aria-hidden="true"></div>
 
@@ -244,14 +237,14 @@
     </div>
     <div class="team__row" data-stagger="0.12" data-stagger-delay="0.1">
       <article class="team__card" data-reveal="up">
-        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-gyokay.png" width="896" height="1120" alt="Гьокай" loading="lazy"></div>
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-gyokay-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp 896w" sizes="(min-width: 768px) 410px, 84vw" width="896" height="1120" alt="Гьокай" loading="lazy" decoding="async"></div>
         <h3 class="team__name">Гьокай</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
         <a href="#booking" data-book-barber="gyoko" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
       <article class="team__card" data-reveal="up">
-        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002.png" width="896" height="1120" alt="Александър" loading="lazy"></div>
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp 896w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-1344.webp 1344w" sizes="(min-width: 768px) 410px, 84vw" width="896" height="1120" alt="Александър" loading="lazy" decoding="async"></div>
         <h3 class="team__name">Александър</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
@@ -281,27 +274,27 @@
          the cut, so the row does not repeat the team rail framing. -->
     <div class="work__row" data-stagger="0.09" data-stagger-delay="0.1">
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" width="1400" height="1761" alt="Къдрав връх, скин фейд" loading="lazy" style="object-position:center 30%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p01.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="1761" alt="Къдрав връх, скин фейд" loading="lazy" decoding="async" style="object-position:center 30%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p16.webp" width="1400" height="1196" alt="Фейд с линия" loading="lazy" style="object-position:center 40%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p16.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p16-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p16-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p16.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="1196" alt="Фейд с линия" loading="lazy" decoding="async" style="object-position:center 40%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" width="1400" height="2100" alt="Детайл: фейд" loading="lazy" style="object-position:center 40%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p12-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p12-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p12.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="2100" alt="Детайл: фейд" loading="lazy" decoding="async" style="object-position:center 40%">
       </div>
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" width="1400" height="2100" alt="Тейпър фейд" loading="lazy" style="object-position:center 30%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p02.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="2100" alt="Тейпър фейд" loading="lazy" decoding="async" style="object-position:center 30%">
       </div>
     </div>
 
     <div class="work__mob" id="work-mob">
       <div class="work__col" data-parallax="34">
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" alt="Къдрав връх, скин фейд" loading="lazy" style="object-position:center 30%"></div>
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p19.webp" alt="Едгар кроп" loading="lazy" style="object-position:center 25%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p01.webp 1400w" sizes="45vw" alt="Къдрав връх, скин фейд" loading="lazy" decoding="async" style="object-position:center 30%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p19.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p19-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p19-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p19.webp 1400w" sizes="45vw" alt="Едгар кроп" loading="lazy" decoding="async" style="object-position:center 25%"></div>
       </div>
       <div class="work__col" data-parallax="-34">
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" alt="Детайл: фейд" loading="lazy" style="object-position:center 40%"></div>
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" alt="Тейпър фейд" loading="lazy" style="object-position:center 30%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p12-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p12-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p12.webp 1400w" sizes="45vw" alt="Детайл: фейд" loading="lazy" decoding="async" style="object-position:center 40%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p02.webp 1400w" sizes="45vw" alt="Тейпър фейд" loading="lazy" decoding="async" style="object-position:center 30%"></div>
       </div>
     </div>
 
@@ -328,7 +321,7 @@
           <figure class="quote quote--right" data-reveal="x-right">
             <span class="quote__hair" aria-hidden="true"></span>
             <span class="quote__glyph" aria-hidden="true">&#8221;</span>
-            <blockquote>Невероятни момчета, грижат се за уюта и комфорта на всеки клиент, подхождат с изключително голям професионализъм и са отдадени на работата си! Чистотата на салона и екстрите, които предлагат, също са на ниво. Силно препоръчвам.</blockquote>
+            <blockquote>Невероятни момчета, грижат се за уюта и комфорта на всеки клиент… Силно препоръчвам.</blockquote>
             <figcaption>
               <span class="quote__who"><span class="quote__av">Я</span><span class="quote__name">Явор С.</span></span>
               <span class="quote__meta">
@@ -579,7 +572,7 @@
     <div class="menuov__left">
       <ul class="menuov__links">
         <li class="menuov__stagger"><a href="#team" data-menu-link>Екипът</a></li>
-        <li class="menuov__stagger"><a href="portfolio.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar.png" data-menu-link>Портфолио</a></li>
+        <li class="menuov__stagger"><a href="portfolio.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar-896.webp" data-menu-link>Портфолио</a></li>
         <li class="menuov__stagger"><a href="#reviews" data-menu-link>Отзиви</a></li>
         <li class="menuov__stagger"><a href="#faq" data-menu-link>Въпроси</a></li>
         <li class="menuov__stagger"><a href="#contact" data-menu-link>Контакти</a></li>
@@ -591,7 +584,7 @@
     <div class="menuov__divider" aria-hidden="true"></div>
     <div class="menuov__right menuov__stagger">
       <div class="menuov__panel corte-photo">
-        <img id="menu-img" src="https://corte-studio.b-cdn.net/assets/barber-gyokay.png" alt="" aria-hidden="true">
+        <img id="menu-img" src="https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -623,19 +616,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js?v=1217j"></script>
+<script src="assets/gsap.min.js?v=1217k"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js?v=1217j"></script>
-<script src="hero-seq.js?v=1217j"></script>
-<script src="script-v2.js?v=1217j"></script>
-<script src="booking-data.js?v=1217j"></script>
-<script src="booking-shared.js?v=1217j"></script>
-<script src="booking-a.js?v=1217j"></script>
-<script src="team-bg.js?v=1217j"></script>
-<script src="hero-mob.js?v=1217j"></script>
-<script src="peek-nav.js?v=1217j"></script>
-<script src="clipper-progress.js?v=1217j"></script>
-<script src="big-snip.js?v=1217j"></script>
+<script src="assets/lenis.min.js?v=1217k"></script>
+<script src="hero-seq.js?v=1217k"></script>
+<script src="script-v2.js?v=1217k"></script>
+<script src="booking-data.js?v=1217k"></script>
+<script src="booking-shared.js?v=1217k"></script>
+<script src="booking-a.js?v=1217k"></script>
+<script src="team-bg.js?v=1217k"></script>
+<script src="hero-mob.js?v=1217k"></script>
+<script src="peek-nav.js?v=1217k"></script>
+<script src="clipper-progress.js?v=1217k"></script>
+<script src="big-snip.js?v=1217k"></script>
 </body>
 </html>
