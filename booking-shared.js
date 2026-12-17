@@ -69,7 +69,7 @@
       '<label class="bk-sr" for="bk-phone">Телефон</label><input class="bk-inp" id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" value="' + esc(st.phone) + '"' +
       (badPhone ? ' aria-invalid="true" aria-describedby="bk-hint"' : '') + '>' +
       '<p class="bk-hint" id="bk-hint">' + (badPhone ? 'Провери номера.' : '') + '</p></div>' +
-      '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="gizlilik.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p>' +
+      '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="privacy.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p>' +
       '<button type="button" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (ready && !st.busy ? '' : ' disabled') + '>' +
       (st.busy ? 'Записвам…' : 'Запази' + (barber ? ' при ' + esc(barber.short) : '')) +
       (svc && st.start != null && st.start >= 0 ? '<small>' + esc(summaryLine(st, svc)) + '</small>' : '') + '</button>';

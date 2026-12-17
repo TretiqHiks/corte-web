@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/gizlilik.html", "destination": "/privacy.html", "permanent": true },
+    { "source": "/portfoy-v2.html", "destination": "/portfolio.html", "permanent": true },
+    { "source": "/portfoy.html", "destination": "/portfolio.html", "permanent": true }
+  ]
+}

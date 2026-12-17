@@ -1,7 +1,7 @@
 /* ==========================================================================
    CORTÉ STUDIO / PROSE + 404
    Additive layer for the two document-shaped routes: the privacy notice
-   (gizlilik.html) and the 404 shell (404.html).
+   (privacy.html) and the 404 shell (404.html).
 
    Loads AFTER styles.css and interior.css and overrides neither. Every
    value here is either a Corté token or a geometry taken from the page

@@ -1,7 +1,7 @@
 /* Scissor cuts between sections: inserted before the listed sections, each
    runs once when it comes into view. */
 (function () {
-  var BEFORE = ['#ekibimiz', '#portfoy', '#yorumlar', '#booking', '#sss', '#iletisim'];
+  var BEFORE = ['#team', '#portfolio', '#reviews', '#booking', '#faq', '#contact'];
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SVG =
     '<svg viewBox="0 0 48 24" aria-hidden="true"><defs>' +

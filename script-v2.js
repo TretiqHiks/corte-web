@@ -535,7 +535,7 @@
   /* ------------------------------------------------------------------
      S11 FAQ. One item open at a time.
      ------------------------------------------------------------------ */
-  var faq = document.getElementById('faq');
+  var faq = document.getElementById('faq-list');
   if (faq) {
     var faqItems = faq.querySelectorAll('.faq__item');
     faqItems.forEach(function (item, i) {

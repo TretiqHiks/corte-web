@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corté Studio: премиум грижа за мъже</title>
-<script>if(location.hash==='#randevu')history.replaceState(null,'','#booking');</script>
+<script>(function(){var m={'#randevu':'#booking','#ekibimiz':'#team','#yorumlar':'#reviews','#sss':'#faq','#iletisim':'#contact','#portfoy':'#portfolio'};if(m[location.hash])history.replaceState(null,'',m[location.hash]);})();</script>
 <meta name="description" content="Премиум грижа за мъже и преживяване на ниво. Майсторство в подстрижката, оформянето на брадата и грижата за кожата.">
 <link rel="icon" href="https://corte-studio.b-cdn.net/assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css?v=1217c">
-<link rel="stylesheet" href="styles.css?v=1217c">
-<link rel="stylesheet" href="hero-seq.css?v=1217c">
-<link rel="stylesheet" href="booking.css?v=1217c">
-<link rel="stylesheet" href="team.css?v=1217c">
-<link rel="stylesheet" href="bg-texture.css?v=1217c">
-<link rel="stylesheet" href="layout-tighten.css?v=1217c">
-<link rel="stylesheet" href="hero-mob.css?v=1217c">
+<link rel="stylesheet" href="assets/fonts.css?v=1217d">
+<link rel="stylesheet" href="styles.css?v=1217d">
+<link rel="stylesheet" href="hero-seq.css?v=1217d">
+<link rel="stylesheet" href="booking.css?v=1217d">
+<link rel="stylesheet" href="team.css?v=1217d">
+<link rel="stylesheet" href="bg-texture.css?v=1217d">
+<link rel="stylesheet" href="layout-tighten.css?v=1217d">
+<link rel="stylesheet" href="hero-mob.css?v=1217d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,11 +41,11 @@
   "priceRange": "5-15 €"
 }
 </script>
-<link rel="stylesheet" href="type-scale.css?v=1217c">
-<link rel="stylesheet" href="mobile-fixes.css?v=1217c">
-<link rel="stylesheet" href="peek-nav.css?v=1217c">
-<link rel="stylesheet" href="clipper-progress.css?v=1217c">
-<link rel="stylesheet" href="big-snip.css?v=1217c">
+<link rel="stylesheet" href="type-scale.css?v=1217d">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217d">
+<link rel="stylesheet" href="peek-nav.css?v=1217d">
+<link rel="stylesheet" href="clipper-progress.css?v=1217d">
+<link rel="stylesheet" href="big-snip.css?v=1217d">
 </head>
 <body>
 
@@ -232,7 +232,7 @@
        S05 OUR TEAM. Two mutually exclusive implementations.
        ====================================================================== -->
   <!-- S05 TEAM, two-person version (preview, see team.css). -->
-  <section id="ekibimiz" class="team">
+  <section id="team" class="team">
     <div class="team__bg" aria-hidden="true">
       <video class="team__video" muted loop playsinline preload="metadata" poster="https://corte-studio.b-cdn.net/assets/team-bg/team-loop-poster.jpg">
         <source src="https://corte-studio.b-cdn.net/assets/team-bg/team-loop-480p.mp4" type="video/mp4">
@@ -262,7 +262,7 @@
   <!-- ======================================================================
        S06 PORTFOLIO
        ====================================================================== -->
-  <section id="portfoy" class="work">
+  <section id="portfolio" class="work">
     <div class="work__head">
       <h2 class="work__title" data-reveal="up" style="--d:.08s">Разгледай творческия ни поглед</h2>
       <p class="work__lead" data-reveal="up" style="--d:.16s">От класически подстрижки до модерни стилове, портфолиото ни показва занаята на барбърите ни и страстта им към детайла.</p>
@@ -305,14 +305,14 @@
     </div>
 
     <div class="work__cta" data-reveal="up">
-      <a href="portfoy-v2.html" class="pill pill--solid" data-cursor-invert="true">Виж всички работи <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+      <a href="portfolio.html" class="pill pill--solid" data-cursor-invert="true">Виж всички работи <svg class="ico"><use href="#i-arrow-right"/></svg></a>
     </div>
   </section>
 
   <!-- ======================================================================
        S09 REVIEWS. Sticky heading behind an overlapping card stream.
        ====================================================================== -->
-  <section id="yorumlar" class="rev">
+  <section id="reviews" class="rev">
     <div class="rev__fade" id="rev-fade">
       <div class="rev__head">
         <h2 class="rev__title">Тези, които не искат да станат от стола</h2>
@@ -406,10 +406,10 @@
   <!-- ======================================================================
        S11 FAQ
        ====================================================================== -->
-  <section id="sss" class="faq">
+  <section id="faq" class="faq">
     <div class="faq__inner">
       <h2 class="faq__title" data-reveal="line"><span class="lineclip"><span>Каквото те вълнува</span></span></h2>
-      <div class="faq__list" id="faq">
+      <div class="faq__list" id="faq-list">
         <div class="faq__item is-open">
           <button type="button" class="faq__q" aria-expanded="true"><span>Как запазвам час?</span><svg class="ico ico--20 faq__ico"><use href="#i-plus"/></svg></button>
           <div class="faq__a"><div class="faq__a-in"><p>В секцията „Запази час“ избираш услуга, барбер и свободен час, после оставяш име и телефон. Четири докосвания, без регистрация и без плащане предварително.</p></div></div>
@@ -441,7 +441,7 @@
   <!-- ======================================================================
        S14 CONTACT
        ====================================================================== -->
-  <section id="iletisim" class="contact">
+  <section id="contact" class="contact">
     <div class="contact__inner">
       <div class="contact__grid">
 
@@ -485,10 +485,10 @@
           <nav class="foot__nav">
             <h3 class="foot__h3">Разгледай</h3>
             <ul class="foot__links">
-              <li><a href="#ekibimiz">Екипът</a></li>
-              <li><a href="portfoy-v2.html">Портфолио</a></li>
-              <li><a href="#yorumlar">Отзиви</a></li>
-              <li><a href="#sss">Въпроси</a></li>
+              <li><a href="#team">Екипът</a></li>
+              <li><a href="portfolio.html">Портфолио</a></li>
+              <li><a href="#reviews">Отзиви</a></li>
+              <li><a href="#faq">Въпроси</a></li>
               <li><a href="#booking">Запази час</a></li>
             </ul>
           </nav>
@@ -570,7 +570,7 @@
   <div class="menuov__grid">
     <div class="menuov__left">
       <ul class="menuov__links">
-        <li class="menuov__stagger"><a href="portfoy-v2.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar.png" data-menu-link>Портфолио</a></li>
+        <li class="menuov__stagger"><a href="portfolio.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar.png" data-menu-link>Портфолио</a></li>
       </ul>
       <div class="menuov__stagger menuov__bookwrap">
         <a href="#booking" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
@@ -586,10 +586,10 @@
   <div class="menuov__foot menuov__stagger">
     <nav class="menuov__small">
       <a href="#top" data-menu-link>Начало</a><span>·</span>
-      <a href="#ekibimiz" data-menu-link>Екипът</a><span>·</span>
-      <a href="#yorumlar" data-menu-link>Отзиви</a><span>·</span>
-      <a href="#sss" data-menu-link>Въпроси</a><span>·</span>
-      <a href="#iletisim" data-menu-link>Контакти</a>
+      <a href="#team" data-menu-link>Екипът</a><span>·</span>
+      <a href="#reviews" data-menu-link>Отзиви</a><span>·</span>
+      <a href="#faq" data-menu-link>Въпроси</a><span>·</span>
+      <a href="#contact" data-menu-link>Контакти</a>
     </nav>
     <!-- placeholders pending the client's real details -->
     <div class="menuov__contact">
@@ -618,19 +618,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js?v=1217c"></script>
+<script src="assets/gsap.min.js?v=1217d"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js?v=1217c"></script>
-<script src="hero-seq.js?v=1217c"></script>
-<script src="script-v2.js?v=1217c"></script>
-<script src="booking-data.js?v=1217c"></script>
-<script src="booking-shared.js?v=1217c"></script>
-<script src="booking-a.js?v=1217c"></script>
-<script src="team-bg.js?v=1217c"></script>
-<script src="hero-mob.js?v=1217c"></script>
-<script src="peek-nav.js?v=1217c"></script>
-<script src="clipper-progress.js?v=1217c"></script>
-<script src="big-snip.js?v=1217c"></script>
+<script src="assets/lenis.min.js?v=1217d"></script>
+<script src="hero-seq.js?v=1217d"></script>
+<script src="script-v2.js?v=1217d"></script>
+<script src="booking-data.js?v=1217d"></script>
+<script src="booking-shared.js?v=1217d"></script>
+<script src="booking-a.js?v=1217d"></script>
+<script src="team-bg.js?v=1217d"></script>
+<script src="hero-mob.js?v=1217d"></script>
+<script src="peek-nav.js?v=1217d"></script>
+<script src="clipper-progress.js?v=1217d"></script>
+<script src="big-snip.js?v=1217d"></script>
 </body>
 </html>
