@@ -28,13 +28,21 @@
     return (offset(d) === 0 ? 'днес' : offset(d) === 1 ? 'утре' : dayShort(d)) + ', ' + hm(days[i].starts[0]);
   }
 
+  var MONTHS = ['януари', 'февруари', 'март', 'април', 'май', 'юни', 'юли', 'август', 'септември', 'октомври', 'ноември', 'декември'];
+  /* calendar grid: Mon-Sun columns over the booking horizon; a note only when a day is nearly full */
   function daysRow(days, sel) {
-    return '<div class="bk-days" role="group" aria-label="Ден">' + days.map(function (d, i) {
-      var n = d.starts.length, on = i === sel;
-      var small = d.closed ? 'почивка' : n ? n + ' своб.' : 'пълно';
-      return '<button type="button" class="bk-day" data-day="' + i + '" aria-pressed="' + on + '"' + (d.closed ? ' disabled' : '') +
-        ' aria-label="' + esc(dayShort(d.date) + ', ' + small) + '"><b>' + (offset(d.date) === 0 ? 'Днес' : DN[d.date.getDay()]) +
-        '</b><span>' + d.date.getDate() + '</span><small>' + small + '</small></button>';
+    if (!days.length) return '';
+    var m0 = days[0].date.getMonth(), m1 = days[days.length - 1].date.getMonth();
+    var h = '<p class="bk-mon">' + MONTHS[m0] + (m1 !== m0 ? ' – ' + MONTHS[m1] : '') + '</p><div class="bk-days" role="group" aria-label="Ден">' +
+      ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(function (w) { return '<span class="bk-wd" aria-hidden="true">' + w + '</span>'; }).join('');
+    for (var k = (days[0].date.getDay() + 6) % 7; k > 0; k--) h += '<span aria-hidden="true"></span>';
+    return h + days.map(function (d, i) {
+      var n = d.starts.length, on = i === sel, today = offset(d.date) === 0;
+      var say = d.closed ? 'почивка' : !n ? 'пълно' : n === 1 ? 'последен час' : n <= 3 ? 'още ' + n : '';
+      var note = d.closed ? '' : !n ? 'пълно' : n === 1 ? 'последен' : n <= 3 ? 'още ' + n : '';
+      return '<button type="button" class="bk-day' + (!d.closed && !n ? ' is-full' : '') + (today ? ' is-today' : '') + '" data-day="' + i + '" aria-pressed="' + on + '"' +
+        (d.closed ? ' disabled' : '') + ' aria-label="' + esc((today ? 'Днес, ' : '') + dayShort(d.date) + (say ? ', ' + say : '')) + '"><span>' + d.date.getDate() +
+        '</span>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
     }).join('') + '</div>';
   }
 
@@ -71,10 +79,21 @@
       '<p class="bk-hint" id="bk-hint">' + (badPhone ? 'Провери номера.' : '') + '</p></div>' +
       '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="privacy.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p>' +
       '<button type="button" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (ready && !st.busy ? '' : ' disabled') + '>' +
-      (st.busy ? 'Записвам…' : 'Запази' + (barber ? ' при ' + esc(barber.short) : '')) +
-      (svc && st.start != null && st.start >= 0 ? '<small>' + esc(summaryLine(st, svc)) + '</small>' : '') + '</button>';
+      (st.busy ? 'Записвам…' : 'Запази' + (st.day && st.start != null && st.start >= 0 ? ' · ' + DN[st.day.getDay()] + ' ' + hm(st.start) : '')) + '</button>';
     if (st.error === 'failed') h += '<p class="bk-err" role="alert">Нещо се обърка. Опитай пак или ми пиши във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.</p>';
     return h;
+  }
+
+  /* last step: what was picked, as a bill; each line can jump back to its step */
+  function bill(st, svc, barber) {
+    function row(k, v, edit) {
+      return '<div class="bk-bill__row"><span>' + k + (edit != null ? '<button type="button" class="bk-bill__e" data-edit="' + edit + '">смени</button>' : '') +
+        '</span><i aria-hidden="true"></i><span>' + v + '</span></div>';
+    }
+    return '<div class="bk-bill"><div class="bk-bill__when"><b>' + dayShort(st.day) + ' · ' + hm(st.start) + '</b>' +
+      '<button type="button" class="bk-bill__e" data-edit="2">смени</button><small>При ' + esc(barber.name) + ' · ' + (svc.dur < 60 ? svc.dur + ' мин' : '1 ч') + '</small></div>' +
+      row(esc(svc.name), svc.price + ' €', 0) + (st.wash ? row('Измиване', 'безплатно') : '') + row('Барбер', esc(barber.name), 1) +
+      '<div class="bk-bill__tot"><span>Общо</span><span>' + svc.price + ' €</span></div><p class="bk-bill__note">Плащаш на място.</p></div>';
   }
   function formReady(st) { return String(st.name || '').trim().length >= 2 && B.validPhone(st.phone); }
 
@@ -109,7 +128,7 @@
 
   window.CorteBookingUI = {
     esc: esc, hm: hm, dayShort: dayShort, dayWord: dayWord, sameDay: sameDay, firstFreeText: firstFreeText,
-    daysRow: daysRow, timeChips: timeChips, nudge: nudge, form: form, formReady: formReady,
+    daysRow: daysRow, timeChips: timeChips, nudge: nudge, form: form, bill: bill, formReady: formReady,
     card: card, rebookCard: rebookCard, downloadIcs: downloadIcs, summaryLine: summaryLine,
     HORIZON: 14, WHATSAPP: WHATSAPP
   };

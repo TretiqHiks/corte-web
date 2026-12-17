@@ -109,6 +109,7 @@
   /* ---------- render ---------- */
   function doneLines() {
     var h = '', s = svc();
+    if (st.step === 3) return '';   /* the bill on the last step shows all of it */
     if (st.step > 0 && s) h += '<button type="button" class="bk-dl" data-edit="0"><span class="bk-dl__k">Услуга</span><span class="bk-dl__v">' +
       esc(s.name) + (st.wash ? ' + измиване' : '') + ' · ' + s.price + ' €</span><span class="bk-dl__e">Смени</span></button>';
     if ((st.step > 1 || st.step === 0) && st.barberId) h += '<button type="button" class="bk-dl" data-edit="1"><span class="bk-dl__k">Барбер</span><img src="' + esc(bar().img) + '" alt=""><span class="bk-dl__v">' +
@@ -136,7 +137,7 @@
         var on = st.barberId === b.id;
         return '<button type="button" class="bk-bar' + (st.barberId && !on ? ' is-off' : '') + '" data-barber="' + b.id + '" aria-pressed="' + on + '">' +
           '<span class="bk-bar__f"><canvas width="560" height="752" aria-hidden="true"></canvas></span><span class="bk-bar__n">' + esc(b.name) +
-          '</span><span class="bk-bar__s">Първи свободен: ' + U.firstFreeText(slots(b.id) || []) + '</span></button>';
+          '</span><span class="bk-bar__s">Първи свободен час<b>' + U.firstFreeText(slots(b.id) || []) + '</b></span></button>';
       }).join('') + '</div><p class="bk-say">' + (st.barberId ? '„' + esc(bar().hello) + '“' : '') + '</p>';
     } else if (st.step === 2) {
       var d = slots(), day = d[st.dayIdx], od = slots(other().id);
@@ -144,7 +145,7 @@
       h += U.daysRow(d, st.dayIdx) + U.timeChips(day.starts, st.start, day.closed) + U.nudge(day.starts, od[st.dayIdx].starts, other(), day.date);
     } else {
       var s3 = { name: st.name, phone: st.phone, phoneTouched: st.phoneTouched, busy: st.busy, error: st.error, day: slots()[st.dayIdx].date, start: st.start, wash: st.wash };
-      h += U.form(s3, svc(), bar(), U.formReady(st));
+      h += U.bill(s3, svc(), bar()) + U.form(s3, svc(), bar(), U.formReady(st));
     }
     return h;
   }
@@ -158,7 +159,7 @@
       return;
     }
     root.innerHTML = '<div class="bk-prog" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i <= st.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
-      doneLines() + '<div class="' + (animate && !REDUCED ? 'bk-in' : '') + (st.step === 3 ? ' bk-final' : '') + '"><div class="bk-eyebrow">Стъпка ' + (st.step + 1) + ' от 4</div>' +
+      doneLines() + '<div class="' + (animate && !REDUCED ? 'bk-in' : '') + (st.step === 3 ? ' bk-final' : '') + '">' +
       '<h3 class="bk-h" tabindex="-1">' + HEADS[st.step] + '</h3>' + stepHTML() + '</div>';
     if (st.step === 1) {
       BARBERS.forEach(function (b) {
