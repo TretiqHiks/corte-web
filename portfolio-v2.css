@@ -10,12 +10,13 @@
 @media (min-width: 1280px) { .pgal { column-gap: 28px; } }
 
 .pgal__item {
-  position: relative; display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0;
-  break-inside: avoid; overflow: hidden; border-radius: 10px; cursor: pointer;
+  position: relative; display: block; width: 100%; margin: 0 0 10px; padding: 0;
+  border: 1px solid var(--corte-line);
+  break-inside: avoid; overflow: hidden; border-radius: var(--corte-radius-frame); cursor: pointer;
   background: var(--corte-void); box-shadow: 0 0 0 1px transparent;
   transition: box-shadow 500ms var(--corte-ease-blade);
 }
-@media (min-width: 768px)  { .pgal__item { margin-bottom: 20px; border-radius: 12px; } }
+@media (min-width: 768px)  { .pgal__item { margin-bottom: 20px; } }
 @media (min-width: 1280px) { .pgal__item { margin-bottom: 28px; } }
 
 .pgal__item img {
@@ -43,24 +44,8 @@
   .pgal__item img, .pgal__cap { transition: none; }
 }
 
-/* Header wordmark: the same CORTÉ mark as the menu overlay (.menuov__mark):
-   chrome-filled letters with the red É, larger, linking to the landing page. */
-.ihead__mark {
-  display: inline-block; padding: 4px 2px;
-  font-family: var(--corte-font-wordmark); font-weight: var(--corte-weight-black);
-  font-size: 44px; line-height: 1; letter-spacing: var(--corte-track-wordmark); text-transform: uppercase;
-  text-decoration: none;
-  background-image: var(--corte-chrome-flat);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-@media (min-width: 768px) { .ihead__mark { font-size: 64px; background-image: var(--corte-chrome); } }
-.ihead__mark:focus-visible { outline: 2px solid var(--corte-text); outline-offset: 4px; }
-/* phones: the logo already goes home, so the back arrow makes room for it */
-@media (max-width: 767px) { .ihead [data-ihead-back] { display: none; } }
-/* keep the header above the page vignette (z 54) so the logo is as bright
-   as in the menu; the menu (60) and lightbox (70) still cover it */
-.ihead { z-index: 56; }
+/* The header wordmark, its z-index and the phone back-button rule moved to
+   interior.css (2026-12-17) so both interior pages share one header. */
 
 /* Concrete ground, the same tile and veil as the landing page (.page in
    bg-texture.css), on the scrolling shell so it runs behind every section. */

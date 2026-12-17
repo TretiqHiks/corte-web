@@ -57,7 +57,13 @@ def run_a(browser):
     a.locator(".bk-time").first.click()
     a.locator("#bk-name").wait_for(timeout=3000)
     check("A: time tap advances to form", True)
-    check("A: button disabled while empty", a.locator("#bk-go").is_disabled())
+    # F-24: the button stays enabled; a tap with empty fields shows an error under each field
+    a.locator("#bk-name").fill(""); a.locator("#bk-phone").fill("")
+    a.locator("#bk-go").click()
+    page.wait_for_timeout(150)
+    check("A: empty submit -> enabled button, both field errors, still on form",
+          (not a.locator("#bk-go").is_disabled()) and "Напиши името си" in a.locator("#bk-name-hint").inner_text()
+          and "0888 123 456" in a.locator("#bk-hint").inner_text() and a.locator(".bk-card").count() == 0)
     a.locator("#bk-name").fill("Иван")
     a.locator("#bk-phone").fill("0888123456")
     go = a.locator("#bk-go")

@@ -107,6 +107,8 @@
   --corte-size-h1-fluid:      clamp(2.4414rem, 1.20rem + 5.2vw, 3.8147rem);
   --corte-size-display-fluid: clamp(3.0518rem, 1.35rem + 7.1vw, 4.7684rem);
   --corte-size-hero-fluid:    clamp(3.0518rem, 0.90rem + 9.0vw, 5.9605rem);
+  /* one size for every section h2 (34px at 390, ~76px at 1440) */
+  --corte-size-section:       clamp(2.125rem, 1.1rem + 4vw, 4.75rem);
   --corte-leading-tight:   1.02;
   --corte-leading-snug:    1.14;
   --corte-leading-normal:  1.42;
@@ -144,6 +146,8 @@
   --corte-radius-none:  0;   --corte-radius-xs:  2px;
   --corte-radius-sm:    3px; --corte-radius-md:  6px;
   --corte-radius-pill:  999px;
+  /* photo frames and grid cells share one radius; pills keep 999px */
+  --corte-radius-frame: 6px;
   --corte-border-hairline: 1px;
   --corte-border-strong:   2px;
   --corte-border-accent:   3px;
@@ -405,12 +409,14 @@ html.lenis, html.lenis body { height: auto; }
    -------------------------------------------------------------------------- */
 .pill {
   display: inline-flex; align-items: center; gap: 8px;
+  justify-content: center;
+  min-height: 48px;
   border-radius: var(--corte-radius-pill);
-  padding: 14px 32px;
+  padding: 0 32px;
   font-family: var(--corte-font-heading);
   font-weight: var(--corte-weight-semibold);
-  font-size: 14px; line-height: 20px;
-  letter-spacing: 2px; text-transform: uppercase;
+  font-size: 14px; line-height: 1;
+  letter-spacing: .14em; text-transform: uppercase;
   border: 1px solid transparent;
   transition: background-color 400ms var(--corte-ease-blade),
               border-color 400ms var(--corte-ease-blade),
@@ -440,12 +446,13 @@ html.lenis, html.lenis body { height: auto; }
 .pill--outline {
   border-color: var(--corte-line);
   color: var(--corte-text);
-  padding: 14px 28px;
+  padding: 0 28px;
 }
 .pill--outline:hover { border-color: var(--corte-chrome-plate); background: var(--corte-chrome-plate); color: var(--corte-text-inverse); }
 
-.pill--sm { padding: 12px 28px; }
-.pill--xs { padding: 10px 24px; font-size: 12px; letter-spacing: 1.5px; }
+.pill--sm { padding: 0 28px; }
+.pill--lg { min-height: 56px; padding: 0 36px; }
+.pill--xs { padding: 0 24px; }
 .pill--xs .ico { width: 14px; height: 14px; }
 
 /* ==========================================================================
@@ -542,6 +549,9 @@ html.lenis, html.lenis body { height: auto; }
 .totop.is-on { opacity: 1; transform: scale(1); pointer-events: auto; }
 .totop:hover { border-color: var(--corte-chrome-plate); }
 @media (min-width: 768px) { .totop { bottom: 28px; left: 28px; } }
+/* phones: the peek bar already returns to the top, and the button sat on
+   content and next to the booking submit */
+@media (max-width: 767px) { .totop { display: none; } }
 
 /* 0.6 entrance wordmark.
 
@@ -632,13 +642,12 @@ html.lenis, html.lenis body { height: auto; }
   display: flex; flex-direction: column; gap: 16px;
   padding-top: 20px; border-top: var(--corte-border);
 }
-.menuov__small { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
-  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--corte-text-secondary); }
-.menuov__small a { transition: color 300ms var(--corte-ease-blade); }
-.menuov__small a:hover { color: var(--corte-text); }
+/* The section links live in .menuov__links at full size (2026-12-17); the
+   foot carries only the phone, the handle and the social icons. */
 .menuov__contact { display: flex; gap: 20px; flex-wrap: wrap;
-  font-family: var(--corte-font-mono); font-size: 13px; color: var(--corte-text-secondary); }
+  font-family: var(--corte-font-body); font-variant-numeric: tabular-nums;
+  font-size: 15px; color: var(--corte-text-secondary); }
+.menuov__contact a { display: inline-flex; align-items: center; min-height: 44px; }
 .menuov__socials { display: flex; gap: 12px; }
 .menuov__socials a {
   width: 40px; height: 40px; border-radius: 50%;
@@ -802,7 +811,10 @@ html.lenis, html.lenis body { height: auto; }
 .ico--20 { width: 20px; height: 20px; }
 
 .hero__scrollcue { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.hero__desk .hero__scrollcue { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); z-index: 30; }
+.hero__desk .hero__scrollcue { position: absolute; bottom: 36px; left: 0; right: 0; margin-inline: auto;
+  width: max-content; z-index: 30;
+  /* the label's 3px tracking trails after the last letter; balance it */
+  padding-left: 3px; }
 .hero__scrollcue-label { font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
   font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--corte-text-secondary); }
 .hero__scrollcue-track { position: relative; height: 36px; width: 1px; overflow: hidden; background: rgba(164,164,156,.2); }
@@ -1104,16 +1116,16 @@ html.lenis, html.lenis body { height: auto; }
 .work { overflow: hidden; background: var(--corte-ground); padding: 112px 0; }
 .work__head { margin: 0 auto; max-width: 768px; padding: 0 24px; text-align: center; }
 .work__title {
-  margin-top: 20px;
+  margin: 20px auto 0; max-width: 18ch;
   font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
   font-stretch: var(--corte-width-condensed);
   font-size: clamp(34px, 6vw, 76px); line-height: .95;
   letter-spacing: var(--corte-track-display); text-transform: uppercase; color: var(--corte-text);
 }
 .work__lead {
-  margin: 20px auto 0; max-width: 576px;
-  font-family: var(--corte-font-body); font-weight: 300; font-size: 13px;
-  line-height: 1.625; letter-spacing: .06em; text-transform: uppercase; color: var(--corte-text-secondary);
+  margin: 20px auto 0; max-width: 52ch;
+  font: 400 17px/1.55 var(--corte-font-body);
+  letter-spacing: 0; text-transform: none; color: var(--corte-text-secondary);
 }
 .work__row { display: none; }
 .work__mob { margin-top: 40px; padding: 0 20px; display: flex; gap: 10px; }
@@ -1131,9 +1143,10 @@ html.lenis, html.lenis body { height: auto; }
   .work { padding: 144px 0; }
   .work__head { padding: 0 48px; }
   .work__mob { display: none; }
-  .work__row { margin-top: 56px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .work__row { margin-top: 56px; display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding-inline: 40px; }
   .work__tile {
-    position: relative; width: clamp(220px, 27vw, 400px); flex-shrink: 0; overflow: hidden;
+    position: relative; flex: 1 1 0; min-width: 0; max-width: 400px; overflow: hidden;
     background: var(--corte-void);
     border-radius: var(--corte-radius-md); border: var(--corte-border-active);
   }
@@ -1271,15 +1284,18 @@ html.lenis, html.lenis body { height: auto; }
 /* ==========================================================================
    S09 REVIEWS. Sticky heading behind an overlapping card stream.
    ========================================================================== */
-.rev { position: relative; background: var(--corte-ground); }
+.rev { position: relative; background: var(--corte-ground); padding-top: 72px; }
 .rev__fade { will-change: opacity; }
+/* The heading used to be sticky behind the card stream, which hid it behind
+   the first card on phones and half-covered it on desktop. It is now a
+   static band above the stream at every width. */
 .rev__head {
-  pointer-events: none; position: sticky; top: 0; z-index: 0;
-  display: flex; height: 100vh; flex-direction: column;
-  align-items: center; justify-content: center; padding: 0 24px; text-align: center;
+  position: relative; z-index: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 0 24px 48px; text-align: center;
 }
 .rev__title {
-  margin: 24px auto 0; max-width: 672px;
+  margin: 0 auto; max-width: 672px;
   font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
   font-stretch: var(--corte-width-condensed);
   font-size: 34px; line-height: 1.05; letter-spacing: var(--corte-track-display);
@@ -1290,7 +1306,7 @@ html.lenis, html.lenis body { height: auto; }
 .stars .ico { fill: currentColor; stroke-width: 1; }
 .rev__ratingtext { font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
   font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--corte-text-secondary); }
-.rev__stream { position: relative; z-index: 10; margin-top: -100vh; padding: 60vh 24px 10vh; }
+.rev__stream { position: relative; z-index: 10; padding: 0 24px 10vh; }
 .rev__stack { margin: 0 auto; max-width: 448px; display: flex; flex-direction: column; gap: 28px; }
 .quote {
   position: relative; width: 100%; overflow: hidden;
@@ -1303,7 +1319,7 @@ html.lenis, html.lenis body { height: auto; }
 .quote:hover { border-color: var(--corte-chrome-dark); transform: translateY(-6px); }
 .quote__hair { pointer-events: none; position: absolute; inset-inline: 0; top: 0; height: 1px;
   background: linear-gradient(to right, transparent, var(--hair-mid), transparent); }
-.quote__glyph { pointer-events: none; position: absolute; right: -4px; top: -28px; user-select: none;
+.quote__glyph { pointer-events: none; position: absolute; right: 16px; top: 4px; user-select: none;
   font-family: var(--corte-font-display); font-style: italic; font-size: 130px; line-height: 1;
   color: var(--glow-soft); }
 .quote blockquote {
@@ -1325,7 +1341,8 @@ html.lenis, html.lenis body { height: auto; }
 .rev__sentinel { height: 1px; }
 @media (min-width: 640px) { .rev__stack { max-width: 512px; } }
 @media (min-width: 768px) {
-  .rev__title { font-size: 64px; }
+  .rev { padding-top: 96px; }
+  .rev__head { padding-bottom: 64px; }
   .rev__stack { max-width: 1024px; gap: 80px; }
   .quote { width: 420px; padding: 32px; }
   .quote--right { align-self: flex-end; }
@@ -1507,8 +1524,10 @@ html.lenis, html.lenis body { height: auto; }
 .faq__ico { flex-shrink: 0; color: var(--corte-text-secondary); transition: transform 300ms var(--corte-ease-blade), color 300ms var(--corte-ease-blade); }
 /* the open marker is this section's single live state, so it takes red */
 .faq__item.is-open .faq__ico { transform: rotate(45deg); color: var(--corte-red-text); }
-.faq__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 350ms var(--house); }
-.faq__item.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__a { display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows 350ms var(--house), visibility 0s linear 350ms; }
+.faq__item.is-open .faq__a { grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows 350ms var(--house), visibility 0s; }
 .faq__a-in { min-height: 0; overflow: hidden; }
 .faq__a p { padding: 0 32px 20px 0; font-family: var(--corte-font-body); font-weight: 300;
   font-size: 14px; line-height: 1.625; color: var(--corte-text-secondary); }
@@ -1645,12 +1664,14 @@ html.lenis, html.lenis body { height: auto; }
   transition: color 150ms var(--corte-ease-blade); word-break: break-word;
 }
 .contact__rowvalue:hover { color: var(--corte-text-secondary); }
+span.contact__rowvalue:hover { color: var(--corte-text); }
 .contact__pills { display: flex; flex-wrap: wrap; gap: 12px; }
 .socialpill {
-  display: inline-flex; align-items: center; gap: 8px;
+  /* the 48px outline pill, same label style as .pill */
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
   border-radius: var(--corte-radius-pill); border: 1px solid var(--corte-line);
-  padding: 8px 16px; font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
-  font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--corte-text);
+  padding: 0 24px; font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
+  font-size: 14px; line-height: 1; letter-spacing: .14em; text-transform: uppercase; color: var(--corte-text);
   transition: border-color 150ms var(--corte-ease-blade);
 }
 .socialpill:hover { border-color: var(--corte-chrome-plate); }
@@ -1659,6 +1680,7 @@ html.lenis, html.lenis body { height: auto; }
   .form__row { grid-template-columns: 1fr 1fr; }
   .contact__row { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; }
   .contact__rowvalue { text-align: right; }
+  .contact__rowlabel { flex-shrink: 0; white-space: nowrap; }
 }
 @media (min-width: 768px) {
   .contact { padding: 128px 48px; }
@@ -1756,3 +1778,15 @@ html.lenis, html.lenis body { height: auto; }
 .contact__map iframe { display: block; width: 100%; height: 100%; border: 0;
   filter: invert(.9) hue-rotate(180deg) grayscale(.6) contrast(.92) brightness(.95); }
 .contact__map:hover iframe { filter: invert(.9) hue-rotate(180deg) grayscale(.2) contrast(.92); }
+
+/* ==========================================================================
+   2026-12-17 UX PASS
+   ========================================================================== */
+/* F-15: no widows in display type */
+h1, h2, .bk-h, .ctaband__title, .contact__rowvalue, .bk-card__say { text-wrap: balance; }
+
+/* F-13: headings focused after an in-page jump show no ring on mouse use */
+h1[tabindex="-1"]:focus:not(:focus-visible),
+h2[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+a.rev__ratingtext { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

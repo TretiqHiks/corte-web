@@ -19,12 +19,19 @@
 /* story */
 .story__est { font-size: 15px; }
 
-/* uppercase section leads (portfolio, booking, team) */
-.work__lead, .book__lead, .team__lead { font-size: 15px; }
-@media (min-width: 768px) { .work__lead, .book__lead, .team__lead { font-size: 16px; } }
+/* uppercase section leads (booking, team). The portfolio lead is sentence
+   case at 17px since 2026-12-17, see styles.css. */
+.book__lead, .team__lead { font-size: 15px; }
+@media (min-width: 768px) { .book__lead, .team__lead { font-size: 16px; } }
 
-/* buttons */
-.pill--xs { font-size: 13px; }
+/* One section-heading size (2026-12-17). Every section h2 on every page
+   takes --corte-size-section; the booking step heading (.bk-h) keeps its own. */
+.team__title, .work__title, .rev__title, .book__title, .faq__title, .ctaband__title {
+  font-size: var(--corte-size-section);
+}
+
+/* buttons: one label size for every pill (2026-12-17) */
+.pill--xs { font-size: 14px; }
 .rail__hint { font-size: 13px; }
 
 /* reviews */

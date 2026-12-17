@@ -3,7 +3,8 @@
    0.00-0.28  shears slide in, wide open
    0.28-0.60  they cut along the line, closing as you scroll
    0.60       snap shut: flash + short vibration
-   0.66-0.95  the screen splits, top half up, bottom half down, shears leave */
+   0.66-0.95  the screen splits, top half up, bottom half down, shears leave
+   0.85-0.97  "Сядай." and the booking pill fade in behind the split */
 (function () {
   var target = document.getElementById('booking');
   if (!target) return;
@@ -11,7 +12,7 @@
   el.className = 'bigsnip';
   el.innerHTML =
     '<div class="bigsnip__pin">' +
-      '<div class="bigsnip__reveal"><a class="bigsnip__cta" href="#booking">Запази час <i aria-hidden="true">↓</i></a><b aria-hidden="true">Сядай.</b></div>' +
+      '<div class="bigsnip__reveal"><b aria-hidden="true">Сядай.</b><a class="pill pill--primary bigsnip__cta" href="#booking">Запази час <svg class="ico" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></div>' +
       '<div class="bigsnip__half bigsnip__half--t" aria-hidden="true"><div class="bigsnip__word"><span>Под<i>-</i></span><span>стрижка?</span></div></div>' +
       '<div class="bigsnip__half bigsnip__half--b" aria-hidden="true"><div class="bigsnip__word"><span>Под<i>-</i></span><span>стрижка?</span></div></div>' +
       '<div class="bigsnip__line" aria-hidden="true"></div>' +
@@ -66,9 +67,12 @@
     var t = V ? 'translateX(' : 'translateY(', far = V ? 86 : 52;
     top.style.transform = t + (-e3 * far) + '%)';
     bot.style.transform = t + (e3 * far) + '%)';
-    rev.style.opacity = e3; rev.style.transform = 'scale(' + (.92 + .08 * e3) + ')';
+    /* the reveal stays hidden through the messy in-between frames of the
+       split and only fades in once the halves are nearly clear */
+    var e4 = ease(seg(p, .85, .97));
+    rev.style.opacity = e4; rev.style.transform = 'scale(' + (.92 + .08 * e4) + ')';
     /* the button only takes clicks / focus once the split has opened it up */
-    var open = e3 > .6;
+    var open = e4 > .6;
     rev.style.pointerEvents = open ? 'auto' : 'none';
     if (open) cta.removeAttribute('tabindex'); else cta.setAttribute('tabindex', '-1');
 

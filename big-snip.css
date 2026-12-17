@@ -2,7 +2,7 @@
    The block is pinned while you scroll through it: a pair of chrome shears
    slides in, closes as you scroll, snaps shut on the line and the screen
    splits open, top half up, bottom half down. */
-.bigsnip { position: relative; height: 260vh; height: 260svh; }
+.bigsnip { position: relative; height: 160vh; height: 160svh; }
 .bigsnip__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
 /* what the cut reveals, sitting behind the two halves */
@@ -15,16 +15,9 @@
   font-size: clamp(56px, 16vw, 160px); line-height: 1; color: var(--corte-text);
 }
 .bigsnip__reveal { pointer-events: none; }
-/* "Запази час": a pill that scrolls down to the booking section */
-.bigsnip__cta {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 99px;
-  border: 1px solid rgba(166, 3, 8, .7); background: rgba(166, 3, 8, .12); text-decoration: none;
-  font: 600 13px/1 var(--corte-font-heading); letter-spacing: .3em; text-transform: uppercase; color: var(--corte-red-text);
-  transition: background .25s, border-color .25s, color .25s;
-}
-.bigsnip__cta i { font-style: normal; letter-spacing: 0; font-size: 15px; animation: bigsnip-nudge 1.6s ease-in-out infinite; }
-.bigsnip__cta:hover, .bigsnip__cta:focus-visible { background: var(--corte-red, #a60308); border-color: var(--corte-red, #a60308); color: var(--corte-text); }
-@keyframes bigsnip-nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+/* "Запази час" under "Сядай.": the standard .pill.pill--primary, which
+   scrolls down to the booking section; its arrow points down */
+.bigsnip__cta:hover .ico { transform: translateY(4px); }
 
 /* the two halves of the screen */
 .bigsnip__half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; will-change: transform;
@@ -69,8 +62,6 @@
   .bigsnip__word { flex-direction: column; row-gap: .16em; font-size: 17.5vw; line-height: .9; }
   .bigsnip__word i { display: inline; }
   .bigsnip__sc { width: 140vw; }
-  .bigsnip__cta { min-height: 56px; padding: 0 30px; font-size: 15px; }
-  .bigsnip__cta i { font-size: 18px; }
   .bigsnip__reveal { gap: 18px; }
 }
 
@@ -93,5 +84,4 @@
   .bigsnip__pin { position: relative; height: 70vh; }
   .bigsnip__half, .bigsnip__sc, .bigsnip__line { display: none; }
   .bigsnip__reveal { opacity: 1; transform: none; pointer-events: auto; }
-  .bigsnip__cta i { animation: none; }
 }

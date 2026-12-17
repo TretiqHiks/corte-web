@@ -39,15 +39,15 @@
     return h + days.map(function (d, i) {
       var n = d.starts.length, on = i === sel, today = offset(d.date) === 0;
       var say = d.closed ? 'почивка' : !n ? 'пълно' : n === 1 ? 'последен час' : n <= 3 ? 'още ' + n : '';
-      var note = d.closed ? '' : !n ? 'пълно' : n === 1 ? 'последен' : n <= 3 ? 'още ' + n : '';
-      return '<button type="button" class="bk-day' + (!d.closed && !n ? ' is-full' : '') + (today ? ' is-today' : '') + '" data-day="' + i + '" aria-pressed="' + on + '"' +
+      var note = d.closed ? 'почивка' : !n ? 'пълно' : n === 1 ? 'последен' : n <= 3 ? 'още ' + n : '';
+      return '<button type="button" class="bk-day' + (d.closed ? ' is-closed' : !n ? ' is-full' : '') + (today ? ' is-today' : '') + '" data-day="' + i + '" aria-pressed="' + on + '"' +
         (d.closed ? ' disabled' : '') + ' aria-label="' + esc((today ? 'Днес, ' : '') + dayShort(d.date) + (say ? ', ' + say : '')) + '"><span>' + d.date.getDate() +
         '</span>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div><p class="bk-closed">Нед и Пон почиваме.</p>';
   }
 
   function timeChips(starts, sel, closed) {
-    if (!starts.length) return '<p class="bk-none">' + (closed ? 'В неделя почиваме.' : 'Този ден съм пълен.') + '</p>';
+    if (!starts.length) return '<p class="bk-none">' + (closed ? 'В този ден почиваме.' : 'Този ден съм пълен.') + '</p>';
     function g(label, arr) {
       if (!arr.length) return '';
       return '<div class="bk-tgrp"><div class="bk-tgrp__l">' + label + '</div><div class="bk-times" role="group" aria-label="' + label + '">' +
@@ -69,30 +69,53 @@
     return dayShort(st.day) + ' в ' + hm(st.start) + ' · ' + svc.name + (st.wash ? ' + измиване' : '') + ' · ' + svc.price + ' €';
   }
 
-  /* st: {name, phone, phoneTouched, busy, error, day?, start?, wash}; svc/barber may be null on B */
-  function form(st, svc, barber, ready) {
-    var badPhone = st.phoneTouched && st.phone && !B.validPhone(st.phone);
-    var h = '<div class="bk-form">' +
+  /* field errors: shown on blur (phone) or after a tap on "Запази" with something missing (both) */
+  function nameErr(st) { return st.tried && String(st.name || '').trim().length < 2 ? 'Напиши името си.' : ''; }
+  function phoneErr(st) {
+    if (B.validPhone(st.phone)) return '';
+    if (st.phone && (st.phoneTouched || st.tried)) return 'Провери номера, например 0888 123 456.';
+    return st.tried ? 'Напиши телефон, например 0888 123 456.' : '';
+  }
+  /* st: {name, phone, phoneTouched, tried, busy, error, tsAsk, day?, start?, wash}. The button stays enabled: a tap with
+     something missing shows what. While busy it is aria-disabled (not disabled), so keyboard focus stays on it.
+     .bk-ts-slot is where booking-a.js re-attaches the Turnstile node after every render. */
+  function form(st, svc, barber) {
+    var ne = nameErr(st), pe = phoneErr(st);
+    var label = st.busy ? (st.tsAsk ? 'Потвърди, че не си робот' : 'Записвам…') :
+      'Запази' + (st.day && st.start != null && st.start >= 0 ? ' · ' + DN[st.day.getDay()] + ' ' + hm(st.start) : '');
+    var h = '<form class="bk-f" id="bk-f" novalidate><div class="bk-form">' +
       '<input class="bk-hp" id="bk-hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<label class="bk-sr" for="bk-name">Име</label><input class="bk-inp" id="bk-name" autocomplete="given-name" placeholder="Име" value="' + esc(st.name) + '">' +
-      '<label class="bk-sr" for="bk-phone">Телефон</label><input class="bk-inp" id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" value="' + esc(st.phone) + '"' +
-      (badPhone ? ' aria-invalid="true" aria-describedby="bk-hint"' : '') + '>' +
-      '<p class="bk-hint" id="bk-hint">' + (badPhone ? 'Провери номера.' : '') + '</p></div>' +
+      '<label class="bk-fl" for="bk-name">Име</label><input class="bk-inp" id="bk-name" name="name" autocomplete="given-name" enterkeyhint="next" required aria-required="true" value="' + esc(st.name) + '"' +
+      (ne ? ' aria-invalid="true"' : '') + ' aria-describedby="bk-name-hint">' +
+      '<p class="bk-hint" id="bk-name-hint" aria-live="polite">' + ne + '</p>' +
+      '<label class="bk-fl" for="bk-phone">Телефон</label><input class="bk-inp" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" required aria-required="true" value="' + esc(st.phone) + '"' +
+      (pe ? ' aria-invalid="true"' : '') + ' aria-describedby="bk-hint">' +
+      '<p class="bk-hint" id="bk-hint" aria-live="polite">' + pe + '</p></div>' +
       '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="privacy.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p>' +
-      '<button type="button" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (ready && !st.busy ? '' : ' disabled') + '>' +
-      (st.busy ? 'Записвам…' : 'Запази' + (st.day && st.start != null && st.start >= 0 ? ' · ' + DN[st.day.getDay()] + ' ' + hm(st.start) : '')) + '</button>';
-    if (st.error === 'failed') h += '<p class="bk-err" role="alert">Нещо се обърка. Опитай пак или ми пиши във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.</p>';
+      '<div class="bk-ts-slot"></div>' +
+      '<button type="submit" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (st.busy ? ' aria-disabled="true"' : '') + '>' + label + '</button></form>';
+    if (st.error === 'failed') h += '<p class="bk-err" role="alert" tabindex="-1">Нещо се обърка. Опитай пак или ми пиши във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.</p>';
+    if (st.error === 'robot') h += '<p class="bk-err" role="alert" tabindex="-1">Не успяхме да потвърдим, че не си робот. Опитай пак или се обади на <a href="' + TEL + '">089 614 6141</a> и ще те запишем.</p>';
     return h;
   }
+
+  /* free times could not be loaded (live mode, API down): say so, never "пълно" */
+  function slotsError() {
+    return '<div class="bk-fail" role="alert"><p>Не успяхме да заредим свободните часове. Обади се на 089 614 6141 и ще те запишем.</p>' +
+      '<a class="bk-call" href="' + TEL + '">Обади се: 089 614 6141</a>' +
+      '<button type="button" class="bk-retry" data-retry>Опитай пак</button></div>';
+  }
+  function slotsWait() { return '<p class="bk-wait bk-loading" role="status">Зареждам свободните часове…</p>'; }
 
   /* last step: what was picked, as a bill; each line can jump back to its step */
   function bill(st, svc, barber) {
     function row(k, v, edit) {
-      return '<div class="bk-bill__row"><span>' + k + (edit != null ? '<button type="button" class="bk-bill__e" data-edit="' + edit + '">смени</button>' : '') +
-        '</span><i aria-hidden="true"></i><span>' + v + '</span></div>';
+      if (edit == null) return '<div class="bk-bill__row"><span>' + k + '</span><i aria-hidden="true"></i><span>' + v + '</span></div>';
+      return '<button type="button" class="bk-bill__row is-edit" data-edit="' + edit + '"><span>' + k + '</span><i aria-hidden="true"></i><span>' + v +
+        '</span><span class="bk-bill__e">Смени</span></button>';
     }
-    return '<div class="bk-bill"><div class="bk-bill__when"><b>' + dayShort(st.day) + ' · ' + hm(st.start) + '</b>' +
-      '<button type="button" class="bk-bill__e" data-edit="2">смени</button><small>При ' + esc(barber.name) + ' · ' + (svc.dur < 60 ? svc.dur + ' мин' : '1 ч') + '</small></div>' +
+    return '<div class="bk-bill"><button type="button" class="bk-bill__when" data-edit="2"><span class="bk-bill__wt"><b>' + dayShort(st.day) + ' · ' + hm(st.start) + '</b>' +
+      '<small>При ' + esc(barber.name) + ' · ' + (svc.dur < 60 ? svc.dur + ' мин' : '1 ч') + '</small></span><span class="bk-bill__e">Смени</span></button>' +
       row(esc(svc.name), svc.price + ' €', 0) + (st.wash ? row('Измиване', 'безплатно') : '') + row('Барбер', esc(barber.name), 1) +
       '<div class="bk-bill__tot"><span>Общо</span><span>' + svc.price + ' €</span></div><p class="bk-bill__note">Плащаш на място.</p></div>';
   }
@@ -130,7 +153,8 @@
   window.CorteBookingUI = {
     esc: esc, hm: hm, dayShort: dayShort, dayWord: dayWord, sameDay: sameDay, firstFreeText: firstFreeText,
     daysRow: daysRow, timeChips: timeChips, nudge: nudge, form: form, bill: bill, formReady: formReady,
+    nameErr: nameErr, phoneErr: phoneErr, slotsError: slotsError, slotsWait: slotsWait,
     card: card, rebookCard: rebookCard, downloadIcs: downloadIcs, summaryLine: summaryLine,
-    HORIZON: 14, WHATSAPP: WHATSAPP
+    HORIZON: 14, WHATSAPP: WHATSAPP, TEL: TEL
   };
 })();

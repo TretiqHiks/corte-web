@@ -10,8 +10,9 @@
         link, exactly as the source has it).
      3. Run the portfolio lightbox, if the page mounts one.
 
-   IT ADDS NO SCROLL WORK. The landing's rAF loop in script.js already owns
-   the progress bar, the cursor and Lenis. Nothing here observes scroll.
+   IT ADDS ALMOST NO SCROLL WORK. The landing's rAF loop in script.js owns
+   the progress bar, the cursor and Lenis. The only scroll listener here
+   toggles the header's .is-scrolled class (2b).
 
    NOTE ON THE INTRO LOADER: script.js dereferences #intro without a null
    guard, so every interior page must keep an empty <div class="intro"
@@ -95,6 +96,22 @@
       if (window.history.length > 1) window.history.back();
       else window.location.href = this.getAttribute('data-ihead-back') || 'index.html';
     });
+  }
+
+  /* 2b. Once the page has scrolled past 40px the header takes the peek-bar
+     ground, so the controls stop floating over the photographs. One passive
+     listener, a class toggle only. */
+  var ihead = document.querySelector('.ihead');
+  if (ihead) {
+    var iheadTick = false;
+    var iheadSync = function () {
+      iheadTick = false;
+      ihead.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', function () {
+      if (!iheadTick) { iheadTick = true; requestAnimationFrame(iheadSync); }
+    }, { passive: true });
+    iheadSync();
   }
 
   /* ------------------------------------------------------------------

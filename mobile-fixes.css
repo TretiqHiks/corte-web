@@ -10,8 +10,9 @@
    ~350px hole under step 1 on phones. Let it size to the current step. */
 @media (max-width: 767px) { .bk--a { min-height: 0; } }
 
-/* Reviews: the first card arrived after a long empty scroll on phones. */
-@media (max-width: 767px) { .rev__stream { padding-top: 22vh; } }
+/* Reviews: the heading now sits in a static band above the stream, so the
+   stream needs no top padding of its own (2026-12-17). */
+@media (max-width: 767px) { .rev__head { margin-bottom: 0; } .rev__stream { padding-top: 0; } }
 
 /* Tap targets, minimum 44px (WCAG 2.5.5 / Apple HIG) */
 .langswitch__btn { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; }
@@ -20,7 +21,7 @@
 .bk-wash { min-height: 44px; }
 .bk-wash i { width: 22px; height: 22px; }
 .contact__rowvalue { display: inline-block; padding: 8px 0; }
-.socialpill { min-height: 44px; }
+.socialpill { min-height: 48px; }
 .foot__links { row-gap: 0; }
 .foot__links a { display: flex; align-items: center; min-height: 44px; }
 .foot__contact a { display: inline-block; padding: 10px 0; }

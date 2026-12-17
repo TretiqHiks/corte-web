@@ -65,7 +65,8 @@
    action rather than a small tag (client 2026-11-16). */
 .team__card .team__book {
   margin-top: 28px; align-self: stretch; justify-content: center;
-  padding: 18px 32px; font-size: 16px; letter-spacing: 3px;
+  /* the large pill: 56px, same label style as every other pill */
+  min-height: 56px; padding: 0 36px;
 }
 /* the quote slot only reserves space once there is a quote in it */
 .team__quote:empty { display: none; }

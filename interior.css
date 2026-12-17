@@ -64,22 +64,49 @@
 
 /* --------------------------------------------------------------------------
    FIXED INTERIOR HEADER.  1440x92 at y0, 390x84.
-   No background, no scroll state. Floats over whatever is beneath it, which
-   is why every interior page's first section keeps its 128px / 144px of top
-   padding. Reduce that padding and the H1 slides under the header.
+   No background at the top of the page; past 40px of scroll it takes the
+   peek-bar ground (.is-scrolled, set by interior.js). Every interior page's
+   first section keeps its 128px / 144px of top padding so the H1 clears the
+   header. Reduce that padding and the H1 slides under it.
    -------------------------------------------------------------------------- */
 .ihead {
   position: fixed; inset-inline: 0; top: 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: 20px 24px;
+  border-bottom: 1px solid transparent;
+  transition: background-color 320ms var(--house), border-color 320ms var(--house), padding 320ms var(--house);
 }
 @media (min-width: 768px) { .ihead { padding: 24px 40px; } }
+/* Scrolled past 40px (interior.js): the peek-bar treatment from the landing
+   page, so the controls no longer float over the photographs. */
+.ihead.is-scrolled {
+  background: rgba(14, 12, 10, .82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom-color: var(--corte-line);
+  padding-top: 12px; padding-bottom: 12px;
+}
+
+/* One interior header on every interior page (2026-12-17): back button plus
+   a text wordmark that matches the landing page's .peek__mark. */
+.ihead__mark {
+  display: inline-block; padding: 10px 2px;
+  font-family: var(--corte-font-wordmark); font-weight: var(--corte-weight-black);
+  font-size: 24px; line-height: 1; letter-spacing: var(--corte-track-wordmark); text-transform: uppercase;
+  text-decoration: none; color: var(--corte-text);
+}
+@media (min-width: 768px) { .ihead__mark { font-size: 28px; } }
+.ihead__mark:focus-visible { outline: 2px solid var(--corte-text); outline-offset: 4px; }
+/* phones: the wordmark already goes home, so the back arrow makes room */
+@media (max-width: 767px) { .ihead [data-ihead-back] { display: none; } }
+/* keep the header above the page vignette (z 54); the menu (60) and the
+   lightbox (70) still cover it */
+.ihead { z-index: 56; }
 
 .ihead__left  { display: flex; align-items: center; gap: 12px; }
 .ihead__right { display: flex; align-items: center; gap: 16px; }
 
-/* 44px round buttons, versus 48px in the landing hero, on a translucent
-   blurred ground the landing hero does not have. */
+/* 44px round buttons on phones and 48px from 768 up, the same sizes as the
+   landing hero, on a translucent blurred ground. */
 .ihead__btn {
   width: 44px; height: 44px; border-radius: 50%;
   display: inline-flex; align-items: center; justify-content: center;
@@ -90,6 +117,9 @@
   transition: border-color 400ms var(--corte-ease-blade);
 }
 .ihead__btn:hover { border-color: var(--corte-chrome-plate); }
+@media (min-width: 768px) {
+  .ihead__btn, .ihead .burger { width: 48px; height: 48px; }
+}
 
 /* the hamburger reuses .burger.burger--sm from styles.css and only gains
    the interior fill and blur */
@@ -229,13 +259,15 @@
 .thero__l1 { display: block; font-size: clamp(30px, 6.2vw, 74px); line-height: 1.04; }
 .thero__l2 { display: block; margin-top: 12px; font-size: clamp(42px, 10vw, 132px); line-height: .95; }
 @media (min-width: 768px) { .thero__l2 { margin-top: 20px; } }
+/* a one-line h1 (no lead-in line above it) needs no gap at the top */
+.thero__l2:first-child { margin-top: 0; }
+/* sentence case, readable size: no uppercase tracked paragraphs */
 .thero__lead {
-  margin: 40px auto 0; max-width: 576px;
-  font-family: var(--corte-font-body); font-weight: 300;
-  font-size: 11px; line-height: 1.625; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--corte-text-secondary);
+  margin: 40px auto 0; max-width: 52ch;
+  font: 400 17px/1.55 var(--corte-font-body);
+  letter-spacing: 0; text-transform: none; color: var(--corte-text-secondary);
 }
-@media (min-width: 768px) { .thero__lead { margin-top: 48px; font-size: 12px; } }
+@media (min-width: 768px) { .thero__lead { margin-top: 48px; } }
 
 /* --------------------------------------------------------------------------
    P3  TWO-COLUMN STATEMENT.            About, Home Service.

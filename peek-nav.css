@@ -18,5 +18,30 @@
   color: var(--corte-text); padding: 10px 0;
 }
 .peek__right { display: flex; align-items: center; gap: 12px; }
-@media (min-width: 768px) { .peek { padding: 12px 40px; } .peek__mark { font-size: 28px; } }
+/* A route to booking from anywhere on the page (2026-12-17): the compact
+   "Запази час" pill, and on phones a call button next to it. */
+.peek__tel {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--corte-line); color: var(--corte-text);
+  transition: border-color 150ms var(--corte-ease-blade);
+}
+.peek__tel:hover { border-color: var(--corte-chrome-plate); }
+.peek__book { flex-shrink: 0; white-space: nowrap; }
+/* Phones: five things share 390px, so everything is compact (40px controls,
+   tighter tracking on the pill). Under 375px the call button gives way; the
+   phone number is still one tap away in the menu. */
+@media (max-width: 767px) {
+  .peek { padding: 10px 12px; }
+  .peek__right { gap: 4px; }
+  .peek__mark { font-size: 20px; }
+  .peek__book { min-height: 40px; padding: 0 12px; letter-spacing: .06em; }
+  .peek__tel, .peek .burger { width: 40px; height: 40px; }
+  .peek .langswitch__btn { min-height: 34px; padding: 0 8px; }
+}
+@media (max-width: 374px) { .peek__tel { display: none; } }
+@media (min-width: 768px) {
+  .peek { padding: 12px 40px; } .peek__mark { font-size: 28px; }
+  .peek__tel { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .peek, .peek.is-on { transition: none; } }

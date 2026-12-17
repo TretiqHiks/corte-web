@@ -8,7 +8,10 @@
    Interface:
      getServices()                               -> Promise<[{id,name,dur,price,note}]>
      getBarbers()                                -> Promise<[{id,name,short,hello,img}]>
-     getSlots(barberId, fromDate, days, durMin)  -> Promise<[{date, closed, starts:[min]}]>
+     getSlots(barberId, fromDate, days, durMin, fresh)
+                                                 -> Promise<[{date, closed, starts:[min]}]>
+                                                    rejects when the times could not be loaded (live mode);
+                                                    fresh = true skips the edge cache
      submitBooking({serviceId,wash,barberId,start,name,phone})
                                                  -> Promise<{ok:true,booking}|{ok:false,reason:'taken'|'failed'}>
    Sync helpers: validPhone, firstFreeDay, memory.{load,save,clear}, icsFor.
@@ -85,18 +88,17 @@
   var DUR_SERVICE = { 30: 'cut', 15: 'beard', 60: 'combo' };
   function fromIso(x) { var p = x.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 
-  function liveSlots(barberId, fromDate, days, durMin) {
+  /* Upstream down: reject. No fake empty days, so the UI never says "пълно" about times it could not load;
+     it shows the error state with the phone number and a retry instead. */
+  function liveSlots(barberId, fromDate, days, durMin, fresh) {
     var d0 = midnight(fromDate);
     var url = API_BASE + '/api/slots?barber=' + encodeURIComponent(barberId) + '&service=' + (DUR_SERVICE[durMin] || 'cut') +
-      '&from=' + iso(d0) + '&days=' + days;
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error('slots ' + r.status); return r.json(); })
+      '&from=' + iso(d0) + '&days=' + days + (fresh ? '&fresh=' + Date.now() : '');
+    return fetch(url, fresh ? { cache: 'no-store' } : undefined)
+      .then(function (r) { if (!r.ok) throw new Error('slots ' + r.status); return r.json(); })
       .then(function (j) {
-        return j.days.map(function (d) { return { date: fromIso(d.date), closed: !!d.closed, starts: d.starts }; });
-      })
-      .catch(function () {   /* upstream down: no fake times, every day empty (the UI offers WhatsApp) */
-        var out = [];
-        for (var i = 0; i < days; i++) { var x = new Date(d0); x.setDate(d0.getDate() + i); out.push({ date: x, closed: false, starts: [] }); }
-        return out;
+        if (!j || !Array.isArray(j.days)) throw new Error('slots: bad body');
+        return j.days.map(function (d) { return { date: fromIso(d.date), closed: !!d.closed, starts: d.starts || [] }; });
       });
   }
   function liveSubmit(req) {
@@ -114,8 +116,8 @@
       .catch(function () { return { ok: false, reason: 'failed' }; });
   }
 
-  api.getSlots = function (barberId, fromDate, days, durMin) {
-    if (LIVE) return liveSlots(barberId, fromDate, days, durMin);
+  api.getSlots = function (barberId, fromDate, days, durMin, fresh) {
+    if (LIVE) return liveSlots(barberId, fromDate, days, durMin, fresh);
     var out = [], d0 = midnight(fromDate);
     for (var i = 0; i < days; i++) {
       var d = new Date(d0); d.setDate(d0.getDate() + i);

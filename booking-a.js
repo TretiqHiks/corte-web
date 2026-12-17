@@ -27,35 +27,59 @@
   var T0 = Date.now();                /* fill time, sent with the booking */
 
   /* ---------- Cloudflare Turnstile (live only) ----------
-     Rendered once into #bk-ts, outside the re-rendered root. Managed mode with
-     appearance "interaction-only": nobody sees it unless Cloudflare wants a click. */
-  var TS_KEY = '0x4AAAAAAG0YFtZvtZH2AAj9', ts = { id: null, token: '', loading: false };
+     Rendered once into the static #bk-ts node from index.html. The root's innerHTML is rebuilt on every render, so
+     render() parks that same node outside the root first and moves it back into .bk-ts-slot (above "Запази" on the
+     last step) afterwards. moveBefore() keeps the iframe alive across the moves where the browser has it.
+     Managed mode, appearance "interaction-only": nobody sees it unless Cloudflare wants a click. */
+  var TS_KEY = '0x4AAAAAAG0YFtZvtZH2AAj9', ts = { id: null, token: '', loading: false, asking: false, failed: false };
+  var tsBox = document.getElementById('bk-ts'), tsHome = tsBox && tsBox.parentNode;
+  function moveTo(parent, node, before) {
+    if (node.parentNode === parent && node.nextSibling === before) return;
+    if (parent.moveBefore) { try { parent.moveBefore(node, before); return; } catch (e) { /* fall through */ } }
+    parent.insertBefore(node, before);
+  }
+  function tsPark() { if (tsBox && tsHome && root.contains(tsBox)) moveTo(tsHome, tsBox, null); }
+  function tsPlace() {
+    var slot = tsBox && root.querySelector('.bk-ts-slot');
+    if (slot) moveTo(slot, tsBox, null);
+  }
+  function tsAsk(on) {
+    ts.asking = on;
+    if (!st) return;
+    st.tsAsk = on;
+    var g = document.getElementById('bk-go');
+    if (on && tsBox) tsBox.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+    if (g && st.busy) g.textContent = on ? 'Потвърди, че не си робот' : 'Записвам…';
+  }
   function tsStart() {
     if (!B.LIVE || ts.loading) return;
     ts.loading = true;
     window.corteTsReady = function () {
-      var box = document.getElementById('bk-ts');
-      if (!box || !window.turnstile) return;
-      ts.id = window.turnstile.render(box, {
+      if (!tsBox || !window.turnstile) { ts.failed = true; return; }
+      ts.id = window.turnstile.render(tsBox, {
         sitekey: TS_KEY, appearance: 'interaction-only', language: 'bg',
-        callback: function (t) { ts.token = t; },
+        callback: function (t) { ts.token = t; ts.failed = false; tsAsk(false); },
         'expired-callback': function () { ts.token = ''; },
-        'error-callback': function () { ts.token = ''; }
+        'error-callback': function () { ts.token = ''; ts.failed = true; tsAsk(false); },
+        'before-interactive-callback': function () { tsAsk(true); },
+        'after-interactive-callback': function () { tsAsk(false); }
       });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=corteTsReady&render=explicit';
     s.async = true; s.defer = true;
+    s.onerror = function () { ts.failed = true; };
     document.head.appendChild(s);
   }
-  /* the token, waiting up to 15 s for it */
+  /* the token: waits up to 10 s, or for as long as Cloudflare is showing a challenge (max 2 min); '' if none came */
   function tsToken() {
     if (!B.LIVE) return Promise.resolve('');
     tsStart();
     return new Promise(function (done) {
       var t0 = Date.now();
       (function poll() {
-        if (ts.token || Date.now() - t0 > 15000) return done(ts.token);
+        var waited = Date.now() - t0;
+        if (ts.token || ts.failed || waited > 120000 || (!ts.asking && waited > 10000)) return done(ts.token);
         setTimeout(poll, 150);
       })();
     });
@@ -70,8 +94,8 @@
   function fresh() {
     var mem = B.memory.load();
     return { step: 0, serviceId: null, wash: false, barberId: null, dayIdx: -1, start: -1,
-      name: mem ? mem.name : '', phone: mem ? mem.phone : '', phoneTouched: false,
-      busy: false, error: null, line: '', done: null, rebook: mem };
+      name: mem ? mem.name : '', phone: mem ? mem.phone : '', phoneTouched: false, tried: false, tsAsk: false,
+      busy: false, error: null, slotErr: false, line: '', done: null, rebook: mem };
   }
   function svc() { return B.service(st.serviceId); }
   function bar(id) { return B.barber(id || st.barberId); }
@@ -79,14 +103,18 @@
   function dur() { return svc() ? svc().dur : 30; }
   function slots(id) { return slotCache[(id || st.barberId) + '|' + dur()]; }
   function today() { var t = B._now(); t.setHours(0, 0, 0, 0); return t; }
+  /* never rejects: resolves true when every barber's times for this duration are in, false (and st.slotErr) if not.
+     force = after a "taken" booking: skip the edge cache too. */
   function loadSlots(force) {
     var jobs = BARBERS.map(function (b) {
       var k = b.id + '|' + dur();
       if (slotCache[k] && !force) return Promise.resolve();
-      return B.getSlots(b.id, today(), U.HORIZON, dur()).then(function (d) { slotCache[k] = d; });
+      return B.getSlots(b.id, today(), U.HORIZON, dur(), !!force).then(function (d) { slotCache[k] = d; });
     });
-    return Promise.all(jobs);
+    return Promise.all(jobs).then(function () { st.slotErr = false; return true; }, function () { st.slotErr = true; return false; });
   }
+  /* times for this duration missing for either barber: on steps 1-3 show the error state, or a loading line */
+  function slotsMissing() { return BARBERS.some(function (b) { return !slots(b.id); }); }
   function nextStep() { return !st.serviceId ? 0 : !st.barberId ? 1 : st.start < 0 ? 2 : 3; }
   /* drop a time that no longer fits, then keep the chosen day only if it still has room, else first free day */
   function fitDayAndTime() {
@@ -168,7 +196,9 @@
           esc(s.name) + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</span><span class="bk-svc__d">' +
           (s.dur < 60 ? s.dur + ' мин' : '1 ч') + '</span><span class="bk-svc__p">' + s.price + ' €</span></button>';
       }).join('') + '</div><button type="button" class="bk-wash" data-wash aria-pressed="' + st.wash + '"><i aria-hidden="true">' +
-        (st.wash ? '✓' : '') + '</i> Добави измиване, по желание</button>';
+        (st.wash ? '✓' : '') + '</i> Добави измиване (безплатно)</button>';
+    } else if (st.slotErr && slotsMissing()) {
+      h += U.slotsError();
     } else if (st.step === 1) {
       h += '<div class="bk-bars">' + BARBERS.map(function (b) {
         var on = st.barberId === b.id;
@@ -176,20 +206,56 @@
           '<span class="bk-bar__f"><canvas width="560" height="752" aria-hidden="true"></canvas></span><span class="bk-bar__n">' + esc(b.name) +
           '</span><span class="bk-bar__s">Първи свободен час<b>' + (slots(b.id) ? U.firstFreeText(slots(b.id)) : '<i class="bk-wait">…</i>') + '</b></span></button>';
       }).join('') + '</div><p class="bk-say">' + (st.barberId ? '„' + esc(bar().hello) + '“' : '') + '</p>';
+    } else if (!slots() || !slots(other().id) || !slots()[st.dayIdx]) {
+      h += U.slotsWait();                              /* steps 2-3 need the times; render() runs again when they land */
     } else if (st.step === 2) {
       var d = slots(), day = d[st.dayIdx], od = slots(other().id);
       if (st.line) h += '<p class="bk-line">' + esc(st.line) + '</p>';
       h += U.daysRow(d, st.dayIdx) + U.timeChips(day.starts, st.start, day.closed) + U.nudge(day.starts, od[st.dayIdx].starts, other(), day.date);
     } else {
-      var s3 = { name: st.name, phone: st.phone, phoneTouched: st.phoneTouched, busy: st.busy, error: st.error, day: slots()[st.dayIdx].date, start: st.start, wash: st.wash };
-      h += U.bill(s3, svc(), bar()) + U.form(s3, svc(), bar(), U.formReady(st));
+      var s3 = { name: st.name, phone: st.phone, phoneTouched: st.phoneTouched, tried: st.tried, tsAsk: st.tsAsk, busy: st.busy, error: st.error,
+        day: slots()[st.dayIdx].date, start: st.start, wash: st.wash };
+      h += U.bill(s3, svc(), bar()) + U.form(s3, svc(), bar());
     }
     return h;
   }
 
+  /* keyboard focus survives a re-render: remember what had it, focus its twin afterwards */
+  var FOCUS_KEYS = ['day', 'time', 'service', 'barber', 'edit', 'switch', 'wash', 'retry', 'rebookYes', 'forget'];
+  function focusKey() {
+    var a = document.activeElement;
+    if (!a || a === root || !root.contains(a)) return null;
+    if (a.id) return '#' + a.id;
+    if (a.classList.contains('bk-h')) return '.bk-h';
+    if (a.classList.contains('bk-err')) return '.bk-err';
+    for (var i = 0; i < FOCUS_KEYS.length; i++) {
+      var k = FOCUS_KEYS[i];
+      if (k in a.dataset) return '[data-' + k.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase(); }) + (a.dataset[k] ? '="' + a.dataset[k] + '"' : '') + ']';
+    }
+    return null;
+  }
+  /* min-height is gone (F-20), so a step change would jump: ease the root's height from old to new instead */
+  var hAnim = 0;
+  function heightStart() {
+    clearTimeout(hAnim); root.style.height = ''; root.style.overflow = ''; root.style.transition = '';
+    return root.offsetHeight;
+  }
+  function heightEnd(h0) {
+    var h1 = root.offsetHeight;
+    if (!h0 || Math.abs(h1 - h0) < 4) return;
+    root.style.height = h0 + 'px'; root.style.overflow = 'hidden';
+    void root.offsetHeight;
+    root.style.transition = 'height .32s cubic-bezier(.2,.7,.2,1)'; root.style.height = h1 + 'px';
+    hAnim = setTimeout(function () { root.style.height = ''; root.style.overflow = ''; root.style.transition = ''; }, 360);
+  }
+
   function render(animate, focus) {
+    var fk = focus ? null : focusKey();
+    var h0 = heightStart();
+    tsPark();
     if (st.done) {
       root.innerHTML = U.card(st.done, bar(st.done.barberId), B.service(st.done.serviceId));
+      if (animate && !REDUCED) heightEnd(h0);
       var say = root.querySelector('.bk-card__say');
       if (say) say.focus({ preventScroll: true });
       live.textContent = 'Записан си. ' + say.textContent;
@@ -198,6 +264,8 @@
     root.innerHTML = '<div class="bk-prog" aria-hidden="true">' + [0, 1, 2, 3].map(function (i) { return '<i class="' + (i <= st.step ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
       doneLines() + '<div class="' + (animate && !REDUCED ? 'bk-in' : '') + (st.step === 3 ? ' bk-final' : '') + '">' +
       '<h3 class="bk-h" tabindex="-1">' + HEADS[st.step] + '</h3>' + stepHTML() + '</div>';
+    tsPlace();
+    if (animate && !REDUCED) heightEnd(h0);
     if (st.step === 1) {
       BARBERS.forEach(function (b) {
         var a = loadFrames(b.id);
@@ -211,6 +279,9 @@
       live.textContent = 'Стъпка ' + (st.step + 1) + ' от 4. ' + hd.textContent;
       var top = root.getBoundingClientRect().top;
       if (top < 0) window.scrollBy(0, top - 90);
+    } else if (fk) {
+      var el = root.querySelector(fk);
+      if (el && !el.disabled) el.focus({ preventScroll: true });
     }
   }
   function go(step) { clearTimeout(timer); st.step = step; if (step >= 2) tsStart(); render(true, true); }
@@ -222,8 +293,9 @@
     render(false);
     BARBERS.forEach(function (b) { loadFrames(b.id); });
     var ready = loadSlots().then(function () {
+      if (st.serviceId !== id) return;
       fitDayAndTime();
-      if (st.step === 1 && st.serviceId === id) render(false);
+      if (st.step >= 1) render(false);
     });
     /* barber step can show at once (its times fill in when they arrive); the calendar and bill need the times first */
     if (nextStep() <= 1) later(function () { go(nextStep()); }, ADVANCE);
@@ -244,33 +316,45 @@
     if (prev && changed) runClip(prev, -1);             /* the one you left rewinds from where he is */
     runClip(id, 1, function () { later(function () { loadSlots().then(function () { if (st.barberId !== id) return; fitDayAndTime(); go(nextStep()); }); }, AFTER_CLIP); });
   }
+  function focusErr() { var e = root.querySelector('.bk-err'); if (e) e.focus({ preventScroll: false }); }
   function submit() {
-    if (st.busy || !U.formReady(st) || st.start < 0) return;
+    if (st.busy || st.start < 0) return;
+    if (!U.formReady(st)) {                            /* the button stays enabled: say what is missing, under each field */
+      st.tried = true; render(false);
+      var bad = U.nameErr(st) ? 'bk-name' : 'bk-phone';
+      document.getElementById(bad).focus();
+      return;
+    }
     st.busy = true; st.error = null; render(false);
     var day = slots()[st.dayIdx].date, start = new Date(day); start.setMinutes(st.start);
     var hp = (document.getElementById('bk-hp') || {}).value || '';
+    var noToken = false;
     tsToken().then(function (token) {
+      noToken = B.LIVE && !token;
       return B.submitBooking({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, start: start, name: st.name.trim(), phone: st.phone.trim(),
         ts: token, hp: hp, elapsed: Date.now() - T0 });
     })
       .then(function (r) {
         tsUsed();
-        st.busy = false;
+        st.busy = false; st.tsAsk = false;
         if (r.ok) {
           B.memory.save({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, name: st.name.trim(), phone: st.phone.trim() });
           st.done = r.booking; slotCache = {}; render(true); return;
         }
         if (r.reason === 'taken') {
-          var lost = U.hm(st.start);
+          var lost = st.start, lostDay = st.dayIdx, k = st.barberId + '|' + dur();
           slotCache = {};
           loadSlots(true).then(function () {
+            /* the edge may still be catching up: never offer the time that was just lost */
+            var d = slotCache[k];
+            if (d && d[lostDay]) d[lostDay].starts = d[lostDay].starts.filter(function (m) { return m !== lost; });
             st.start = -1; fitDayAndTime();
-            st.line = 'Някой току-що взе ' + lost + '. Ето какво ми остава.';
+            st.line = 'Някой току-що взе ' + U.hm(lost) + '. Ето какво ми остава.';
             go(2);
           });
           return;
         }
-        st.error = 'failed'; render(false);
+        st.error = noToken ? 'robot' : 'failed'; render(false); focusErr();
       });
   }
   function reset() { stopClip(); pos = {}; clearTimeout(timer); st = fresh(); render(true, false); }
@@ -296,23 +380,30 @@
     if (a.switch) { st.step = 1; return chooseBarber(a.switch, true); }
     if (a.day) { clearTimeout(timer); st.dayIdx = +a.day; st.start = -1; st.line = ''; return render(false); }
     if (a.time) { st.start = +a.time; st.line = ''; render(false); return later(function () { if (st.step === 2 && st.start >= 0) go(3); }, ADVANCE); }
-    if (t.id === 'bk-go') return submit();
+    if ('retry' in a) {
+      st.slotErr = false; render(false);
+      var rh = root.querySelector('.bk-loading'); if (rh) { rh.tabIndex = -1; rh.focus({ preventScroll: true }); }
+      return loadSlots(true).then(function (ok) {
+        if (ok) fitDayAndTime();
+        if (ok && st.step >= 1 && st.barberId) go(nextStep()); else render(false);
+      });
+    }
   });
+  /* Enter in a field, the phone keyboard's "send" key and the button all land here */
+  root.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
   root.addEventListener('input', function (e) {
-    if (e.target.id === 'bk-name') st.name = e.target.value;
-    else if (e.target.id === 'bk-phone') { st.phone = e.target.value; if (st.phoneTouched) hint(); }
-    else return;
-    var g = document.getElementById('bk-go');
-    if (g && !st.busy) g.disabled = !U.formReady(st);
+    if (e.target.id === 'bk-name') { st.name = e.target.value; if (st.tried) hint('bk-name', 'bk-name-hint', U.nameErr(st)); }
+    else if (e.target.id === 'bk-phone') { st.phone = e.target.value; if (st.phoneTouched || st.tried) hint('bk-phone', 'bk-hint', U.phoneErr(st)); }
   });
   root.addEventListener('focusout', function (e) {
-    if (e.target.id === 'bk-phone' && st.phone) { st.phoneTouched = true; hint(); }
+    if (e.target.id === 'bk-phone' && st.phone) { st.phoneTouched = true; hint('bk-phone', 'bk-hint', U.phoneErr(st)); }
   });
-  function hint() {
-    var bad = st.phone && !B.validPhone(st.phone), inp = document.getElementById('bk-phone'), h = document.getElementById('bk-hint');
+  /* update one field's error in place (no re-render, so typing is never interrupted) */
+  function hint(inputId, hintId, msg) {
+    var inp = document.getElementById(inputId), h = document.getElementById(hintId);
     if (!inp || !h) return;
-    h.textContent = bad ? 'Провери номера.' : '';
-    if (bad) { inp.setAttribute('aria-invalid', 'true'); inp.setAttribute('aria-describedby', 'bk-hint'); } else inp.removeAttribute('aria-invalid');
+    if (h.textContent !== msg) h.textContent = msg;
+    if (msg) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
   }
 
   /* team-card "Запази час": that barber chosen, his last frame, no clip */
@@ -339,7 +430,7 @@
         /* and the free times for a haircut, the usual pick, so the barber step is instant */
         BARBERS.forEach(function (b) {
           var k = b.id + '|30';
-          if (!slotCache[k]) B.getSlots(b.id, today(), U.HORIZON, 30).then(function (d) { if (!slotCache[k]) slotCache[k] = d; });
+          if (!slotCache[k]) B.getSlots(b.id, today(), U.HORIZON, 30).then(function (d) { if (!slotCache[k]) slotCache[k] = d; }, function () { /* loadSlots retries */ });
         });
       }, { rootMargin: '800px 0px' });
       io.observe(root);

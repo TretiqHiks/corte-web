@@ -8,10 +8,13 @@
 <link rel="icon" href="assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css?v=1123f">
-<link rel="stylesheet" href="styles.css?v=1123f">
-<link rel="stylesheet" href="interior.css?v=1123f">
-<link rel="stylesheet" href="portfolio-v2.css?v=1123f">
+<link rel="stylesheet" href="assets/fonts.css?v=1217j">
+<link rel="stylesheet" href="styles.css?v=1217j">
+<link rel="stylesheet" href="interior.css?v=1217j">
+<link rel="stylesheet" href="portfolio-v2.css?v=1217j">
+<link rel="stylesheet" href="type-scale.css?v=1217j">
+<link rel="stylesheet" href="layout-tighten.css?v=1217j">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217j">
 <!-- JSON-LD stripped, not reskinned. See INTERIOR-CONTRACT.md section 8. -->
 </head>
 <body>
@@ -50,7 +53,6 @@
          ================================================================== -->
     <section class="thero">
       <h1 class="thero__h1">
-        <span class="thero__l1">Витрина на стила:</span>
         <span class="thero__l2">Портфолио</span>
       </h1>
       <p class="thero__lead">От класически стилове до модерни тенденции, разгледай галерията ни от майсторски изпълнени подстрижки.</p>
@@ -211,7 +213,7 @@
         <div>
           <h3 class="foot__h3">Последвай ни</h3>
           <div class="foot__socials">
-            <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico"><use href="#i-message-circle"/></svg></a>
+            <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico"><use href="#i-message-circle"/></svg></a>
             <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
             <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico"><use href="#i-phone"/></svg></a>
           </div>
@@ -270,7 +272,11 @@
   <div class="menuov__grid">
     <div class="menuov__left">
       <ul class="menuov__links">
+        <li class="menuov__stagger"><a href="index.html#team" data-menu-link>Екипът</a></li>
         <li class="menuov__stagger"><a href="portfolio.html" data-menu-img="assets/barber-02.jpg" data-menu-link>Портфолио</a></li>
+        <li class="menuov__stagger"><a href="index.html#reviews" data-menu-link>Отзиви</a></li>
+        <li class="menuov__stagger"><a href="index.html#faq" data-menu-link>Въпроси</a></li>
+        <li class="menuov__stagger"><a href="index.html#contact" data-menu-link>Контакти</a></li>
       </ul>
       <div class="menuov__stagger menuov__bookwrap">
         <a href="index.html#booking" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
@@ -284,20 +290,13 @@
     </div>
   </div>
   <div class="menuov__foot menuov__stagger">
-    <nav class="menuov__small">
-      <a href="index.html" data-menu-link>Начало</a><span>·</span>
-      <a href="index.html#team" data-menu-link>Екипът</a><span>·</span>
-      <a href="index.html#reviews" data-menu-link>Отзиви</a><span>·</span>
-      <a href="index.html#faq" data-menu-link>Въпроси</a><span>·</span>
-      <a href="index.html#contact" data-menu-link>Контакти</a>
-    </nav>
     <!-- placeholders pending the client's real details -->
     <div class="menuov__contact">
       <a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a>
       <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram">@cortethename</a>
     </div>
     <div class="menuov__socials">
-      <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
+      <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
       <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--14"><use href="#i-instagram"/></svg></a>
       <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico ico--14"><use href="#i-phone"/></svg></a>
     </div>
@@ -307,8 +306,8 @@
 <!-- Required stub, see INTERIOR-CONTRACT.md section 3. Do not add gsap here. -->
 <div class="intro" id="intro" aria-hidden="true"></div>
 
-<script src="assets/lenis.min.js?v=1123f"></script>
-<script src="script.js?v=1123f"></script>
-<script src="interior.js?v=1123f"></script>
+<script src="assets/lenis.min.js?v=1217j"></script>
+<script src="script.js?v=1217j"></script>
+<script src="interior.js?v=1217j"></script>
 </body>
 </html>

@@ -13,8 +13,9 @@
   .why, .team, .work, .book, .faq, .contact { padding-top: 96px; padding-bottom: 96px; }
 }
 
-/* reviews: the first card arrives sooner and the cards sit closer */
-.rev__stream { padding-top: 38vh; padding-bottom: 6vh; }
+/* reviews: the heading is a static band above the stream (2026-12-17),
+   so the first card follows it directly; the cards sit closer */
+.rev__stream { padding-top: 0; padding-bottom: 6vh; }
 @media (min-width: 768px) { .rev__stack { gap: 40px; } }
 
 /* contact: map and details side by side on desktop instead of a lone map

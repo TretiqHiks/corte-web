@@ -34,6 +34,12 @@
 .clipbar__bit {
   position: absolute; left: 5px; width: 1px; height: 5px; border-radius: 1px; background: #c9c5bd;
 }
+/* phones: hug the edge, quieter, no flying hair bits */
+@media (max-width: 767px) {
+  .clipbar { right: 2px; }
+  .clipbar.is-on { opacity: .6; }
+  .clipbar__bit { display: none; }
+}
 @media (min-width: 768px) {
   .clipbar { right: 12px; width: 12px; top: 100px; bottom: 40px; }
   .clipbar__shaved { left: 5px; }

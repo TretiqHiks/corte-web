@@ -1,7 +1,8 @@
 /* GET /api/slots?barber=gyoko&service=cut&from=YYYY-MM-DD&days=14
    -> { days: [{ date: 'YYYY-MM-DD', closed, starts: [minutesFromMidnight, ...] }] }
    Free start times in the shop's local time (Europe/Sofia).
-   Edge-cached for 30 s so a busy page does not hit Altegio's rate limit. */
+   Edge-cached for 30 s so a busy page does not hit Altegio's rate limit.
+   &fresh=<anything> (sent after a "taken" booking) skips the cache: no-store. */
 'use strict';
 const A = require('./_altegio');
 
@@ -39,7 +40,7 @@ module.exports = async (req, res) => {
         .sort((a, b) => a - b);
       return { date, closed: false, starts };
     });
-    A.send(res, 200, { days: out }, 'public, s-maxage=30, stale-while-revalidate=300');
+    A.send(res, 200, { days: out }, q.fresh ? 'no-store' : 'public, s-maxage=30, stale-while-revalidate=300');
   } catch (e) {
     console.error('slots', e.message);
     A.send(res, 502, { error: 'upstream' });

@@ -44,7 +44,7 @@ with sync_playwright() as p:
         pg.evaluate("localStorage.clear()")
         # menu overlay
         pg.goto(BASE + "/index.html"); settle(pg, 3500)
-        btn = pg.locator("[aria-controls='menu-overlay'], .menu-btn, button[aria-label*='еню']").first
+        btn = pg.locator("[aria-controls='menu-overlay'], .menu-btn, button[aria-label*='еню']").locator("visible=true").first
         if btn.count(): btn.click(); settle(pg, 1200); shot(pg, "30-menu", vp, "/index.html", ["open menu"])
         # other pages
         for name, route in [("40-portfolio-page", "/portfolio.html"), ("50-privacy-page", "/privacy.html")]:

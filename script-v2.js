@@ -310,28 +310,60 @@
   var menuImg = document.getElementById('menu-img');
   var openers = document.querySelectorAll('[data-menu-open]');
 
-  function openMenu() {
+  /* A real modal: while the menu is open everything behind it is inert, focus
+     starts on the close button, and on close it goes back to the opener. */
+  var menuBehind = ['.route-content', '#peek', '#totop'];
+  var menuOpener = null;
+  function setBehindInert(on) {
+    menuBehind.forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+  }
+  function openMenu(e) {
+    menuOpener = (e && e.currentTarget) || document.activeElement;
     menu.hidden = false;
     requestAnimationFrame(function () { menu.classList.add('is-open'); });
     for (var i = 0; i < openers.length; i++) openers[i].setAttribute('aria-expanded', 'true');
     if (lenis) lenis.stop();
     html.style.overflow = 'hidden';
+    setBehindInert(true);
+    var c = menu.querySelector('.menuov__close');
+    if (c) c.focus({ preventScroll: true });
   }
-  function closeMenu() {
+  /* returnFocus is false when a menu link was followed: the in-page jump
+     moves focus to its own target */
+  function closeMenu(returnFocus) {
     menu.classList.remove('is-open');
     for (var i = 0; i < openers.length; i++) openers[i].setAttribute('aria-expanded', 'false');
     if (lenis && introDone) lenis.start();
     html.style.overflow = '';
+    setBehindInert(false);
+    if (returnFocus !== false && menuOpener && menuOpener.focus) menuOpener.focus({ preventScroll: true });
+    menuOpener = null;
     setTimeout(function () { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 600);
   }
   for (var oi = 0; oi < openers.length; oi++) openers[oi].addEventListener('click', openMenu);
   var closer = menu.querySelector('[data-menu-close]');
-  if (closer) closer.addEventListener('click', closeMenu);
+  if (closer) closer.addEventListener('click', function () { closeMenu(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menu.classList.contains('is-open')) closeMenu();
+    if (!menu.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key === 'Tab') {
+      /* keep Tab inside the dialog */
+      var f = menu.querySelectorAll('a[href], button:not([disabled])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
   menu.querySelectorAll('[data-menu-link]').forEach(function (a) {
-    a.addEventListener('click', function () { closeMenu(); });
+    a.addEventListener('click', function () {
+      var h = a.getAttribute('href') || '';
+      closeMenu(h.charAt(0) !== '#');
+    });
   });
   menu.querySelectorAll('[data-menu-img]').forEach(function (a) {
     a.addEventListener('mouseenter', function () {
@@ -475,13 +507,16 @@
   /* ------------------------------------------------------------------
      S09 REVIEWS. Wrapper fades against its tail sentinel.
      ------------------------------------------------------------------ */
+  /* The fade starts only once the last card has passed 25% of the viewport
+     height, so no card fades out while it is still being read. */
   var revFade = document.getElementById('rev-fade');
-  var revSent = document.getElementById('rev-sentinel');
+  var revQuotes = revFade ? revFade.querySelectorAll('.quote') : [];
+  var revLast = revQuotes.length ? revQuotes[revQuotes.length - 1] : null;
   onScrollTick(function () {
-    if (!revFade || !revSent) return;
+    if (!revFade || !revLast) return;
     var vh = window.innerHeight;
-    var t = revSent.getBoundingClientRect().top;
-    var p = clamp((vh - t) / (vh * 0.5), 0, 1);
+    var b = revLast.getBoundingClientRect().bottom;
+    var p = clamp((vh * 0.25 - b) / (vh * 0.25), 0, 1);
     revFade.style.opacity = String(1 - p);
   });
 
@@ -629,9 +664,22 @@
     var target = document.querySelector(href);
     if (!target) { e.preventDefault(); return; }
     e.preventDefault();
-    if (lenis) lenis.scrollTo(target, { duration: 1.1, offset: 0 });
-    else target.scrollIntoView();
+    /* the address bar follows the jump, and focus moves to the section's
+       heading so keyboard and screen-reader users land where they went */
+    if (history.pushState && location.hash !== href) history.pushState(null, '', href);
+    if (lenis) lenis.scrollTo(target, { duration: 1.1, offset: 0, onComplete: function () { focusSection(target); } });
+    else { target.scrollIntoView(); focusSection(target); }
   });
+  function focusSection(target) {
+    var act = document.activeElement;
+    /* something inside the section already took focus (the booking step
+       heading after a barber card's button, for one): leave it there */
+    if (act && act !== document.body && target.contains(act)) return;
+    var h = /^H[1-3]$/.test(target.tagName) ? target : target.querySelector('h1, h2, .bk-h');
+    if (!h) return;
+    if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+    h.focus({ preventScroll: true });
+  }
 
   function measureAll() {
     if (page && foot) page.style.marginBottom = foot.offsetHeight + 'px';

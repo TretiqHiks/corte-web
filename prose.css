@@ -45,15 +45,16 @@
   color: var(--corte-text-secondary);
 }
 
-/* The placeholder flag. Mono, so it reads as build metadata rather than as
-   part of the notice. Deliberately the first thing under the standfirst. */
+/* The placeholder flag. Body face since 2026-12-17 (mono Cyrillic read as
+   debug output); the rule and muted colour set it apart from the notice
+   itself. Deliberately the first thing under the standfirst. */
 .legal__flag {
   display: flex; align-items: flex-start; gap: 10px;
   margin: 24px 0 0; padding: 0 0 0 14px;
   border-left: 2px solid var(--corte-line);
-  font-family: var(--corte-font-mono);
+  font-family: var(--corte-font-body); font-variant-numeric: tabular-nums;
   font-weight: var(--corte-weight-regular);
-  font-size: 11px; line-height: 1.6; letter-spacing: .04em;
+  font-size: 14px; line-height: 1.6; letter-spacing: 0;
   color: var(--corte-text-muted);
 }
 .legal__flag b {
@@ -88,7 +89,8 @@
   margin: 0;
   font-family: var(--corte-font-body);
   font-weight: var(--corte-weight-regular);
-  font-size: 15px; line-height: 1.7; letter-spacing: 0;
+  font-size: 16px; line-height: 1.7; letter-spacing: 0;
+  max-width: 68ch;
   color: var(--corte-text-secondary);
 }
 .legal__body p + p { margin-top: 14px; }
@@ -102,8 +104,8 @@
 
 /* The contact block: lines separated by <br> inside one paragraph. */
 .legal__meta {
-  font-family: var(--corte-font-mono) !important;
-  font-size: 12.5px !important; line-height: 2 !important;
+  font-family: var(--corte-font-body) !important; font-variant-numeric: tabular-nums;
+  font-size: 15px !important; line-height: 1.9 !important;
   color: var(--corte-text-muted) !important;
 }
 

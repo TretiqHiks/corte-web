@@ -8,10 +8,13 @@
 <link rel="icon" href="assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="interior.css">
-<link rel="stylesheet" href="prose.css">
+<link rel="stylesheet" href="assets/fonts.css?v=1217j">
+<link rel="stylesheet" href="styles.css?v=1217j">
+<link rel="stylesheet" href="interior.css?v=1217j">
+<link rel="stylesheet" href="prose.css?v=1217j">
+<link rel="stylesheet" href="type-scale.css?v=1217j">
+<link rel="stylesheet" href="layout-tighten.css?v=1217j">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217j">
 
 <!-- ==========================================================================
      PLACEHOLDER COPY. NOT LEGAL TEXT. DO NOT PUBLISH AS WRITTEN.
@@ -52,20 +55,17 @@
 <div class="route-curtain" aria-hidden="true"></div>
 
 <div class="route-content">
-  <div class="ishell">
-
   <!-- ======================================================================
-       INTERIOR HEADER. Fixed, 92px at 1440 / 84px at 390, no background,
-       no scroll state. See INTERIOR-CONTRACT.md section 4.
+       INTERIOR HEADER. The same component as portfolio.html: back button,
+       text wordmark, language switch, burger. Fixed; takes the peek-bar
+       ground once the page scrolls (interior.js).
        ====================================================================== -->
   <header class="ihead">
     <div class="ihead__left">
       <button type="button" class="ihead__btn" aria-label="Назад" data-ihead-back="index.html">
         <svg class="ico ico--20"><use href="#i-arrow-left"/></svg>
       </button>
-      <a href="index.html" class="ihead__logo" aria-label="Начална страница">
-        <img src="assets/corte-logo.png" width="44" height="44" alt="">
-      </a>
+      <a href="index.html" class="ihead__mark" aria-label="Corté Studio, към началната страница">CORT<span class="wordmark__accent">É</span></a>
     </div>
     <div class="ihead__right">
       <div class="langswitch" aria-label="Език / Language">
@@ -77,6 +77,7 @@
       </button>
     </div>
   </header>
+  <div class="ishell">
 
   <main class="imain">
 
@@ -93,7 +94,7 @@
         <h1 class="legal__title">Политика за поверителност</h1>
         <p class="legal__sub">Как се грижим за това, което ни казваш, когато запазваш стол.</p>
 
-        <!-- The visible placeholder marker. Set in the mono face so it reads
+        <!-- The visible placeholder marker. Set apart by a rule and muted colour so it reads
              as build metadata rather than as part of the notice. -->
         <p class="legal__flag">
           <b>Запълнител</b>
@@ -171,7 +172,6 @@
         <nav class="foot__nav">
           <h3 class="foot__h3">Разгледай</h3>
           <ul class="foot__links">
-            <li><a href="index.html">За нас</a></li>
             <li><a href="index.html#team">Екипът</a></li>
             <li><a href="portfolio.html">Портфолио</a></li>
             <li><a href="index.html#reviews">Отзиви</a></li>
@@ -191,7 +191,7 @@
         <div>
           <h3 class="foot__h3">Последвай ни</h3>
           <div class="foot__socials">
-            <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico"><use href="#i-message-circle"/></svg></a>
+            <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico"><use href="#i-message-circle"/></svg></a>
             <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
             <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico"><use href="#i-phone"/></svg></a>
           </div>
@@ -227,14 +227,17 @@
 
 <div class="menuov" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <div class="menuov__top">
-    <span class="menuov__mark" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
+    <a href="index.html" class="menuov__mark" data-menu-link aria-label="Corté Studio, към началната страница">CORT<span class="wordmark__accent">É</span></a>
     <button type="button" class="menuov__close" aria-label="Затвори" data-menu-close><span></span><span></span></button>
   </div>
   <div class="menuov__grid">
     <div class="menuov__left">
       <ul class="menuov__links">
-        <li class="menuov__stagger"><a href="index.html" data-menu-img="assets/barber-01.jpg" data-menu-link>За нас</a></li>
+        <li class="menuov__stagger"><a href="index.html#team" data-menu-link>Екипът</a></li>
         <li class="menuov__stagger"><a href="portfolio.html" data-menu-img="assets/barber-02.jpg" data-menu-link>Портфолио</a></li>
+        <li class="menuov__stagger"><a href="index.html#reviews" data-menu-link>Отзиви</a></li>
+        <li class="menuov__stagger"><a href="index.html#faq" data-menu-link>Въпроси</a></li>
+        <li class="menuov__stagger"><a href="index.html#contact" data-menu-link>Контакти</a></li>
       </ul>
       <div class="menuov__stagger menuov__bookwrap">
         <a href="index.html#booking" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
@@ -248,20 +251,13 @@
     </div>
   </div>
   <div class="menuov__foot menuov__stagger">
-    <nav class="menuov__small">
-      <a href="index.html" data-menu-link>Начало</a><span>·</span>
-      <a href="index.html#team" data-menu-link>Екипът</a><span>·</span>
-      <a href="index.html#reviews" data-menu-link>Отзиви</a><span>·</span>
-      <a href="index.html#faq" data-menu-link>Въпроси</a><span>·</span>
-      <a href="index.html#contact" data-menu-link>Контакти</a>
-    </nav>
     <!-- placeholders pending the client's real details -->
     <div class="menuov__contact">
       <a href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a>
       <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram">@cortethename</a>
     </div>
     <div class="menuov__socials">
-      <a href="#" data-inert aria-label="WhatsApp, запазено място до получаване на данните"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
+      <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico ico--14"><use href="#i-message-circle"/></svg></a>
       <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--14"><use href="#i-instagram"/></svg></a>
       <a href="tel:+359896146141" aria-label="Телефон 089 614 6141"><svg class="ico ico--14"><use href="#i-phone"/></svg></a>
     </div>
@@ -271,8 +267,8 @@
 <!-- Required stub, see INTERIOR-CONTRACT.md section 3. Do not add gsap here. -->
 <div class="intro" id="intro" aria-hidden="true"></div>
 
-<script src="assets/lenis.min.js"></script>
-<script src="script.js"></script>
-<script src="interior.js"></script>
+<script src="assets/lenis.min.js?v=1217j"></script>
+<script src="script.js?v=1217j"></script>
+<script src="interior.js?v=1217j"></script>
 </body>
 </html>
