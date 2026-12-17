@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
         .sort((a, b) => a - b);
       return { date, closed: false, starts };
     });
-    A.send(res, 200, { days: out }, 'public, s-maxage=30, stale-while-revalidate=60');
+    A.send(res, 200, { days: out }, 'public, s-maxage=30, stale-while-revalidate=300');
   } catch (e) {
     console.error('slots', e.message);
     A.send(res, 502, { error: 'upstream' });

@@ -13,7 +13,7 @@
   var B = window.CorteBooking, U = window.CorteBookingUI, esc = U.esc;
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var FPS = 24 * 1.3, FRAMES = 97, ADVANCE = 250, AFTER_CLIP = 700;
+  var FPS = 24 * 2.6, FRAMES = 97, ADVANCE = 250, AFTER_CLIP = 300;
   var HEADS = [
     'Какво ще правим <em>днес?</em>', 'При кого <em>отиваш?</em>', 'Кога ти е <em>удобно?</em>', 'Как да те <em>запиша?</em>'
   ];
@@ -137,7 +137,7 @@
         var on = st.barberId === b.id;
         return '<button type="button" class="bk-bar' + (st.barberId && !on ? ' is-off' : '') + '" data-barber="' + b.id + '" aria-pressed="' + on + '">' +
           '<span class="bk-bar__f"><canvas width="560" height="752" aria-hidden="true"></canvas></span><span class="bk-bar__n">' + esc(b.name) +
-          '</span><span class="bk-bar__s">Първи свободен час<b>' + U.firstFreeText(slots(b.id) || []) + '</b></span></button>';
+          '</span><span class="bk-bar__s">Първи свободен час<b>' + (slots(b.id) ? U.firstFreeText(slots(b.id)) : '<i class="bk-wait">…</i>') + '</b></span></button>';
       }).join('') + '</div><p class="bk-say">' + (st.barberId ? '„' + esc(bar().hello) + '“' : '') + '</p>';
     } else if (st.step === 2) {
       var d = slots(), day = d[st.dayIdx], od = slots(other().id);
@@ -183,10 +183,12 @@
   function chooseService(id) {
     st.serviceId = id;
     render(false);
+    BARBERS.forEach(function (b) { loadFrames(b.id); });
+    /* move on at once; free times fill in on the barber step when they arrive */
+    later(function () { go(nextStep()); }, ADVANCE);
     loadSlots().then(function () {
       fitDayAndTime();
-      BARBERS.forEach(function (b) { loadFrames(b.id); });
-      later(function () { go(nextStep()); }, ADVANCE);
+      if (st.step === 1 && st.serviceId === id) render(false);
     });
   }
   function chooseBarber(id, withClip) {
@@ -198,11 +200,11 @@
     else render(false);
     if (!withClip) {
       stopClip(); pos[id] = FRAMES - 1; if (prev && changed) pos[prev] = 0;
-      render(false); later(function () { go(nextStep()); }, ADVANCE); return;
+      render(false); later(function () { loadSlots().then(function () { fitDayAndTime(); go(nextStep()); }); }, ADVANCE); return;
     }
     clearTimeout(timer);
     if (prev && changed) runClip(prev, -1);             /* the one you left rewinds from where he is */
-    runClip(id, 1, function () { later(function () { go(nextStep()); }, AFTER_CLIP); });
+    runClip(id, 1, function () { later(function () { loadSlots().then(function () { if (st.barberId !== id) return; fitDayAndTime(); go(nextStep()); }); }, AFTER_CLIP); });
   }
   function submit() {
     if (st.busy || !U.formReady(st) || st.start < 0) return;
@@ -288,7 +290,14 @@
     /* warm the clips shortly before the section scrolls into view */
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { BARBERS.forEach(function (b) { loadFrames(b.id); }); io.disconnect(); }
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        BARBERS.forEach(function (b) { loadFrames(b.id); });
+        /* and the free times for a haircut, the usual pick, so the barber step is instant */
+        BARBERS.forEach(function (b) {
+          var k = b.id + '|30';
+          if (!slotCache[k]) B.getSlots(b.id, today(), U.HORIZON, 30).then(function (d) { if (!slotCache[k]) slotCache[k] = d; });
+        });
       }, { rootMargin: '800px 0px' });
       io.observe(root);
     }
