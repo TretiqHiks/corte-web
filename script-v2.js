@@ -613,10 +613,7 @@
     s.push('</svg>');
     return s.join('');
   }
-  ['map-desk', 'map-mob'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.innerHTML = buildMap();
-  });
+  /* map: now a Google Maps iframe in index.html; buildMap() kept unused */
 
   /* S10 booking: replaced by booking-data.js / booking-shared.js / booking-a.js (test page). */
 

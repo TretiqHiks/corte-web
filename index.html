@@ -8,14 +8,14 @@
 <link rel="icon" href="https://corte-studio.b-cdn.net/assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css?v=1217a">
-<link rel="stylesheet" href="styles.css?v=1217a">
-<link rel="stylesheet" href="hero-seq.css?v=1217a">
-<link rel="stylesheet" href="booking.css?v=1217a">
-<link rel="stylesheet" href="team.css?v=1217a">
-<link rel="stylesheet" href="bg-texture.css?v=1217a">
-<link rel="stylesheet" href="layout-tighten.css?v=1217a">
-<link rel="stylesheet" href="hero-mob.css?v=1217a">
+<link rel="stylesheet" href="assets/fonts.css?v=1217b">
+<link rel="stylesheet" href="styles.css?v=1217b">
+<link rel="stylesheet" href="hero-seq.css?v=1217b">
+<link rel="stylesheet" href="booking.css?v=1217b">
+<link rel="stylesheet" href="team.css?v=1217b">
+<link rel="stylesheet" href="bg-texture.css?v=1217b">
+<link rel="stylesheet" href="layout-tighten.css?v=1217b">
+<link rel="stylesheet" href="hero-mob.css?v=1217b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +40,11 @@
   "priceRange": "5-15 €"
 }
 </script>
-<link rel="stylesheet" href="type-scale.css?v=1217a">
-<link rel="stylesheet" href="mobile-fixes.css?v=1217a">
-<link rel="stylesheet" href="peek-nav.css?v=1217a">
-<link rel="stylesheet" href="clipper-progress.css?v=1217a">
-<link rel="stylesheet" href="big-snip.css?v=1217a">
+<link rel="stylesheet" href="type-scale.css?v=1217b">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217b">
+<link rel="stylesheet" href="peek-nav.css?v=1217b">
+<link rel="stylesheet" href="clipper-progress.css?v=1217b">
+<link rel="stylesheet" href="big-snip.css?v=1217b">
 </head>
 <body>
 
@@ -444,24 +444,15 @@
     <div class="contact__inner">
       <div class="contact__grid">
 
-        <!-- The Google Maps embed is replaced by a hand-built SVG street plan
-             in the Corté ramp: no API key, no third-party frame, and it takes
-             the grayscale treatment natively. -->
-        <div class="contact__map contact__map--desk" data-reveal="up" id="map-desk" aria-label="Corté Studio, ул. „Рафаил Попов“ 20, 9703 Шумен" role="img"></div>
+        <!-- Google Maps embed (keyless output=embed URL), darkened in CSS to sit in the Corté palette. -->
+        <div class="contact__map contact__map--desk" data-reveal="up"><iframe src="https://maps.google.com/maps?q=Cort%C3%A9%20Studio%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%84%D0%B0%D0%B8%D0%BB%20%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%2020%2C%209703%20%D0%A8%D1%83%D0%BC%D0%B5%D0%BD&hl=bg&z=16&output=embed" title="Corté Studio на картата: ул. „Рафаил Попов“ 20, Шумен" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 
       </div>
 
-      <div class="contact__map contact__map--mob" id="map-mob" aria-hidden="true"></div>
+      <div class="contact__map contact__map--mob"><iframe src="https://maps.google.com/maps?q=Cort%C3%A9%20Studio%2C%20%D1%83%D0%BB.%20%D0%A0%D0%B0%D1%84%D0%B0%D0%B8%D0%BB%20%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%2020%2C%209703%20%D0%A8%D1%83%D0%BC%D0%B5%D0%BD&hl=bg&z=16&output=embed" title="Corté Studio на картата: ул. „Рафаил Попов“ 20, Шумен" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 
-      <!-- CONTACT BLOCK. Every value below is a placeholder pending the
-           client's real details. Structure, line count and character count
-           are held close to the original so the layout is unaffected, and
-           every anchor is inert: no tel:, no mailto:, no map link. -->
+      <!-- CONTACT BLOCK -->
       <div class="contact__rows">
-        <div class="contact__row">
-          <span class="contact__rowlabel">Имейл адрес</span>
-          <a class="contact__rowvalue" href="#" data-inert aria-label="Имейл адрес, запазено място до получаване на данните">EMAIL@PENDING-DOMAIN.COM</a>
-        </div>
         <div class="contact__row">
           <span class="contact__rowlabel">Телефон</span>
           <a class="contact__rowvalue" href="tel:+359896146141" aria-label="Телефонен номер 089 614 6141">089 614 6141</a>
@@ -626,19 +617,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js?v=1217a"></script>
+<script src="assets/gsap.min.js?v=1217b"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js?v=1217a"></script>
-<script src="hero-seq.js?v=1217a"></script>
-<script src="script-v2.js?v=1217a"></script>
-<script src="booking-data.js?v=1217a"></script>
-<script src="booking-shared.js?v=1217a"></script>
-<script src="booking-a.js?v=1217a"></script>
-<script src="team-bg.js?v=1217a"></script>
-<script src="hero-mob.js?v=1217a"></script>
-<script src="peek-nav.js?v=1217a"></script>
-<script src="clipper-progress.js?v=1217a"></script>
-<script src="big-snip.js?v=1217a"></script>
+<script src="assets/lenis.min.js?v=1217b"></script>
+<script src="hero-seq.js?v=1217b"></script>
+<script src="script-v2.js?v=1217b"></script>
+<script src="booking-data.js?v=1217b"></script>
+<script src="booking-shared.js?v=1217b"></script>
+<script src="booking-a.js?v=1217b"></script>
+<script src="team-bg.js?v=1217b"></script>
+<script src="hero-mob.js?v=1217b"></script>
+<script src="peek-nav.js?v=1217b"></script>
+<script src="clipper-progress.js?v=1217b"></script>
+<script src="big-snip.js?v=1217b"></script>
 </body>
 </html>
