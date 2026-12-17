@@ -221,12 +221,13 @@
     st.serviceId = id;
     render(false);
     BARBERS.forEach(function (b) { loadFrames(b.id); });
-    /* move on at once; free times fill in on the barber step when they arrive */
-    later(function () { go(nextStep()); }, ADVANCE);
-    loadSlots().then(function () {
+    var ready = loadSlots().then(function () {
       fitDayAndTime();
       if (st.step === 1 && st.serviceId === id) render(false);
     });
+    /* barber step can show at once (its times fill in when they arrive); the calendar and bill need the times first */
+    if (nextStep() <= 1) later(function () { go(nextStep()); }, ADVANCE);
+    else ready.then(function () { if (st.serviceId === id) later(function () { go(nextStep()); }, ADVANCE); });
   }
   function chooseBarber(id, withClip) {
     var changed = st.barberId !== id, prev = st.barberId;
