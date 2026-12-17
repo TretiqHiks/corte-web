@@ -1,0 +1,48 @@
+/* Readable type floor (test pages only; loaded last, live styles.css untouched).
+   Client feedback 2026-11-15: "a lot of very little text across the website".
+   Floors: running text 16px, supporting lines 15px, uppercase labels and
+   eyebrows 13px, legal / credits 12-13px. Nothing visible stays under 12px. */
+
+/* section eyebrows "0N · Name" */
+.eyebrow { font-size: 13px; }
+@media (min-width: 768px) { .eyebrow { font-size: 14px; } }
+
+/* hero */
+.hero__tagline, .hero__desk .hero__tagline { font-size: 15px; }
+.hero__foot-label, .hero__scrollcue-label { font-size: 12px; }
+.hero__foot-value { font-size: 15px; }
+
+/* proof block */
+.proof__lab { font-size: 13px; }
+@media (min-width: 768px) { .proof__lab { font-size: 14px; } }
+
+/* story */
+.story__est { font-size: 15px; }
+
+/* uppercase section leads (portfolio, booking, team) */
+.work__lead, .book__lead, .team__lead { font-size: 15px; }
+@media (min-width: 768px) { .work__lead, .book__lead, .team__lead { font-size: 16px; } }
+
+/* buttons */
+.pill--xs { font-size: 13px; }
+.rail__hint { font-size: 13px; }
+
+/* reviews */
+.rev__ratingtext { font-size: 14px; }
+.quote__src { font-size: 12px; }
+.quote__name { font-size: 15px; }
+
+/* FAQ answers */
+.faq__a p { font-size: 16px; }
+
+/* contact */
+.contact__rowlabel { font-size: 13px; }
+.contact__lead { font-size: 16px; }
+.socialpill { font-size: 14px; }
+
+/* footer */
+.foot__h3 { font-size: 13px; }
+.foot__copy { font-size: 13px; }
+.foot__rights { font-size: 14px; }
+.foot__credit, .foot__credit a { font-size: 12px; }
+.foot li, .foot li a { font-size: 15px; }

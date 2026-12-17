@@ -1,0 +1,97 @@
+/* One big scissor cut before the booking section (test page).
+   The block is pinned while you scroll through it: a pair of chrome shears
+   slides in, closes as you scroll, snaps shut on the line and the screen
+   splits open, top half up, bottom half down. */
+.bigsnip { position: relative; height: 260vh; height: 260svh; }
+.bigsnip__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+/* what the cut reveals, sitting behind the two halves */
+.bigsnip__reveal {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 14px; opacity: 0; transform: scale(.92);
+}
+.bigsnip__reveal b {
+  font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(56px, 16vw, 160px); line-height: 1; color: var(--corte-text);
+}
+.bigsnip__reveal { pointer-events: none; }
+/* "Запази час": a pill that scrolls down to the booking section */
+.bigsnip__cta {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 99px;
+  border: 1px solid rgba(166, 3, 8, .7); background: rgba(166, 3, 8, .12); text-decoration: none;
+  font: 600 13px/1 var(--corte-font-heading); letter-spacing: .3em; text-transform: uppercase; color: var(--corte-red-text);
+  transition: background .25s, border-color .25s, color .25s;
+}
+.bigsnip__cta i { font-style: normal; letter-spacing: 0; font-size: 15px; animation: bigsnip-nudge 1.6s ease-in-out infinite; }
+.bigsnip__cta:hover, .bigsnip__cta:focus-visible { background: var(--corte-red, #a60308); border-color: var(--corte-red, #a60308); color: var(--corte-text); }
+@keyframes bigsnip-nudge { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+
+/* the two halves of the screen */
+.bigsnip__half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; will-change: transform;
+  background:
+    linear-gradient(rgba(14, 12, 10, .55), rgba(14, 12, 10, .55)),
+    url("https://corte-studio.b-cdn.net/assets/texture/concrete-tile.jpg") 0 0 / 1024px 1024px repeat,
+    var(--corte-ground); }
+.bigsnip__half--t { top: 0; box-shadow: 0 1px 0 rgba(0,0,0,.6); }
+.bigsnip__half--b { bottom: 0; }
+/* the word that gets cut: the same full-screen layer in both halves, each
+   half shows its own part, so the cut runs straight through the letters */
+.bigsnip__word {
+  position: absolute; left: 0; right: 0; height: 100vh; height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black); font-stretch: var(--corte-width-condensed);
+  font-size: min(14.5vw, 190px); line-height: 1; letter-spacing: .01em; text-transform: uppercase;
+  color: var(--corte-text); white-space: nowrap;
+}
+.bigsnip__half--t .bigsnip__word { top: 0; }
+.bigsnip__half--b .bigsnip__word { bottom: 0; }
+
+/* the cut line, drawn behind the blades */
+.bigsnip__line { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; width: 0;
+  background: linear-gradient(to right, rgba(237,234,225,.0), rgba(237,234,225,.9)); box-shadow: 0 0 12px rgba(255,240,220,.5); }
+
+/* the shears: two mirrored halves turning on the pivot */
+.bigsnip__sc { position: absolute; top: 50%; left: 0; width: min(92vw, 1000px); aspect-ratio: 1275 / 210;
+  pointer-events: none; will-change: transform; filter: drop-shadow(0 18px 30px rgba(0,0,0,.7));
+  transform-origin: 49.87% 60.62%; }          /* turns about the pivot screw (vertical cut) */
+.bigsnip__sc img { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-origin: 49.87% 60.62%; }          /* the pivot screw: 635.9 / 1275, 127.3 / 210 */
+/* the second half is the same image mirrored about the pivot line */
+.bigsnip__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; mix-blend-mode: overlay; }
+
+/* the hyphen only shows when the word breaks over two lines (phones) */
+.bigsnip__word i { display: none; font-style: normal; }
+
+/* Phones: the word in two big lines, cut between them; the shears much wider
+   than the screen so the handles stay off the left edge and only the blades
+   and the pivot sweep across; a bigger "Запази час" button. */
+@media (max-width: 767px) {
+  .bigsnip__word { flex-direction: column; row-gap: .16em; font-size: 17.5vw; line-height: .9; }
+  .bigsnip__word i { display: inline; }
+  .bigsnip__sc { width: 140vw; }
+  .bigsnip__cta { min-height: 56px; padding: 0 30px; font-size: 15px; }
+  .bigsnip__cta i { font-size: 18px; }
+  .bigsnip__reveal { gap: 18px; }
+}
+
+/* Vertical cut (phones, set by big-snip.js): the halves are left and right,
+   the cut line runs down the middle, the shears point down and are sized to
+   the screen height. */
+.bigsnip.is-v .bigsnip__half { top: 0; bottom: 0; height: auto; width: 50%; }
+.bigsnip.is-v .bigsnip__half--t { left: 0; right: auto; box-shadow: 1px 0 0 rgba(0,0,0,.6); }
+.bigsnip.is-v .bigsnip__half--b { right: 0; left: auto; }
+.bigsnip.is-v .bigsnip__word { top: 0; bottom: 0; height: auto; width: 100vw; }
+.bigsnip.is-v .bigsnip__half--t .bigsnip__word { left: 0; right: auto; }
+.bigsnip.is-v .bigsnip__half--b .bigsnip__word { right: 0; left: auto; }
+.bigsnip.is-v .bigsnip__line { left: 50%; top: 0; width: 2px; height: 0; margin: 0 0 0 -1px;
+  background: linear-gradient(to bottom, rgba(237,234,225,.0), rgba(237,234,225,.9)); }
+.bigsnip.is-v .bigsnip__sc { top: 0; width: 112vh; width: 112svh; }
+.bigsnip.is-v .bigsnip__word { font-size: 17.5vw; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bigsnip { height: auto; }
+  .bigsnip__pin { position: relative; height: 70vh; }
+  .bigsnip__half, .bigsnip__sc, .bigsnip__line { display: none; }
+  .bigsnip__reveal { opacity: 1; transform: none; pointer-events: auto; }
+  .bigsnip__cta i { animation: none; }
+}

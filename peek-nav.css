@@ -1,0 +1,22 @@
+/* Scroll-up navigation bar (test page). The hero header scrolls away with
+   the hero; this bar slides in whenever you scroll up past the hero and
+   slides out again when you scroll down (client 2026-11-17). */
+.peek {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px 10px 20px;
+  background: rgba(14, 12, 10, .82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--corte-line);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform 320ms var(--house), visibility 0s linear 320ms;
+}
+.peek.is-on { transform: none; visibility: visible; transition: transform 320ms var(--house), visibility 0s; }
+.peek__mark {
+  font-family: var(--corte-font-wordmark); font-weight: var(--corte-weight-black);
+  font-size: 24px; line-height: 1; letter-spacing: var(--corte-track-wordmark); text-transform: uppercase;
+  color: var(--corte-text); padding: 10px 0;
+}
+.peek__right { display: flex; align-items: center; gap: 12px; }
+@media (min-width: 768px) { .peek { padding: 12px 40px; } .peek__mark { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .peek, .peek.is-on { transition: none; } }

@@ -1,0 +1,13 @@
+/* Mobile hero video (test page). Plays once on load: the barbers step out of
+   the dark as the spotlights come on, then it holds on the last frame.
+   Colour, like the desktop hero (the old photo slot was greyscale). */
+.hero__bg--mob .hero__mobvid {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: center 30%;
+}
+
+/* Wordmark fit on phones: at 26vw the acute on the É ran past the right
+   edge (accent right edge 386px on a 390px screen) and was clipped. 22vw
+   keeps the whole mark, accent included, inside the screen with an even
+   margin on both sides. */
+.hero__word--mob { font-size: 22vw; }

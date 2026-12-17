@@ -1,0 +1,79 @@
+/* S05 team, two-person version (preview). Built from the page's own parts:
+   centred eyebrow + condensed statement title with one italic serif word
+   (as in the story), framed B&W tiles with the portfolio's border and
+   radius, names and italic roles
+   from the old rail cards, the site's outline pill. Both cards equal and level. No horizontal scroll. */
+.team { position: relative; isolation: isolate; overflow: clip; background: var(--corte-ground); padding: 112px 24px; }
+
+/* Background loop: close-ups of the craft behind the portraits. Dimmed so
+   the cards and names stay in front; edges fade into the ground colour so
+   the section joins its neighbours without a hard line. */
+.team__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  /* fade the video out at the top and bottom into whatever ground is behind */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%); }
+/* The section is taller than the screen, so the video is pinned to one
+   viewport height while you scroll through it instead of being blown up
+   to the full section height. */
+.team__video {
+  position: sticky; top: 0;
+  width: 100%; height: 100vh; height: 100svh; object-fit: cover; display: block;
+  background: var(--corte-ground) url("https://corte-studio.b-cdn.net/assets/team-bg/team-loop-poster.jpg") center / cover no-repeat;
+}
+.team__bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: rgba(20, 17, 15, .6);
+}
+.team__head { margin: 0 auto; max-width: 768px; text-align: center; }
+.team__title {
+  margin-top: 20px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: clamp(34px, 6vw, 76px); line-height: .95;
+  letter-spacing: var(--corte-track-display); text-transform: uppercase; color: var(--corte-text);
+}
+.team__title em { font-family: var(--corte-font-display); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.team__lead {
+  margin: 20px auto 0; max-width: 576px;
+  font-family: var(--corte-font-body); font-weight: 300; font-size: 13px;
+  line-height: 1.625; letter-spacing: .06em; text-transform: uppercase; color: var(--corte-text-secondary);
+}
+.team__row { margin: 48px auto 0; max-width: 880px; display: flex; flex-direction: column; gap: 56px; }
+.team__card { display: flex; flex-direction: column; }
+.team__frame {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--corte-void);
+  border-radius: var(--corte-radius-md); border: var(--corte-border-active);
+}
+.team__frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: transform 700ms ease-out; }
+.team__card:hover .team__frame img { transform: scale(1.04); }
+.team__badge {
+  position: absolute; left: 16px; top: 12px;
+  font-family: var(--corte-font-mono); font-weight: var(--corte-weight-medium);
+  font-size: 14px; letter-spacing: .1em; color: var(--corte-chrome-plate); text-shadow: 0 1px 6px rgba(8,7,6,.8);
+}
+.team__name {
+  margin-top: 24px;
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-black);
+  font-stretch: var(--corte-width-condensed);
+  font-size: 30px; line-height: 1.1; letter-spacing: var(--corte-track-display); text-transform: uppercase; color: var(--corte-text);
+}
+.team__role { margin-top: 4px; font-family: var(--corte-font-display); font-style: italic; font-size: 20px; color: var(--corte-text-secondary); }
+.team__quote { min-height: calc(15px * 1.625 * 2); margin-top: 12px; max-width: 22rem;
+  font-family: var(--corte-font-body); font-weight: 300; font-size: 15px; line-height: 1.625;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--corte-text-secondary); }
+/* Booking button: full card width and taller, so it reads as the card's
+   action rather than a small tag (client 2026-11-16). */
+.team__card .team__book {
+  margin-top: 28px; align-self: stretch; justify-content: center;
+  padding: 18px 32px; font-size: 16px; letter-spacing: 3px;
+}
+/* the quote slot only reserves space once there is a quote in it */
+.team__quote:empty { display: none; }
+
+@media (min-width: 768px) {
+  .team { padding: 144px 48px; }
+  .team__row { margin-top: 64px; flex-direction: row; align-items: flex-start; gap: 40px; }
+  /* equal partners: same size, same baseline, no offset */
+  .team__card { flex: 1; }
+}
+@media (min-width: 1024px) { .team__row { gap: 56px; } }

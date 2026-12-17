@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corté Studio: премиум грижа за мъже</title>
 <meta name="description" content="Премиум грижа за мъже и преживяване на ниво. Майсторство в подстрижката, оформянето на брадата и грижата за кожата.">
-<link rel="icon" href="assets/corte-logo.png" type="image/png">
+<link rel="icon" href="https://corte-studio.b-cdn.net/assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/fonts.css?v=1217a">
+<link rel="stylesheet" href="styles.css?v=1217a">
+<link rel="stylesheet" href="hero-seq.css?v=1217a">
+<link rel="stylesheet" href="booking.css?v=1217a">
+<link rel="stylesheet" href="team.css?v=1217a">
+<link rel="stylesheet" href="bg-texture.css?v=1217a">
+<link rel="stylesheet" href="layout-tighten.css?v=1217a">
+<link rel="stylesheet" href="hero-mob.css?v=1217a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,9 +41,14 @@
     "opens": "10:00", "closes": "16:00"
   }],
   "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "200" },
-  "priceRange": "20-70 лв."
+  "priceRange": "5-15 €"
 }
 </script>
+<link rel="stylesheet" href="type-scale.css?v=1217a">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217a">
+<link rel="stylesheet" href="peek-nav.css?v=1217a">
+<link rel="stylesheet" href="clipper-progress.css?v=1217a">
+<link rel="stylesheet" href="big-snip.css?v=1217a">
 </head>
 <body>
 
@@ -82,8 +93,8 @@
 
     <!-- ---------- desktop tree ---------- -->
     <div class="hero__desk">
-      <div class="hero__bg corte-photo--duotone" aria-hidden="true">
-        <img src="assets/hero-barbers.jpg" width="2752" height="1536" alt="" class="kenburns">
+      <div class="hero__bg hero__bg--seq" aria-hidden="true">
+        <canvas class="hero__seq" id="hero-seq"></canvas>
       </div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
@@ -106,7 +117,6 @@
             <span class="hero__word" data-hero="2" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
             <span class="hero__sub" data-hero="3" aria-hidden="true">STUDIO</span>
           </h1>
-          <p class="hero__tagline" data-hero="4">Подписът на съвременния мъж</p>
           <div class="hero__cta" data-hero="5">
             <a href="#randevu" class="pill pill--primary" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
           </div>
@@ -132,8 +142,10 @@
 
     <!-- ---------- mobile tree ---------- -->
     <div class="hero__mob">
-      <div class="hero__bg hero__bg--mob corte-photo--duotone" aria-hidden="true">
-        <img src="assets/hero-barbers-mobile.jpg" width="1536" height="2752" alt="" class="kenburns">
+      <div class="hero__bg hero__bg--mob" aria-hidden="true">
+        <video class="hero__mobvid" muted playsinline preload="auto" poster="https://corte-studio.b-cdn.net/assets/hero-mob/hero-mob-first.jpg">
+          <source src="https://corte-studio.b-cdn.net/assets/hero-mob/hero-mob-480p.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="hero__scrim hero__scrim--mob" aria-hidden="true"></div>
 
@@ -157,7 +169,6 @@
       </div>
 
       <div class="hero__mob-foot">
-        <p class="hero__tagline" data-hero="4">Подписът на съвременния мъж</p>
         <div class="hero__cta hero__cta--mob" data-hero="5">
           <a href="#randevu" class="pill pill--primary pill--sm" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
@@ -178,49 +189,25 @@
        ====================================================================== -->
   <section class="why">
     <div class="why__inner">
-      <p class="eyebrow" data-reveal="up">01 · Защо Corté</p>
-      <h2 class="why__title" data-reveal="line">
-        <span class="lineclip"><span>Изглеждай най-добре с майсторски ръце <em class="script">и</em> премиум продукти</span></span>
-      </h2>
-
-      <div class="why__mark" data-reveal="scale">
-        <!-- S02 centrepiece. The CSS chrome lockup replaces the source's
-             512px logo PNG: the Corté source file is only 150x150 and would
-             not survive at 400px. -->
-        <div class="lockup-shell" id="why-mark" aria-label="Corté Studio">
-          <span class="lockup-aura" aria-hidden="true"></span>
-          <span class="lockup">
-            <span class="wordmark" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
-            <span class="substamp" aria-hidden="true">STUDIO</span>
-          </span>
-          <span class="lockup corte-reflection" aria-hidden="true">
-            <span class="wordmark">CORT<span class="wordmark__accent">É</span></span>
-            <span class="substamp">STUDIO</span>
-          </span>
-        </div>
-      </div>
-
-      <p class="why__body" data-reveal="up">Опитният ни екип съчетава истински занаят в подстригването, оформянето на брадата и грижата за кожата с премиум продукти. Работим прецизно, за да си тръгнеш в най-добрата си форма, до последния детайл.</p>
-
-      <div class="counters">
-        <div class="counter counter--a" data-reveal="pop" style="--d:.15s">
-          <div class="counter__disc">
-            <span class="counter__num" data-count-to="12" data-count-suffix="">0</span>
+      <!-- S02 is now a review-led proof block: Google score, review count, opening year, one real customer quote -->
+      <div class="proof">
+        <div class="proof__facts">
+          <div class="proof__score" data-reveal="up">
+            <span class="proof__num proof__num--big">5.0</span>
+            <div class="proof__stars">
+              <span class="proof__starrow" aria-label="5 от 5 звезди">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="proof__lab">Google отзиви</span>
+            </div>
           </div>
-          <span class="counter__label">Години занаят</span>
-        </div>
-        <div class="counter counter--b" data-reveal="pop" style="--d:.27s">
-          <div class="counter__disc">
-            <span class="counter__num" data-count-to="120" data-count-suffix="K+">0</span>
+          <div class="proof__meta" data-reveal="up" style="--d:.12s">
+            <div><span class="proof__num">200</span><span class="proof__lab">Отзива</span></div>
+            <div><span class="proof__num">2022</span><span class="proof__lab">От · Шумен</span></div>
           </div>
-          <span class="counter__label">Доволни клиенти</span>
         </div>
-        <div class="counter counter--c" data-reveal="pop" style="--d:.39s">
-          <div class="counter__disc">
-            <span class="counter__num" data-count-to="98" data-count-prefix="%">0</span>
-          </div>
-          <span class="counter__label">Удовлетвореност</span>
-        </div>
+        <blockquote class="proof__quote" data-reveal="up" style="--d:.28s">
+          <p>„Дори и да оплешивея, ще си пусна брада, за да отида отново.“</p>
+          <cite class="proof__lab">Благой Ж. · Google</cite>
+        </blockquote>
       </div>
     </div>
   </section>
@@ -232,136 +219,55 @@
     <div class="marquee__track">
       <span class="marquee__pair"><span class="marquee__word">CORTÉ</span><span class="marquee__sep">&#10022;</span></span>
       <span class="marquee__pair"><span class="marquee__word">БАРБЪРИ</span><span class="marquee__sep">&#10022;</span></span>
-      <span class="marquee__pair"><span class="marquee__word">ЛОКАЦИЯТА ПРЕДСТОИ</span><span class="marquee__sep">&#10022;</span></span>
+      <span class="marquee__pair"><span class="marquee__word">УЛ. „РАФАИЛ ПОПОВ“ 20 · ШУМЕН</span><span class="marquee__sep">&#10022;</span></span>
       <span class="marquee__pair"><span class="marquee__word">ПРЕМИУМ ГРИЖА ЗА МЪЖЕ</span><span class="marquee__sep">&#10022;</span></span>
     </div>
     <div class="marquee__track">
       <span class="marquee__pair"><span class="marquee__word">CORTÉ</span><span class="marquee__sep">&#10022;</span></span>
       <span class="marquee__pair"><span class="marquee__word">БАРБЪРИ</span><span class="marquee__sep">&#10022;</span></span>
-      <span class="marquee__pair"><span class="marquee__word">ЛОКАЦИЯТА ПРЕДСТОИ</span><span class="marquee__sep">&#10022;</span></span>
+      <span class="marquee__pair"><span class="marquee__word">УЛ. „РАФАИЛ ПОПОВ“ 20 · ШУМЕН</span><span class="marquee__sep">&#10022;</span></span>
       <span class="marquee__pair"><span class="marquee__word">ПРЕМИУМ ГРИЖА ЗА МЪЖЕ</span><span class="marquee__sep">&#10022;</span></span>
     </div>
   </div>
 
-  <!-- ======================================================================
-       S04 OUR STORY
-       ====================================================================== -->
-  <section id="hakkimizda" class="story">
-    <div class="story__inner" data-stagger="0.14" data-stagger-delay="0.08">
-      <span class="eyebrow" data-reveal="up">02 · Нашата история</span>
-      <div class="story__lines">
-        <p class="story__line" data-reveal="up">Не просто подстригваме.</p>
-        <p class="story__line" data-reveal="up">Изграждаме <em class="script">характер</em>.</p>
-        <p class="story__line" data-reveal="up">От 2022, в сърцето на всичко.</p>
-        <p class="story__line" data-reveal="up">Без бързане, само <em class="script">занаят</em>.</p>
-      </div>
-      <div class="story__meta" data-reveal="up">
-        <span class="story__sig">Подписът на съвременния мъж</span>
-        <span class="story__est">От 2022 · Шумен</span>
-      </div>
-      <div class="story__cta" data-reveal="up">
-        <a href="hakkimizda.html" class="pill pill--primary" data-cursor-invert="true">Виж историята ни <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-      </div>
-    </div>
-  </section>
 
   <!-- ======================================================================
        S05 OUR TEAM. Two mutually exclusive implementations.
        ====================================================================== -->
-  <div id="ekibimiz">
-
-    <!-- ---------- S05a desktop: pinned horizontal rail ---------- -->
-    <section class="rail" id="rail-section" data-cursor="↔ Плъзни">
-      <div class="rail__stage">
-        <div class="rail__track" id="rail-track">
-
-          <article class="rail__intro">
-            <span class="eyebrow">03 · Екипът</span>
-            <h2 class="rail__title">ЕКИПЪТ</h2>
-            <p class="rail__lead">Всеки майстор в своето. Да се запознаем.</p>
-            <span class="rail__hint">Плъзни <svg class="ico"><use href="#i-arrow-right"/></svg></span>
-          </article>
-
-          <article class="rail__card">
-            <div class="rail__frame corte-photo">
-              <img src="assets/barber-01.jpg" width="928" height="1152" alt="Гьокай" loading="lazy">
-              <span class="rail__badge">01</span>
-            </div>
-            <div class="rail__body">
-              <h3 class="rail__name">ГЬОКАЙ</h3>
-              <p class="rail__role">Основател и барбер</p>
-              <p class="rail__desc">Съосновател на Corté и ръката зад запазените ни подстрижки.</p>
-              <a href="randevu-gyokay.html" class="pill pill--outline pill--xs" data-cursor="Запази час">Запази час <svg class="ico ico--14"><use href="#i-arrow-right"/></svg></a>
-            </div>
-          </article>
-
-          <article class="rail__card">
-            <div class="rail__frame corte-photo">
-              <img src="assets/barber-02.jpg" width="928" height="1152" alt="Александър" loading="lazy">
-              <span class="rail__badge">02</span>
-            </div>
-            <div class="rail__body">
-              <h3 class="rail__name">АЛЕКСАНДЪР</h3>
-              <p class="rail__role">Основател и барбер</p>
-              <p class="rail__desc">Съосновател на Corté; точна линия, чист фейд и брада, оформена както трябва.</p>
-              <a href="randevu-aleksandar.html" class="pill pill--outline pill--xs" data-cursor="Запази час">Запази час <svg class="ico ico--14"><use href="#i-arrow-right"/></svg></a>
-            </div>
-          </article>
-
-          <div class="rail__spacer" aria-hidden="true"></div>
-        </div>
-
-        <div class="rail__bar" aria-hidden="true"><div class="rail__bar-fill" id="rail-bar"></div></div>
-      </div>
-    </section>
-
-    <!-- ---------- S05b mobile: sticky title behind a vertical stack ---------- -->
-    <section class="mteam" id="mteam">
-      <div class="mteam__title" aria-hidden="true" id="mteam-title">
-        <span class="eyebrow">03 · Екипът</span>
-        <h2 class="mteam__h2">ЕКИПЪТ</h2>
-        <p class="mteam__lead">Всеки майстор в своето. Да се запознаем.</p>
-      </div>
-      <div class="mteam__counter" aria-hidden="true">
-        <span class="mteam__counter-now" id="mteam-index">01</span><span class="mteam__counter-of">/ 02</span>
-      </div>
-      <div class="mteam__list" id="mteam-list">
-        <article class="mcard">
-          <div class="mcard__frame">
-            <img class="mcard__img mcard__img--base" src="assets/barber-01.jpg" alt="Гьокай" loading="lazy">
-            <img class="mcard__img mcard__img--live" src="assets/barber-01.jpg" alt="" aria-hidden="true" loading="lazy">
-            <div class="mcard__cap">
-              <span class="mcard__rule"></span>
-              <h3 class="mcard__name">ГЬОКАЙ</h3>
-              <p class="mcard__role">Основател и барбер</p>
-            </div>
-          </div>
-          <a href="randevu-gyokay.html" class="pill pill--outline pill--xs mcard__cta">Запази час <svg class="ico ico--14"><use href="#i-arrow-right"/></svg></a>
-        </article>
-        <article class="mcard">
-          <div class="mcard__frame">
-            <img class="mcard__img mcard__img--base" src="assets/barber-02.jpg" alt="Александър" loading="lazy">
-            <img class="mcard__img mcard__img--live" src="assets/barber-02.jpg" alt="" aria-hidden="true" loading="lazy">
-            <div class="mcard__cap">
-              <span class="mcard__rule"></span>
-              <h3 class="mcard__name">АЛЕКСАНДЪР</h3>
-              <p class="mcard__role">Основател и барбер</p>
-            </div>
-          </div>
-          <a href="randevu-aleksandar.html" class="pill pill--outline pill--xs mcard__cta">Запази час <svg class="ico ico--14"><use href="#i-arrow-right"/></svg></a>
-        </article>
-      </div>
-      <div class="mteam__sentinel" id="mteam-sentinel" aria-hidden="true"></div>
-    </section>
-  </div>
+  <!-- S05 TEAM, two-person version (preview, see team.css). -->
+  <section id="ekibimiz" class="team">
+    <div class="team__bg" aria-hidden="true">
+      <video class="team__video" muted loop playsinline preload="metadata" poster="https://corte-studio.b-cdn.net/assets/team-bg/team-loop-poster.jpg">
+        <source src="https://corte-studio.b-cdn.net/assets/team-bg/team-loop-480p.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="team__head">
+      <h2 class="team__title" data-reveal="up" style="--d:.08s">Двама основатели. Един <em>занаят</em>.</h2>
+    </div>
+    <div class="team__row" data-stagger="0.12" data-stagger-delay="0.1">
+      <article class="team__card" data-reveal="up">
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-gyokay.png" width="896" height="1120" alt="Гьокай" loading="lazy"></div>
+        <h3 class="team__name">Гьокай</h3>
+        <p class="team__role">Основател и барбер</p>
+        <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
+        <a href="#randevu" data-book-barber="gyoko" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+      </article>
+      <article class="team__card" data-reveal="up">
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002.png" width="896" height="1120" alt="Александър" loading="lazy"></div>
+        <h3 class="team__name">Александър</h3>
+        <p class="team__role">Основател и барбер</p>
+        <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
+        <a href="#randevu" data-book-barber="aleks" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+      </article>
+    </div>
+  </section>
 
   <!-- ======================================================================
        S06 PORTFOLIO
        ====================================================================== -->
   <section id="portfoy" class="work">
     <div class="work__head">
-      <span class="eyebrow" data-reveal="up">04 · Портфолио</span>
-      <h2 class="work__title" data-reveal="up" style="--d:.08s">Открий творческия ни поглед</h2>
+      <h2 class="work__title" data-reveal="up" style="--d:.08s">Разгледай творческия ни поглед</h2>
       <p class="work__lead" data-reveal="up" style="--d:.16s">От класически подстрижки до модерни стилове, портфолиото ни показва занаята на барбърите ни и страстта им към детайла.</p>
     </div>
 
@@ -377,280 +283,32 @@
          the cut, so the row does not repeat the team rail framing. -->
     <div class="work__row" data-stagger="0.09" data-stagger-delay="0.1">
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="assets/team-01.jpeg" width="1598" height="2048" alt="Завършена подстрижка на черен фон" loading="lazy" style="object-position:center 20%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" width="1400" height="1761" alt="Къдрав връх, скин фейд" loading="lazy" style="object-position:center 30%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="assets/team-02.jpeg" width="982" height="1280" alt="Изчистен страничен път и линия на брадата" loading="lazy" style="object-position:center 8%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p16.webp" width="1400" height="1196" alt="Фейд с линия" loading="lazy" style="object-position:center 40%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="assets/team-06.jpeg" width="1050" height="1280" alt="Завършена подстрижка с преход" loading="lazy" style="object-position:center 8%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" width="1400" height="2100" alt="Детайл: фейд" loading="lazy" style="object-position:center 40%">
       </div>
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="assets/team-03.jpg" width="718" height="1000" alt="Текстурирана къдрава подстрижка" loading="lazy" style="object-position:center 22%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" width="1400" height="2100" alt="Тейпър фейд" loading="lazy" style="object-position:center 30%">
       </div>
     </div>
 
     <div class="work__mob" id="work-mob">
       <div class="work__col" data-parallax="34">
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="assets/team-01.jpeg" alt="Завършена подстрижка на черен фон" loading="lazy" style="object-position:center 20%"></div>
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="assets/team-06.jpeg" alt="Завършена подстрижка с преход" loading="lazy" style="object-position:center 8%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" alt="Къдрав връх, скин фейд" loading="lazy" style="object-position:center 30%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p19.webp" alt="Едгар кроп" loading="lazy" style="object-position:center 25%"></div>
       </div>
       <div class="work__col" data-parallax="-34">
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="assets/team-02.jpeg" alt="Изчистен страничен път и линия на брадата" loading="lazy" style="object-position:center 8%"></div>
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="assets/team-03.jpg" alt="Текстурирана къдрава подстрижка" loading="lazy" style="object-position:center 22%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" alt="Детайл: фейд" loading="lazy" style="object-position:center 40%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" alt="Тейпър фейд" loading="lazy" style="object-position:center 30%"></div>
       </div>
     </div>
 
     <div class="work__cta" data-reveal="up">
-      <a href="portfoy.html" class="pill pill--solid" data-cursor-invert="true">Виж всички работи <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-    </div>
-  </section>
-
-  <!-- ======================================================================
-       S07 SERVICES & PRICING
-       ====================================================================== -->
-  <section class="menu" id="menu-section">
-    <div class="menu__inner">
-      <p class="eyebrow eyebrow--center" data-reveal="up">05 · Услуги и цени</p>
-      <h2 class="menu__title" data-reveal="up" style="--d:.08s">Ценоразпис</h2>
-
-      <div class="acc" id="acc">
-        <!-- 01 -->
-        <div class="acc__item is-open">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Затвори" aria-expanded="true">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Коса, брада и измиване</h3>
-                <span class="acc__price acc__price--mob">70 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">70 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">01</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Подстрижка, оформяне на брада и измиване, пълна грижа в едно посещение.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 02 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Подстрижка</h3>
-                <span class="acc__price acc__price--mob">55 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">55 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">02</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Персонална подстрижка и стилизиране, скроени по лицето ти.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 03 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Оформяне на брада</h3>
-                <span class="acc__price acc__price--mob">30 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">30 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">03</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Оформяне на брадата с чист, остър финиш с бръснач.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 04 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Черно боядисване</h3>
-                <span class="acc__price acc__price--mob">45 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">45 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">04</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Естествено изглеждащо черно за коса или брада.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 05 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Боядисване, начална цена</h3>
-                <span class="acc__wa acc__wa--mob"><svg class="ico ico--14"><use href="#i-message-circle"/></svg> по WhatsApp</span>
-              </span>
-              <span class="acc__wa acc__wa--desk"><svg class="ico ico--14"><use href="#i-message-circle"/></svg> по WhatsApp</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">05</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Професионално боядисване; цената зависи от цвета и дължината.</p>
-                  </div>
-                  <a href="#" data-inert aria-label="Запази през WhatsApp, дестинацията предстои" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази по WhatsApp <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 06 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Маска за лице</h3>
-                <span class="acc__price acc__price--mob">20 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">20 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">06</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Почистваща и възстановяваща маска за кожата.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 07 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Терапия за лице</h3>
-                <span class="acc__price acc__price--mob">70 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">70 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">07</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Пълна процедура с почистване, ексфолиация и хидратация.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 08 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Кола маска за лице</h3>
-                <span class="acc__price acc__price--mob">25 лв.</span>
-              </span>
-              <span class="acc__price acc__price--desk">25 лв.</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">08</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Бърза и гладка епилация в областта на лицето.</p>
-                  </div>
-                  <a href="#randevu" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- 09 -->
-        <div class="acc__item">
-          <div class="acc__rule" aria-hidden="true"></div>
-          <div class="acc__shell">
-            <button type="button" class="acc__head" data-cursor="Отвори" aria-expanded="false">
-              <span class="acc__headmain">
-                <h3 class="acc__name">Плитки</h3>
-                <span class="acc__wa acc__wa--mob"><svg class="ico ico--14"><use href="#i-message-circle"/></svg> по WhatsApp</span>
-              </span>
-              <span class="acc__wa acc__wa--desk"><svg class="ico ico--14"><use href="#i-message-circle"/></svg> по WhatsApp</span>
-              <span class="acc__icon"><svg class="ico ico--20 acc__ico-minus"><use href="#i-minus"/></svg><svg class="ico ico--20 acc__ico-plus"><use href="#i-plus"/></svg></span>
-            </button>
-            <div class="acc__panel">
-              <div class="acc__panel-in">
-                <div class="acc__body">
-                  <div class="acc__bodymain">
-                    <span class="acc__num" aria-hidden="true">09</span>
-                    <span class="acc__vrule" aria-hidden="true"></span>
-                    <p class="acc__desc">Плитки по поръчка, съобразени със стила ти.</p>
-                  </div>
-                  <a href="#" data-inert aria-label="Запази през WhatsApp, дестинацията предстои" class="pill pill--primary pill--xs" data-cursor-invert="true">Запази по WhatsApp <svg class="ico"><use href="#i-arrow-right"/></svg></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="acc__rule acc__rule--last" aria-hidden="true"></div>
-      </div>
+      <a href="portfoy-v2.html" class="pill pill--solid" data-cursor-invert="true">Виж всички работи <svg class="ico"><use href="#i-arrow-right"/></svg></a>
     </div>
   </section>
 
@@ -660,7 +318,6 @@
   <section id="yorumlar" class="rev">
     <div class="rev__fade" id="rev-fade">
       <div class="rev__head">
-        <p class="eyebrow">06 · Отзиви</p>
         <h2 class="rev__title">Тези, които не искат да станат от стола</h2>
         <div class="rev__rating">
           <span class="stars"><svg class="ico ico--12"><use href="#i-star"/></svg><svg class="ico ico--12"><use href="#i-star"/></svg><svg class="ico ico--12"><use href="#i-star"/></svg><svg class="ico ico--12"><use href="#i-star"/></svg><svg class="ico ico--12"><use href="#i-star"/></svg></span>
@@ -737,52 +394,15 @@
   </section>
 
   <!-- ======================================================================
-       S10 BOOKING. The wizard is embedded in the page, not behind a link.
+       S10 BOOKING. View A: one question at a time, see booking-a.js.
        ====================================================================== -->
   <section id="randevu" class="book">
     <div class="book__inner">
       <div class="book__head">
-        <span class="eyebrow eyebrow--center">07 · Резервация</span>
         <h2 class="book__title">Запази час</h2>
-        <p class="book__lead">Избери услуга, барбер и час, столът ти ще е готов.</p>
       </div>
-
-      <!-- collapsed summary, below lg -->
-      <div class="book__mobsum" id="book-mobsum">
-        <button type="button" class="book__mobsum-head" aria-expanded="false">
-          <span class="book__mobsum-label">Твоят избор</span>
-          <span class="book__mobsum-val" id="book-mobsum-val">Още няма избор</span>
-          <svg class="ico ico--14"><use href="#i-plus"/></svg>
-        </button>
-        <div class="book__mobsum-panel"><div class="book__mobsum-panel-in"><div id="book-mobsum-body" class="book__sumbody"></div></div></div>
-      </div>
-
-      <div class="book__grid" data-reveal="up">
-        <div class="book__panel">
-          <div class="book__steps" id="book-steps">
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Услуга</span></div>
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Барбер</span></div>
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Дата</span></div>
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Час</span></div>
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Данни</span></div>
-            <div class="book__step"><div class="book__stepbar"><span></span></div><span class="book__steplabel">Обобщение</span></div>
-          </div>
-
-          <div class="book__stage" id="book-stage" aria-live="polite">
-            <div class="book__loading"><svg class="ico ico--24 spin"><use href="#i-loader"/></svg></div>
-          </div>
-
-          <div class="book__actions">
-            <button type="button" class="book__back" id="book-back"><svg class="ico"><use href="#i-arrow-left"/></svg> Назад</button>
-            <button type="button" class="pill pill--primary" id="book-next" disabled>Напред <svg class="ico"><use href="#i-arrow-right"/></svg></button>
-          </div>
-        </div>
-
-        <aside class="book__aside">
-          <span class="book__aside-label">Твоят избор</span>
-          <div id="book-sum" class="book__sumbody"><p class="book__empty">Още няма избор.</p></div>
-        </aside>
-      </div>
+      <!-- View A, built by booking-a.js (spec: vault Projects/corte-website/booking-section-design.md) -->
+      <div class="bk bk--a" id="bk-a"></div>
     </div>
   </section>
 
@@ -791,20 +411,19 @@
        ====================================================================== -->
   <section id="sss" class="faq">
     <div class="faq__inner">
-      <p class="eyebrow eyebrow--center" data-reveal="up">08 · Въпроси</p>
       <h2 class="faq__title" data-reveal="line"><span class="lineclip"><span>Каквото те вълнува</span></span></h2>
       <div class="faq__list" id="faq">
         <div class="faq__item is-open">
           <button type="button" class="faq__q" aria-expanded="true"><span>Как запазвам час?</span><svg class="ico ico--20 faq__ico"><use href="#i-plus"/></svg></button>
-          <div class="faq__a"><div class="faq__a-in"><p>В секцията за резервация избираш услуга, барбер и свободен час, готов си за минути. Не се плаща нищо предварително, а потвърждението е мигновено.</p></div></div>
+          <div class="faq__a"><div class="faq__a-in"><p>В секцията „Запази час“ избираш услуга, барбер и свободен час, после оставяш име и телефон. Четири докосвания, без регистрация и без плащане предварително.</p></div></div>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false"><span>Мога ли да избера конкретен барбер?</span><svg class="ico ico--20 faq__ico"><use href="#i-plus"/></svg></button>
-          <div class="faq__a"><div class="faq__a-in"><p>Да. При резервацията избираш когото искаш или оставяш "Свободен барбер", за да те поеме първият свободен майстор в този час.</p></div></div>
+          <div class="faq__a"><div class="faq__a-in"><p>Да, винаги избираш при кого отиваш. Ако другият е свободен по-рано, ще ти го покажем.</p></div></div>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false"><span>Мога ли да откажа или преместя часа си?</span><svg class="ico ico--20 faq__ico"><use href="#i-plus"/></svg></button>
-          <div class="faq__a"><div class="faq__a-in"><p>Разбира се. След резервацията използваш личния си линк за управление (докато остават повече от 3 часа), за да откажеш или преместиш; можеш и да ни потърсиш по телефона или в WhatsApp.</p></div></div>
+          <div class="faq__a"><div class="faq__a-in"><p>Разбира се. Пиши ни във WhatsApp или звънни на 089 614 6141 и ще го уредим.</p></div></div>
         </div>
         <div class="faq__item">
           <button type="button" class="faq__q" aria-expanded="false"><span>Различна ли е цената за детска подстрижка?</span><svg class="ico ico--20 faq__ico"><use href="#i-plus"/></svg></button>
@@ -878,13 +497,11 @@
           <nav class="foot__nav">
             <h3 class="foot__h3">Разгледай</h3>
             <ul class="foot__links">
-              <li><a href="hakkimizda.html">За нас</a></li>
               <li><a href="#ekibimiz">Екипът</a></li>
-              <li><a href="portfoy.html">Портфолио</a></li>
+              <li><a href="portfoy-v2.html">Портфолио</a></li>
               <li><a href="#yorumlar">Отзиви</a></li>
               <li><a href="#sss">Въпроси</a></li>
-              <li><a href="randevu.html">Запази час</a></li>
-              <li><a href="randevu-sorgula.html">Провери часа си</a></li>
+              <li><a href="#randevu">Запази час</a></li>
             </ul>
           </nav>
           <div>
@@ -940,6 +557,18 @@
      0.5 SCROLL PROGRESS + BACK TO TOP
      ========================================================================== -->
 <div class="progress" id="progress" aria-hidden="true"></div>
+<header class="peek" id="peek" aria-label="Навигация">
+  <a class="peek__mark" href="#" data-peek-top aria-label="Corté Studio, към началото">CORT<span class="wordmark__accent">É</span></a>
+  <div class="peek__right">
+    <div class="langswitch" aria-label="Език / Language">
+      <button type="button" class="langswitch__btn is-active" aria-current="true">BG</button>
+      <button type="button" class="langswitch__btn">EN</button>
+    </div>
+    <button type="button" class="burger burger--sm" aria-label="Меню" aria-expanded="false" aria-controls="menu-overlay" data-menu-open>
+      <span class="burger__bars"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
 <button type="button" class="totop" id="totop" aria-label="Нагоре" data-cursor="Нагоре"><svg class="ico ico--20"><use href="#i-arrow-up"/></svg></button>
 
 <!-- ==========================================================================
@@ -947,23 +576,22 @@
      ========================================================================== -->
 <div class="menuov" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <div class="menuov__top">
-    <span class="menuov__mark" aria-hidden="true">CORT<span class="wordmark__accent">É</span></span>
+    <a href="#page" class="menuov__mark" data-menu-link aria-label="Corté Studio, към началната страница">CORT<span class="wordmark__accent">É</span></a>
     <button type="button" class="menuov__close" aria-label="Затвори" data-menu-close><span></span><span></span></button>
   </div>
   <div class="menuov__grid">
     <div class="menuov__left">
       <ul class="menuov__links">
-        <li class="menuov__stagger"><a href="hakkimizda.html" data-menu-img="assets/barber-01.jpg" data-menu-link>За нас</a></li>
-        <li class="menuov__stagger"><a href="portfoy.html" data-menu-img="assets/barber-02.jpg" data-menu-link>Портфолио</a></li>
+        <li class="menuov__stagger"><a href="portfoy-v2.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar.png" data-menu-link>Портфолио</a></li>
       </ul>
       <div class="menuov__stagger menuov__bookwrap">
-        <a href="randevu.html" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
+        <a href="#randevu" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
       </div>
     </div>
     <div class="menuov__divider" aria-hidden="true"></div>
     <div class="menuov__right menuov__stagger">
       <div class="menuov__panel corte-photo">
-        <img id="menu-img" src="assets/barber-01.jpg" alt="" aria-hidden="true">
+        <img id="menu-img" src="https://corte-studio.b-cdn.net/assets/barber-gyokay.png" alt="" aria-hidden="true">
       </div>
     </div>
   </div>
@@ -1002,10 +630,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js"></script>
+<script src="assets/gsap.min.js?v=1217a"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js"></script>
-<script src="script.js"></script>
+<script src="assets/lenis.min.js?v=1217a"></script>
+<script src="hero-seq.js?v=1217a"></script>
+<script src="script-v2.js?v=1217a"></script>
+<script src="booking-data.js?v=1217a"></script>
+<script src="booking-shared.js?v=1217a"></script>
+<script src="booking-a.js?v=1217a"></script>
+<script src="team-bg.js?v=1217a"></script>
+<script src="hero-mob.js?v=1217a"></script>
+<script src="peek-nav.js?v=1217a"></script>
+<script src="clipper-progress.js?v=1217a"></script>
+<script src="big-snip.js?v=1217a"></script>
 </body>
 </html>

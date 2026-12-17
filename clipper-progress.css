@@ -1,0 +1,44 @@
+/* Clipper scroll-progress (test page). Replaces the thin red top bar: a
+   small chrome clipper rides down the right edge as you scroll, shaving the
+   strip of "hair" in front of it. Above it the strip is shaved clean. */
+.progress { display: none; }
+
+.clipbar {
+  position: fixed; z-index: 35; right: 3px; top: 88px; bottom: 28px; width: 10px;
+  pointer-events: none; opacity: 0; transition: opacity .4s;
+}
+.clipbar.is-on { opacity: 1; }
+/* unshaved hair: short slanted strokes, below the clipper */
+.clipbar__hair {
+  position: absolute; left: 0; right: 0; bottom: 0; top: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='40'%3E%3Cpath d='M3.6 8.6 l-1.7 -4.5 M5.3 16.5 l0.0 -2.7 M1.3 19.0 l-1.0 -2.7 M4.4 33.6 l-0.7 -2.9 M6.0 38.1 l-0.4 -4.2 M8.8 4.7 l-1.0 -5.1 M2.2 7.4 l1.0 -3.4 M2.4 24.5 l-0.5 -4.4 M5.4 5.3 l-0.7 -2.7 M6.4 18.8 l0.3 -3.4 M4.6 14.1 l0.9 -4.9 M3.0 24.3 l1.4 -4.1 M6.8 13.7 l-1.9 -5.4 M4.3 31.0 l-0.0 -3.0 M1.3 27.7 l0.3 -4.8 M8.0 14.6 l0.4 -4.6 M5.6 19.9 l2.0 -5.0 M4.8 27.6 l0.5 -2.7 M6.2 39.7 l-1.0 -5.0 M4.1 27.7 l-0.1 -2.6 M2.3 7.3 l0.6 -2.7 M2.0 12.2 l1.2 -3.7 M1.6 19.6 l1.4 -4.1 M7.6 35.0 l-0.3 -3.3 M3.9 35.7 l-1.7 -5.4 M2.4 11.6 l-0.0 -3.2' stroke='%23bdb9b1' stroke-width='.8' stroke-linecap='round' opacity='.5' fill='none'/%3E%3C/svg%3E");
+  background-size: 10px 40px; background-repeat: repeat-y;
+  -webkit-mask-image: linear-gradient(to bottom, #000, #000 85%, transparent);
+          mask-image: linear-gradient(to bottom, #000, #000 85%, transparent);
+}
+/* shaved: a faint clean line above the clipper */
+.clipbar__shaved {
+  position: absolute; left: 4px; width: 2px; top: 0; height: 0;
+  background: linear-gradient(to bottom, transparent, rgba(237,234,225,.18) 30%, rgba(237,234,225,.28));
+}
+.clipbar__tool {
+  position: absolute; left: 50%; top: 0; width: 16px; height: 37px; margin-left: -8px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.6));
+}
+.clipbar__tool svg { display: block; width: 100%; height: 100%; }
+.clipbar.is-buzz .clipbar__tool svg { animation: clip-buzz 70ms linear infinite; }
+@keyframes clip-buzz {
+  0% { transform: translateX(0); } 25% { transform: translateX(.7px); }
+  50% { transform: translateX(0); } 75% { transform: translateX(-.7px); } 100% { transform: translateX(0); }
+}
+.clipbar__bit {
+  position: absolute; left: 5px; width: 1px; height: 5px; border-radius: 1px; background: #c9c5bd;
+}
+@media (min-width: 768px) {
+  .clipbar { right: 12px; width: 12px; top: 100px; bottom: 40px; }
+  .clipbar__shaved { left: 5px; }
+  .clipbar__tool { width: 22px; height: 51px; margin-left: -11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clipbar.is-buzz .clipbar__tool svg { animation: none; }
+}

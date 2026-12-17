@@ -1,0 +1,27 @@
+/* Mobile layout + usability fixes from the 2026-11-17 phone audit (390px).
+   Test page only; loaded last, live styles.css untouched. */
+
+/* Footer wordmark: 27vw ran the É past the right edge (397px on a 390px
+   screen) and the overflow:hidden wrapper cut its accent off. */
+.foot__mark { font-size: 23vw; padding-top: .14em; }
+@media (min-width: 768px) { .foot__mark { font-size: 24vw; } }
+
+/* Booking: the module reserved 520px for its longest step, which left a
+   ~350px hole under step 1 on phones. Let it size to the current step. */
+@media (max-width: 767px) { .bk--a { min-height: 0; } }
+
+/* Reviews: the first card arrived after a long empty scroll on phones. */
+@media (max-width: 767px) { .rev__stream { padding-top: 22vh; } }
+
+/* Tap targets, minimum 44px (WCAG 2.5.5 / Apple HIG) */
+.langswitch__btn { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; }
+.hero__social a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.hero__social { gap: 4px; }
+.bk-wash { min-height: 44px; }
+.bk-wash i { width: 22px; height: 22px; }
+.contact__rowvalue { display: inline-block; padding: 8px 0; }
+.socialpill { min-height: 44px; }
+.foot__links { row-gap: 0; }
+.foot__links a { display: flex; align-items: center; min-height: 44px; }
+.foot__contact a { display: inline-block; padding: 10px 0; }
+.foot__credit a { display: inline-block; padding: 14px 4px; }

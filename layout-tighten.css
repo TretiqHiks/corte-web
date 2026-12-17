@@ -1,0 +1,28 @@
+/* Tighter vertical rhythm (test pages only; loaded after styles.css and
+   team.css, live styles.css untouched). Client 2026-11-16: "a lot of empty
+   spaces on the page". After the eyebrows, leads and the story section were
+   removed, the old 144-160px section padding left ~300px voids between
+   sections. */
+
+/* section padding: 72px mobile, 96px desktop */
+.why                  { padding-top: 72px; padding-bottom: 72px; }
+.team, .book, .faq    { padding-top: 72px; padding-bottom: 72px; }
+.work                 { padding-top: 72px; padding-bottom: 72px; }
+.contact              { padding-top: 72px; padding-bottom: 72px; }
+@media (min-width: 768px) {
+  .why, .team, .work, .book, .faq, .contact { padding-top: 96px; padding-bottom: 96px; }
+}
+
+/* reviews: the first card arrives sooner and the cards sit closer */
+.rev__stream { padding-top: 38vh; padding-bottom: 6vh; }
+@media (min-width: 768px) { .rev__stack { gap: 40px; } }
+
+/* contact: map and details side by side on desktop instead of a lone map
+   with the details far below it */
+.contact__rows { margin-top: 48px; }
+@media (min-width: 1024px) {
+  .contact__inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+  .contact__grid { display: block; }
+  .contact__map--desk { max-width: none; width: 100%; aspect-ratio: 4 / 5; }
+  .contact__rows { margin-top: 0; }
+}

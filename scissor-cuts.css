@@ -1,0 +1,35 @@
+/* Scissor cuts between sections (test page). A dashed line sits between
+   sections; when it scrolls into view a pair of chrome scissors snips along
+   it from left to right and the line parts behind the blades. */
+.snip {
+  position: relative; height: 28px; margin: 0 auto; max-width: 1152px;
+  padding: 0 24px; pointer-events: none;
+}
+@media (min-width: 768px) { .snip { padding: 0 48px; height: 36px; } }
+.snip__line { position: absolute; left: 24px; right: 24px; top: 50%; height: 6px; margin-top: -3px; }
+@media (min-width: 768px) { .snip__line { left: 48px; right: 48px; } }
+/* uncut: one dashed line, visible ahead of the blades */
+.snip__uncut {
+  position: absolute; inset: 2.5px 0 auto 0; height: 1px;
+  background: repeating-linear-gradient(to right, rgba(237,234,225,.32) 0 7px, transparent 7px 13px);
+  clip-path: inset(0 0 0 var(--cut, 0%));
+}
+/* cut: the line parted into two edges, behind the blades */
+.snip__cut { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut, 0%)) 0 0); }
+.snip__cut::before, .snip__cut::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 1px;
+  background: repeating-linear-gradient(to right, rgba(237,234,225,.26) 0 7px, transparent 7px 13px);
+}
+.snip__cut::before { top: 0; transform: rotate(-.15deg); transform-origin: left; }
+.snip__cut::after  { top: 5px;  transform: rotate(.15deg);  transform-origin: left; }
+
+.snip__sc {
+  position: absolute; top: 50%; left: 0; width: 46px; height: 24px; margin: -12px 0 0 0;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.6));
+  transform: translateX(var(--sx, 0px));
+  opacity: 0; transition: opacity .3s;
+}
+.snip.is-run .snip__sc, .snip.is-done .snip__sc { opacity: 1; }
+.snip__sc svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.snip__a, .snip__b { transform-origin: 21px 12px; transform-box: view-box; }
+@media (min-width: 768px) { .snip__sc { width: 58px; height: 30px; margin: -15px 0 0 0; } }

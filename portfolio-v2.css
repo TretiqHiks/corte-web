@@ -1,0 +1,76 @@
+/* Portfolio gallery (portfoy-v2.html). Masonry columns so every photo keeps
+   its own shape: 2 columns on phones, 3 from tablet up. Photos get the house
+   black-and-white treatment from .corte-photo; the style name shows on hover
+   (desktop) and in the lightbox. */
+.pgal {
+  columns: 2; column-gap: 10px;
+  padding: 32px 16px 80px; max-width: 1440px; margin: 0 auto;
+}
+@media (min-width: 768px)  { .pgal { columns: 3; column-gap: 20px; padding: 48px 48px 120px; } }
+@media (min-width: 1280px) { .pgal { column-gap: 28px; } }
+
+.pgal__item {
+  position: relative; display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0;
+  break-inside: avoid; overflow: hidden; border-radius: 10px; cursor: pointer;
+  background: var(--corte-void); box-shadow: 0 0 0 1px transparent;
+  transition: box-shadow 500ms var(--corte-ease-blade);
+}
+@media (min-width: 768px)  { .pgal__item { margin-bottom: 20px; border-radius: 12px; } }
+@media (min-width: 1280px) { .pgal__item { margin-bottom: 28px; } }
+
+.pgal__item img {
+  display: block; width: 100%; height: auto;
+  transition: transform 700ms ease-out, filter 500ms ease-out;
+}
+.pgal__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; text-align: left;
+  background: linear-gradient(to top, rgba(10, 8, 7, .85), rgba(10, 8, 7, 0));
+  font-family: var(--corte-font-heading); font-weight: var(--corte-weight-semibold);
+  font-size: 11px; line-height: 1.3; letter-spacing: .16em; text-transform: uppercase; color: var(--corte-text);
+  opacity: 0; transform: translateY(8px); transition: opacity 400ms, transform 400ms;
+}
+@media (hover: hover) {
+  .pgal__item:hover { box-shadow: 0 0 0 1px var(--ihair-14); }
+  .pgal__item:hover img { transform: scale(1.04); filter: grayscale(0) contrast(1.04); }
+  .pgal__item:hover .pgal__cap { opacity: 1; transform: none; }
+}
+.pgal__item:focus-visible { outline: 2px solid var(--corte-text); outline-offset: 3px; }
+
+/* the lightbox shows the clone without the grey treatment */
+.lightbox__frame img { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pgal__item img, .pgal__cap { transition: none; }
+}
+
+/* Header wordmark: the same CORTÉ mark as the menu overlay (.menuov__mark):
+   chrome-filled letters with the red É, larger, linking to the landing page. */
+.ihead__mark {
+  display: inline-block; padding: 4px 2px;
+  font-family: var(--corte-font-wordmark); font-weight: var(--corte-weight-black);
+  font-size: 44px; line-height: 1; letter-spacing: var(--corte-track-wordmark); text-transform: uppercase;
+  text-decoration: none;
+  background-image: var(--corte-chrome-flat);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+@media (min-width: 768px) { .ihead__mark { font-size: 64px; background-image: var(--corte-chrome); } }
+.ihead__mark:focus-visible { outline: 2px solid var(--corte-text); outline-offset: 4px; }
+/* phones: the logo already goes home, so the back arrow makes room for it */
+@media (max-width: 767px) { .ihead [data-ihead-back] { display: none; } }
+/* keep the header above the page vignette (z 54) so the logo is as bright
+   as in the menu; the menu (60) and lightbox (70) still cover it */
+.ihead { z-index: 56; }
+
+/* Concrete ground, the same tile and veil as the landing page (.page in
+   bg-texture.css), on the scrolling shell so it runs behind every section. */
+.ishell {
+  background:
+    linear-gradient(rgba(14, 12, 10, .55), rgba(14, 12, 10, .55)),
+    url("https://corte-studio.b-cdn.net/assets/texture/concrete-tile.jpg") 0 0 / 1024px 1024px repeat,
+    var(--corte-ground);
+}
+.imain, .ctaband { background: transparent; }
+/* footer wordmark: fit the full CORTÉ on phones (same fix as mobile-fixes.css) */
+.foot__mark { font-size: 23vw; padding-top: .14em; }
+@media (min-width: 768px) { .foot__mark { font-size: 24vw; } }
