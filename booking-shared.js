@@ -73,6 +73,7 @@
   function form(st, svc, barber, ready) {
     var badPhone = st.phoneTouched && st.phone && !B.validPhone(st.phone);
     var h = '<div class="bk-form">' +
+      '<input class="bk-hp" id="bk-hp" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<label class="bk-sr" for="bk-name">Име</label><input class="bk-inp" id="bk-name" autocomplete="given-name" placeholder="Име" value="' + esc(st.name) + '">' +
       '<label class="bk-sr" for="bk-phone">Телефон</label><input class="bk-inp" id="bk-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Телефон" value="' + esc(st.phone) + '"' +
       (badPhone ? ' aria-invalid="true" aria-describedby="bk-hint"' : '') + '>' +

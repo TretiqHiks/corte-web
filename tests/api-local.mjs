@@ -18,7 +18,7 @@ if (cmd === 'slots') {
   const [barber, service, from, days] = a;
   require('../api/slots.js')({ method: 'GET', headers: {}, query: { barber, service, from, days } }, res);
 } else if (cmd === 'book') {
-  require('../api/book.js')({ method: 'POST', headers: {}, body: JSON.parse(a[0]) }, res);
+  require('../api/book.js')({ method: 'POST', headers: { origin: process.env.ORIGIN || 'https://corte-web.vercel.app', 'x-forwarded-for': '203.0.113.9' }, body: JSON.parse(a[0]) }, res);
 }
 await res.wait;
 console.log(res.statusCode, res.headers['Cache-Control'] || '', res.body);

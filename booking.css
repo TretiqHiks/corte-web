@@ -179,3 +179,9 @@
   font: 900 20px/1 var(--corte-font-heading); text-transform: uppercase; letter-spacing: .06em; }
 .bk-bill__note { margin: 8px 0 0; font: 400 14px/1.4 var(--corte-font-body); color: var(--corte-text-muted); }
 .bk--a .bk-final .bk-form { margin-top: 26px; }
+
+/* honeypot: off-screen, never seen or tabbed to */
+.bk-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* Turnstile: only takes room if Cloudflare asks for a click */
+.bk-ts { display: flex; justify-content: center; }
+.bk-ts:not(:empty) { margin-top: 16px; }

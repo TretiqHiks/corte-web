@@ -24,6 +24,43 @@
   var pos = {};                       /* barberId -> current frame (float, 0 .. FRAMES-1) */
   var anims = {};                     /* barberId -> { dir, raf, t } while his clip runs (dir +1 fwd, -1 back) */
   var timer = null;                   /* pending auto-advance */
+  var T0 = Date.now();                /* fill time, sent with the booking */
+
+  /* ---------- Cloudflare Turnstile (live only) ----------
+     Rendered once into #bk-ts, outside the re-rendered root. Managed mode with
+     appearance "interaction-only": nobody sees it unless Cloudflare wants a click. */
+  var TS_KEY = '0x4AAAAAAG0YFtZvtZH2AAj9', ts = { id: null, token: '', loading: false };
+  function tsStart() {
+    if (!B.LIVE || ts.loading) return;
+    ts.loading = true;
+    window.corteTsReady = function () {
+      var box = document.getElementById('bk-ts');
+      if (!box || !window.turnstile) return;
+      ts.id = window.turnstile.render(box, {
+        sitekey: TS_KEY, appearance: 'interaction-only', language: 'bg',
+        callback: function (t) { ts.token = t; },
+        'expired-callback': function () { ts.token = ''; },
+        'error-callback': function () { ts.token = ''; }
+      });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=corteTsReady&render=explicit';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  /* the token, waiting up to 15 s for it */
+  function tsToken() {
+    if (!B.LIVE) return Promise.resolve('');
+    tsStart();
+    return new Promise(function (done) {
+      var t0 = Date.now();
+      (function poll() {
+        if (ts.token || Date.now() - t0 > 15000) return done(ts.token);
+        setTimeout(poll, 150);
+      })();
+    });
+  }
+  function tsUsed() { ts.token = ''; if (ts.id != null && window.turnstile) window.turnstile.reset(ts.id); }
   var st;
 
   var live = document.createElement('p');
@@ -176,7 +213,7 @@
       if (top < 0) window.scrollBy(0, top - 90);
     }
   }
-  function go(step) { clearTimeout(timer); st.step = step; render(true, true); }
+  function go(step) { clearTimeout(timer); st.step = step; if (step >= 2) tsStart(); render(true, true); }
   function later(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
 
   /* ---------- actions ---------- */
@@ -210,8 +247,13 @@
     if (st.busy || !U.formReady(st) || st.start < 0) return;
     st.busy = true; st.error = null; render(false);
     var day = slots()[st.dayIdx].date, start = new Date(day); start.setMinutes(st.start);
-    B.submitBooking({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, start: start, name: st.name.trim(), phone: st.phone.trim() })
+    var hp = (document.getElementById('bk-hp') || {}).value || '';
+    tsToken().then(function (token) {
+      return B.submitBooking({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, start: start, name: st.name.trim(), phone: st.phone.trim(),
+        ts: token, hp: hp, elapsed: Date.now() - T0 });
+    })
       .then(function (r) {
+        tsUsed();
         st.busy = false;
         if (r.ok) {
           B.memory.save({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, name: st.name.trim(), phone: st.phone.trim() });

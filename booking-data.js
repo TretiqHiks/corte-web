@@ -103,7 +103,8 @@
     var s = service(req.serviceId), b = barber(req.barberId);
     if (!s || !b || !(req.start instanceof Date)) return later({ ok: false, reason: 'failed' });
     var body = { serviceId: s.id, wash: !!req.wash, barberId: b.id, date: iso(req.start),
-      minute: req.start.getHours() * 60 + req.start.getMinutes(), name: req.name, phone: req.phone };
+      minute: req.start.getHours() * 60 + req.start.getMinutes(), name: req.name, phone: req.phone,
+      ts: req.ts || '', hp: req.hp || '', elapsed: req.elapsed || 0 };
     return fetch(API_BASE + '/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
