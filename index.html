@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Corté Studio: премиум грижа за мъже</title>
+<script>if(location.hash==='#randevu')history.replaceState(null,'','#booking');</script>
 <meta name="description" content="Премиум грижа за мъже и преживяване на ниво. Майсторство в подстрижката, оформянето на брадата и грижата за кожата.">
 <link rel="icon" href="https://corte-studio.b-cdn.net/assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="assets/fonts.css?v=1217b">
-<link rel="stylesheet" href="styles.css?v=1217b">
-<link rel="stylesheet" href="hero-seq.css?v=1217b">
-<link rel="stylesheet" href="booking.css?v=1217b">
-<link rel="stylesheet" href="team.css?v=1217b">
-<link rel="stylesheet" href="bg-texture.css?v=1217b">
-<link rel="stylesheet" href="layout-tighten.css?v=1217b">
-<link rel="stylesheet" href="hero-mob.css?v=1217b">
+<link rel="stylesheet" href="assets/fonts.css?v=1217c">
+<link rel="stylesheet" href="styles.css?v=1217c">
+<link rel="stylesheet" href="hero-seq.css?v=1217c">
+<link rel="stylesheet" href="booking.css?v=1217c">
+<link rel="stylesheet" href="team.css?v=1217c">
+<link rel="stylesheet" href="bg-texture.css?v=1217c">
+<link rel="stylesheet" href="layout-tighten.css?v=1217c">
+<link rel="stylesheet" href="hero-mob.css?v=1217c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,11 +41,11 @@
   "priceRange": "5-15 €"
 }
 </script>
-<link rel="stylesheet" href="type-scale.css?v=1217b">
-<link rel="stylesheet" href="mobile-fixes.css?v=1217b">
-<link rel="stylesheet" href="peek-nav.css?v=1217b">
-<link rel="stylesheet" href="clipper-progress.css?v=1217b">
-<link rel="stylesheet" href="big-snip.css?v=1217b">
+<link rel="stylesheet" href="type-scale.css?v=1217c">
+<link rel="stylesheet" href="mobile-fixes.css?v=1217c">
+<link rel="stylesheet" href="peek-nav.css?v=1217c">
+<link rel="stylesheet" href="clipper-progress.css?v=1217c">
+<link rel="stylesheet" href="big-snip.css?v=1217c">
 </head>
 <body>
 
@@ -114,7 +115,7 @@
             <span class="hero__sub" data-hero="3" aria-hidden="true">STUDIO</span>
           </h1>
           <div class="hero__cta" data-hero="5">
-            <a href="#randevu" class="pill pill--primary" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+            <a href="#booking" class="pill pill--primary" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
           </div>
         </div>
       </div>
@@ -166,7 +167,7 @@
 
       <div class="hero__mob-foot">
         <div class="hero__cta hero__cta--mob" data-hero="5">
-          <a href="#randevu" class="pill pill--primary pill--sm" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+          <a href="#booking" class="pill pill--primary pill--sm" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
         <div class="hero__social" data-hero="7">
           <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--20"><use href="#i-instagram"/></svg></a>
@@ -246,14 +247,14 @@
         <h3 class="team__name">Гьокай</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
-        <a href="#randevu" data-book-barber="gyoko" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        <a href="#booking" data-book-barber="gyoko" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
       <article class="team__card" data-reveal="up">
         <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002.png" width="896" height="1120" alt="Александър" loading="lazy"></div>
         <h3 class="team__name">Александър</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
-        <a href="#randevu" data-book-barber="aleks" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        <a href="#booking" data-book-barber="aleks" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
     </div>
   </section>
@@ -392,7 +393,7 @@
   <!-- ======================================================================
        S10 BOOKING. View A: one question at a time, see booking-a.js.
        ====================================================================== -->
-  <section id="randevu" class="book">
+  <section id="booking" class="book">
     <div class="book__inner">
       <div class="book__head">
         <h2 class="book__title">Запази час</h2>
@@ -488,7 +489,7 @@
               <li><a href="portfoy-v2.html">Портфолио</a></li>
               <li><a href="#yorumlar">Отзиви</a></li>
               <li><a href="#sss">Въпроси</a></li>
-              <li><a href="#randevu">Запази час</a></li>
+              <li><a href="#booking">Запази час</a></li>
             </ul>
           </nav>
           <div>
@@ -572,7 +573,7 @@
         <li class="menuov__stagger"><a href="portfoy-v2.html" data-menu-img="https://corte-studio.b-cdn.net/assets/barber-aleksandar.png" data-menu-link>Портфолио</a></li>
       </ul>
       <div class="menuov__stagger menuov__bookwrap">
-        <a href="#randevu" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
+        <a href="#booking" class="pill pill--primary menuov__book" data-menu-link>Запази час</a>
       </div>
     </div>
     <div class="menuov__divider" aria-hidden="true"></div>
@@ -617,19 +618,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js?v=1217b"></script>
+<script src="assets/gsap.min.js?v=1217c"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js?v=1217b"></script>
-<script src="hero-seq.js?v=1217b"></script>
-<script src="script-v2.js?v=1217b"></script>
-<script src="booking-data.js?v=1217b"></script>
-<script src="booking-shared.js?v=1217b"></script>
-<script src="booking-a.js?v=1217b"></script>
-<script src="team-bg.js?v=1217b"></script>
-<script src="hero-mob.js?v=1217b"></script>
-<script src="peek-nav.js?v=1217b"></script>
-<script src="clipper-progress.js?v=1217b"></script>
-<script src="big-snip.js?v=1217b"></script>
+<script src="assets/lenis.min.js?v=1217c"></script>
+<script src="hero-seq.js?v=1217c"></script>
+<script src="script-v2.js?v=1217c"></script>
+<script src="booking-data.js?v=1217c"></script>
+<script src="booking-shared.js?v=1217c"></script>
+<script src="booking-a.js?v=1217c"></script>
+<script src="team-bg.js?v=1217c"></script>
+<script src="hero-mob.js?v=1217c"></script>
+<script src="peek-nav.js?v=1217c"></script>
+<script src="clipper-progress.js?v=1217c"></script>
+<script src="big-snip.js?v=1217c"></script>
 </body>
 </html>

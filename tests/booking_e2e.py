@@ -29,7 +29,7 @@ def new_page(browser, url, reduced=False, mem=None):
 
 
 def a_section(page):
-    page.evaluate("document.getElementById('randevu').scrollIntoView()")
+    page.evaluate("document.getElementById('booking').scrollIntoView()")
     page.wait_for_selector("#bk-a .bk-svc__row")
     return page.locator("#bk-a")
 

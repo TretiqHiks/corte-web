@@ -5,13 +5,13 @@
    0.60       snap shut: flash + short vibration
    0.66-0.95  the screen splits, top half up, bottom half down, shears leave */
 (function () {
-  var target = document.getElementById('randevu');
+  var target = document.getElementById('booking');
   if (!target) return;
   var el = document.createElement('div');
   el.className = 'bigsnip';
   el.innerHTML =
     '<div class="bigsnip__pin">' +
-      '<div class="bigsnip__reveal"><a class="bigsnip__cta" href="#randevu">Запази час <i aria-hidden="true">↓</i></a><b aria-hidden="true">Сядай.</b></div>' +
+      '<div class="bigsnip__reveal"><a class="bigsnip__cta" href="#booking">Запази час <i aria-hidden="true">↓</i></a><b aria-hidden="true">Сядай.</b></div>' +
       '<div class="bigsnip__half bigsnip__half--t" aria-hidden="true"><div class="bigsnip__word"><span>Под<i>-</i></span><span>стрижка?</span></div></div>' +
       '<div class="bigsnip__half bigsnip__half--b" aria-hidden="true"><div class="bigsnip__word"><span>Под<i>-</i></span><span>стрижка?</span></div></div>' +
       '<div class="bigsnip__line" aria-hidden="true"></div>' +
