@@ -90,12 +90,11 @@
 .pcoll [data-i="8"] { --x: 14; --y: 215; --w: 30; --r: 0; }
 .pcoll [data-w="1"] { --x: 46; --y: 8; }
 .pcoll [data-w="2"] { --x: 6;  --y: 132; }
-.pcoll [data-w="3"] { --x: 52; --y: 227; }
 
 /* ---- phones: a tall staggered column, corners overlapping, never even ---- */
 @media (max-width: 767px) {
   .pcoll { padding: 8px 24px 24px; }
-  .pcoll__stage { --stage-h: 1030; }
+  .pcoll__stage { --stage-h: 992; }
   .pcoll__word { font-size: 21cqw; }
   .pcoll__num { font-size: 15cqw; }
   .pcoll__name { font-size: 18px; margin-top: 10px; }
@@ -109,7 +108,6 @@
   .pcoll [data-i="8"] { --x: 40; --y: 884; --w: 56; --r: 0; }
   .pcoll [data-w="1"] { --x: 0;  --y: 140; }
   .pcoll [data-w="2"] { --x: 4;  --y: 522; }
-  .pcoll [data-w="3"] { --x: 2;  --y: 998; }
 }
 
 @media (prefers-reduced-motion: reduce) {
