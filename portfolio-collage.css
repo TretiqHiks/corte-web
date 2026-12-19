@@ -76,39 +76,39 @@
 .pcoll.js .pcoll__item:not(.is-in) { opacity: 0; }
 .pcoll.js .pcoll__item:not(.is-in) .pcoll__frame img { transform: scale(1.18); }
 
-/* ---- desktop / tablet composition. Photos may overlap other photos at the
-   corners, never another cut's name. Units are % of the stage width. ---- */
-.pcoll__stage { --stage-h: 211; }
+/* ---- desktop / tablet composition. Nothing overlaps: photos, names and the big
+   words each keep their own space (positions solved in order). Units are % of the stage width. ---- */
+.pcoll__stage { --stage-h: 264; }
 .pcoll [data-i="1"] { --x: 3;  --y: 4;   --w: 38; --r: 0; }
-.pcoll [data-i="2"] { --x: 56; --y: 16;  --w: 28; --r: 2; }
-.pcoll [data-i="3"] { --x: 40; --y: 70;  --w: 20; --r: -3; }
-.pcoll [data-i="4"] { --x: 70; --y: 68;  --w: 26; --r: 0; }
-.pcoll [data-i="5"] { --x: 6;  --y: 106; --w: 28; --r: -1.5; }
-.pcoll [data-i="6"] { --x: 40; --y: 116; --w: 24; --r: 0; }
-.pcoll [data-i="7"] { --x: 72; --y: 118; --w: 18; --r: 3; }
-.pcoll [data-i="8"] { --x: 14; --y: 163; --w: 30; --r: 0; }
-.pcoll [data-w="1"] { --x: 44; --y: 0; }
-.pcoll [data-w="2"] { --x: 2;  --y: 96; }
-.pcoll [data-w="3"] { --x: 50; --y: 166; }
+.pcoll [data-i="2"] { --x: 56; --y: 40;  --w: 28; --r: 2; }
+.pcoll [data-i="3"] { --x: 40; --y: 91;  --w: 20; --r: -3; }
+.pcoll [data-i="4"] { --x: 70; --y: 105;  --w: 26; --r: 0; }
+.pcoll [data-i="5"] { --x: 6;  --y: 159; --w: 28; --r: -1.5; }
+.pcoll [data-i="6"] { --x: 40; --y: 172; --w: 24; --r: 0; }
+.pcoll [data-i="7"] { --x: 72; --y: 160; --w: 18; --r: 3; }
+.pcoll [data-i="8"] { --x: 14; --y: 215; --w: 30; --r: 0; }
+.pcoll [data-w="1"] { --x: 46; --y: 8; }
+.pcoll [data-w="2"] { --x: 6;  --y: 132; }
+.pcoll [data-w="3"] { --x: 52; --y: 227; }
 
 /* ---- phones: a tall staggered column, corners overlapping, never even ---- */
 @media (max-width: 767px) {
   .pcoll { padding: 8px 24px 24px; }
-  .pcoll__stage { --stage-h: 930; }
+  .pcoll__stage { --stage-h: 1030; }
   .pcoll__word { font-size: 21cqw; }
   .pcoll__num { font-size: 15cqw; -webkit-text-stroke-width: 1px; }
   .pcoll__name { font-size: 18px; margin-top: 10px; }
   .pcoll [data-i="1"] { --x: 8;  --y: 8;   --w: 78; --r: 0; }
-  .pcoll [data-i="2"] { --x: 34; --y: 150; --w: 62; --r: 2; }
-  .pcoll [data-i="3"] { --x: 4;  --y: 268; --w: 52; --r: -3; }
-  .pcoll [data-i="4"] { --x: 30; --y: 372; --w: 66; --r: 0; }
-  .pcoll [data-i="5"] { --x: 2;  --y: 495; --w: 58; --r: -1.5; }
-  .pcoll [data-i="6"] { --x: 44; --y: 607; --w: 52; --r: 1.5; }
-  .pcoll [data-i="7"] { --x: 6;  --y: 712; --w: 48; --r: 3; }
-  .pcoll [data-i="8"] { --x: 40; --y: 811; --w: 56; --r: 0; }
-  .pcoll [data-w="1"] { --x: 0;  --y: 126; }
-  .pcoll [data-w="2"] { --x: 4;  --y: 480; }
-  .pcoll [data-w="3"] { --x: 2;  --y: 906; }
+  .pcoll [data-i="2"] { --x: 34; --y: 180; --w: 62; --r: 2; }
+  .pcoll [data-i="3"] { --x: 4;  --y: 300; --w: 52; --r: -3; }
+  .pcoll [data-i="4"] { --x: 30; --y: 406; --w: 66; --r: 0; }
+  .pcoll [data-i="5"] { --x: 2;  --y: 562; --w: 58; --r: -1.5; }
+  .pcoll [data-i="6"] { --x: 44; --y: 676; --w: 52; --r: 1.5; }
+  .pcoll [data-i="7"] { --x: 6;  --y: 783; --w: 48; --r: 3; }
+  .pcoll [data-i="8"] { --x: 40; --y: 884; --w: 56; --r: 0; }
+  .pcoll [data-w="1"] { --x: 0;  --y: 140; }
+  .pcoll [data-w="2"] { --x: 4;  --y: 522; }
+  .pcoll [data-w="3"] { --x: 2;  --y: 998; }
 }
 
 @media (prefers-reduced-motion: reduce) {

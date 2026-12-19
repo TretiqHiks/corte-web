@@ -38,8 +38,8 @@
         /* layout position without the current drift */
         var py = parseFloat(el.style.getPropertyValue('--py')) || 0;
         var c = r.top - py + r.height / 2 - mid;
-        /* photos drift less than the words, and less again on phones */
-        var k = el.classList.contains('pcoll__item') ? (touch ? 0.12 : 0.25) : (touch ? 0.5 : 1);
+        /* small drift only, so nothing slides into the next block; less again on phones */
+        var k = el.classList.contains('pcoll__item') ? 0 : (touch ? 0.12 : 0.25);
         el.style.setProperty('--py', (-c * k * parseFloat(el.getAttribute('data-speed'))).toFixed(1) + 'px');
       }
     }
