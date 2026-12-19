@@ -220,3 +220,7 @@ button.bk-bill__row { cursor: pointer; }
 /* Turnstile: only takes room if Cloudflare asks for a click */
 .bk-ts { display: flex; justify-content: flex-start; }
 .bk-ts:not(:empty) { margin-top: 16px; }
+/* narrow calendars: captions must fit inside the cell. Closed days stay dimmed without a word
+   (the "Нед и Пон почиваме." line under the grid says why); nearly-full days read "още N". */
+.bk-day small { max-width: 100%; overflow: hidden; }
+@media (max-width: 600px) { .bk-day.is-closed small { display: none; } }

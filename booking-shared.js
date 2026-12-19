@@ -39,7 +39,7 @@
     return h + days.map(function (d, i) {
       var n = d.starts.length, on = i === sel, today = offset(d.date) === 0;
       var say = d.closed ? 'почивка' : !n ? 'пълно' : n === 1 ? 'последен час' : n <= 3 ? 'още ' + n : '';
-      var note = d.closed ? 'почивка' : !n ? 'пълно' : n === 1 ? 'последен' : n <= 3 ? 'още ' + n : '';
+      var note = d.closed ? 'почивка' : !n ? 'пълно' : n <= 3 ? 'още ' + n : '';
       return '<button type="button" class="bk-day' + (d.closed ? ' is-closed' : !n ? ' is-full' : '') + (today ? ' is-today' : '') + '" data-day="' + i + '" aria-pressed="' + on + '"' +
         (d.closed ? ' disabled' : '') + ' aria-label="' + esc((today ? 'Днес, ' : '') + dayShort(d.date) + (say ? ', ' + say : '')) + '"><span>' + d.date.getDate() +
         '</span>' + (note ? '<small>' + note + '</small>' : '') + '</button>';
