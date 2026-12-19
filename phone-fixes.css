@@ -1,0 +1,264 @@
+/* Phone UX and visual fixes, 2026-12-19.
+   Sources: review/2026-12-19-phone/audit-phone-ux.md (PUX-xx) and
+   audit-phone-visual.md (PVIS-xx), with the owner decisions in fix-list.md.
+   Loaded last in every bundle. Everything here is scoped to phones
+   (portrait <768px, or a landscape phone: coarse pointer, <=500px tall)
+   unless a comment says it is global. */
+
+/* ==========================================================================
+   GLOBAL: no thin or grey body paragraphs (PVIS-05, user rule). Running text
+   is the body face at 500 in the main text colour; secondary grey stays for
+   meta lines only, and those go to 500 as well.
+   ========================================================================== */
+.faq__a p, .legal__body p, .work__lead, .thero__lead, .lightbox__book {
+  font-weight: 500; color: var(--corte-text);
+}
+.legal__meta, .legal__flag, .legal__note p {
+  font-weight: 500 !important; color: var(--corte-text-secondary) !important;
+}
+.legal__note p { font-size: 14px; }
+.nw { white-space: nowrap; }                  /* "най-" / "по-" compounds (PVIS-20) */
+
+/* ==========================================================================
+   S01 HERO, phone tree (PUX-10): one line of address and hours, and the
+   call / WhatsApp links with visible labels.
+   ========================================================================== */
+.hero__mob-foot { gap: 16px; }
+.hero__mob-info {
+  margin: 0;
+  font: 500 15px/1.45 var(--corte-font-body); color: var(--corte-text);
+  text-wrap: balance; text-shadow: 0 1px 8px rgba(8, 7, 6, .8);
+}
+.hero__social--mob { gap: 8px; color: var(--corte-text); }
+.hero__social--mob a {
+  gap: 8px; min-height: 44px; padding: 0 14px;
+  font: 600 14px/1 var(--corte-font-heading); letter-spacing: .1em; text-transform: uppercase;
+}
+.hero__social--mob .ico { flex-shrink: 0; }
+
+/* ==========================================================================
+   PEEK BAR (PUX-08, PVIS-02): on the 24px gutter, every control 44px, BG/EN
+   moved into the menu. The call button stays down to 360; at 320 it gives
+   way (the number is in the menu and the hero).
+   ========================================================================== */
+.menuov__lang { display: none; }
+@media (max-width: 767px) {
+  .peek { padding: 8px 24px; }
+  .peek__right { gap: 8px; }
+  .peek .langswitch { display: none; }
+  .peek__book { min-height: 44px; padding: 0 16px; letter-spacing: .08em; }
+  .peek__tel, .peek .burger { width: 44px; height: 44px; }
+  .menuov__lang { display: inline-flex; margin: 0 12px 0 auto; padding: 0; }
+}
+@media (min-width: 360px) and (max-width: 374px) { .peek__tel { display: inline-flex; } }
+@media (max-width: 359px) { .peek__tel { display: none; } .peek__right { gap: 6px; } .peek__book { padding: 0 14px; } }
+
+/* ==========================================================================
+   FLOATING BOOKING PILL (PUX-02). Phones only, bottom right, in thumb reach,
+   clear of the home indicator. peek-nav.js toggles .is-on.
+   ========================================================================== */
+.bookfab { display: none; }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  .bookfab {
+    display: inline-flex; position: fixed; z-index: 45;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    min-height: 52px; padding: 0 24px;
+    box-shadow: 0 10px 30px -6px rgba(8, 7, 6, .85), 0 0 0 1px rgba(8, 7, 6, .4);
+    opacity: 0; transform: translateY(16px); visibility: hidden; pointer-events: none;
+    transition: opacity 260ms var(--house), transform 260ms var(--house), visibility 0s linear 260ms;
+  }
+  .bookfab.is-on {
+    opacity: 1; transform: none; visibility: visible; pointer-events: auto;
+    transition: opacity 260ms var(--house), transform 260ms var(--house), visibility 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .bookfab, .bookfab.is-on { transition: none; } }
+
+/* ==========================================================================
+   S02 PROOF (PVIS-01, PUX-18): the 1fr track could not shrink below the
+   meta row, so the block ran ~27px off screen and under the clipper rail.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .proof { grid-template-columns: minmax(0, 1fr); }
+  .proof__num--big { font-size: min(30vw, 132px); }
+  .proof__score { gap: 14px; }
+  .proof__lab { font-size: 14px; letter-spacing: .16em; }
+  .proof__meta > div { flex: 1 1 0; min-width: 0; padding-right: 16px; margin-right: 0; }
+  .proof__meta > div + div { padding-left: 16px; }
+  .proof__meta .proof__num { font-size: clamp(40px, 12.5vw, 52px); }
+}
+
+/* ==========================================================================
+   TYPE ON PHONES (PVIS-19, PUX-13): a section title that scales with the
+   screen and sits clearly above the h3s; information under 14px goes up.
+   ========================================================================== */
+@media (max-width: 767px) {
+  :root { --corte-size-section: clamp(32px, 9.5vw, 40px); }
+  .quote__src { font-size: 13px; }
+  .hero__scrollcue-label { font-size: 13px; }
+  .langswitch { font-size: 14px; }
+  .foot__h3, .foot__copy { font-size: 14px; }
+  .foot__credit, .foot__credit a { font-size: 13px; }
+  .rev__ratingtext { font-size: 14px; }
+  /* widows and one-word last lines (PVIS-07) */
+  p, li, .faq__q span, .bk-bar__s, .bk-nudge, .bk-say, .team__role { text-wrap: pretty; }
+  .bk-nudge .ico, .quote__name { white-space: nowrap; }
+}
+
+/* ==========================================================================
+   S05 TEAM (PUX-03): the two portraits side by side on phones.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .team__row { flex-direction: row; align-items: stretch; gap: 12px; margin-top: 40px; }
+  .team__card { flex: 1 1 0; min-width: 0; }
+  .team__name { margin-top: 16px; font-size: clamp(20px, 6vw, 24px); }
+  .team__role { font-size: 15px; line-height: 1.3; }
+  .team__card .team__book {
+    margin-top: auto; min-height: 48px; padding: 0 8px; gap: 6px;
+    font-size: 13px; letter-spacing: .08em;
+  }
+  .team__role { margin-bottom: 20px; }
+}
+@media (max-width: 374px) { .team__card .team__book .ico { display: none; } }
+
+/* ==========================================================================
+   S09 REVIEWS (PUX-03, PUX-04, PVIS-18): one horizontal swipe row on phones,
+   snapping card by card with the next card peeking in. No script.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .rev__stream {
+    padding: 0 0 8px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 24px;
+    overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .rev__stream::-webkit-scrollbar { display: none; }
+  .rev__stack {
+    max-width: none; flex-direction: row; align-items: stretch; gap: 12px;
+    width: max-content; padding: 0 24px 24px;
+  }
+  .rev__stack .quote {
+    width: min(82vw, 340px); flex: none; scroll-snap-align: start;
+    display: flex; flex-direction: column; padding-top: 64px;
+  }
+  .rev__stack .quote figcaption { margin-top: auto; padding-top: 24px; }
+  /* cards off to the side never cross the viewport, so they must not wait
+     for a scroll reveal */
+  .rev__stack [data-reveal] { opacity: 1; transform: none; }
+  .quote__glyph { top: -6px; font-size: 104px; }
+  .quote:hover { transform: none; }
+  .rev__rating { margin-top: 12px; }
+  .rev__ratingtext { display: inline-block; padding: 12px 0; }
+}
+
+/* ==========================================================================
+   SCISSOR CUT -> BOOKING (PUX-03, PUX-04, PVIS-04): the pin is 110svh on
+   phones (big-snip.js starts the cut while the block comes up) and "Сядай."
+   lands low in the last screen, so booking follows it directly.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .bigsnip { height: 110vh; height: 110svh; }
+  .bigsnip__reveal { justify-content: flex-end; padding-bottom: 5svh; }
+  .book { padding-top: 32px; }
+}
+@media (max-width: 374px) { .book { padding-left: 16px; padding-right: 16px; } }   /* 7x44 day cells fit (PUX-09) */
+
+/* ==========================================================================
+   S14 CONTACT (PVIS-16, PVIS-12, eyebrow decision): label inline at the
+   left, value at body scale on the same line; the social pills equal.
+   ========================================================================== */
+@media (max-width: 639px) {
+  .contact__row {
+    display: grid; grid-template-columns: 7.2em minmax(0, 1fr); align-items: baseline;
+    column-gap: 16px; padding: 18px 0;
+  }
+  .contact__rowlabel {
+    font: 500 14px/1.4 var(--corte-font-body); letter-spacing: 0; text-transform: none;
+    color: var(--corte-text-secondary);
+  }
+  .contact__rowvalue {
+    padding: 10px 0; font: 600 17px/1.4 var(--corte-font-body); letter-spacing: 0;
+    text-transform: none; color: var(--corte-text);
+  }
+  .contact__row:has(.contact__pills) { align-items: center; }
+  .contact__pills { flex-direction: column; gap: 10px; }
+  .contact__pills .socialpill { width: 100%; padding: 0 16px; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .contact__pills .socialpill { flex: 1 1 0; min-width: 0; }
+}
+
+/* ==========================================================================
+   FOOTER, MENU AND HEADER TAP TARGETS (PUX-09)
+   ========================================================================== */
+@media (max-width: 767px), (pointer: coarse) {
+  .langswitch__btn { min-height: 44px; }
+  .langswitch { padding: 0; }
+  .foot__socials a, .menuov__socials a { width: 44px; height: 44px; }
+  .foot__contact a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+  .legal__back a { display: inline-block; padding: 12px 0; }
+}
+
+/* ==========================================================================
+   BUTTONS (PVIS-15): one weight, 14px labels, the confirmation actions never
+   wrap a word.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .bk-go { font-weight: 600; }
+  .bk-card__acts > * { font-size: 14px; letter-spacing: .1em; white-space: nowrap; }
+}
+@media (max-width: 374px) { .bk-card__acts { flex-direction: column; } }
+
+/* ==========================================================================
+   LANDSCAPE PHONES (PUX-11, PUX-12). 844x390 runs the desktop layout.
+   ========================================================================== */
+@media (max-height: 500px) and (min-width: 568px) {
+  /* menu: two columns (links | booking + contacts), no photo, scrolls if it must */
+  .menuov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+    column-gap: 40px; align-content: start; overflow-y: auto; padding: 16px 40px 20px; }
+  .menuov__top { grid-column: 1 / -1; }
+  .menuov__grid, .menuov__left { display: contents; }
+  .menuov__divider, .menuov__right { display: none; }
+  .menuov__links { grid-column: 1; grid-row: 2 / span 2; align-self: center; padding: 8px 0; }
+  .menuov__links a { font-size: 40px; line-height: 1.08; }
+  .menuov__bookwrap { grid-column: 2; grid-row: 2; align-self: end; margin-top: 0; }
+  .menuov__foot { grid-column: 2; grid-row: 3; flex-direction: column; align-items: flex-start; margin-top: 20px; }
+  /* booking and chrome */
+  .peek { padding-top: 6px; padding-bottom: 6px; }
+  .bk-bar__f { max-height: 55vh; }
+  .hero__desk .hero__scrollcue { display: none; }
+}
+@media (hover: none) { .totop { display: none; } }
+
+/* ==========================================================================
+   PORTFOLIO PAGE (PUX-14, PVIS-09, PVIS-10)
+   ========================================================================== */
+.ihead__book { display: none; }
+@media (max-width: 767px) {
+  .ihead__right { gap: 8px; }
+  .ihead__book { display: inline-flex; min-height: 44px; padding: 0 16px; letter-spacing: .08em; }
+  .ihead .langswitch { display: none; }
+  /* gallery on the 24px gutter, rows that end level: square tiles, every
+     sixth one tall (23 photos fill 13 full rows) */
+  .pgal { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; gap: 10px;
+    columns: auto; padding: 32px 24px 80px; }
+  .pgal__item { margin: 0; aspect-ratio: 3 / 4; }
+  /* 8 real photos, all 3:4: four even rows, no tall tile */
+  .pgal__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .parch { display: none; }
+}
+/* style names: shown on touch screens, where there is no hover */
+@media (hover: none) {
+  .pgal__cap { opacity: 1; transform: none; font-size: 13px; padding: 32px 12px 10px; letter-spacing: .1em; }
+}
+/* lightbox: a booking route under the caption (phones) */
+.lightbox__book { display: none; }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .lightbox__book {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px;
+    margin: 16px 0 0; font: 500 15px/1.4 var(--corte-font-body); text-align: center;
+  }
+  .lightbox__cap { font-size: 14px; line-height: 1.4; }
+  .lightbox__frame { height: 62vh; }
+}
+@media (max-width: 374px) { .rev__ratingtext { white-space: nowrap; letter-spacing: .5px; } }

@@ -104,8 +104,12 @@
   }
 
   /* The entrance plays on every load, by client instruction. The former
-     once-per-session gate and its ?intro=play override are both gone. */
-  var alreadyPlayed = false;
+     once-per-session gate and its ?intro=play override are both gone.
+     Owner decision 2026-12-19 (phone audit PUX-01): a page opened at a hash
+     (#booking from the portfolio page, a menu or footer link from another
+     page) skips it and lands on its section at once. */
+  var landHash = location.hash && location.hash.length > 1 ? location.hash : '';
+  var alreadyPlayed = !!landHash;
 
   /* the hero ships two separate trees; only one of them is laid out */
   var heroTitle = null;
@@ -124,6 +128,20 @@
     document.dispatchEvent(new CustomEvent('corte:hero-rise'));
     if (reduced) releaseHero();                 /* at rest on first paint */
     else requestAnimationFrame(releaseHero);
+    /* window.scrollTo(0, 0) above undoes the browser's own jump to the
+       fragment, so make it here, and again once late images and fonts have
+       settled the layout */
+    if (landHash) {
+      var goHash = function () {
+        var t = null;
+        try { t = document.querySelector(landHash); } catch (err) { t = null; }
+        if (!t) return;
+        if (lenis) lenis.scrollTo(t, { immediate: true, force: true });
+        else t.scrollIntoView();
+      };
+      requestAnimationFrame(goHash);
+      window.addEventListener('load', function () { requestAnimationFrame(goHash); });
+    }
   } else {
     var gsap = window.gsap;
     intro.classList.add('is-live');
@@ -219,7 +237,29 @@
       heroRoot.classList.add('is-landed');
       releaseHero();
       endIntro();
+      unbindSkip();
     }
+
+    /* A tap, a scroll or a key on the curtain ends the entrance at once
+       (owner decision 2026-12-19): the mark lands on the heading and the
+       page is free to scroll. */
+    var riseFired = false;
+    function fireRise() {
+      if (riseFired) return;
+      riseFired = true;
+      document.dispatchEvent(new CustomEvent('corte:hero-rise'));
+    }
+    var skipOn = ['pointerdown', 'wheel', 'touchstart', 'keydown'];
+    function skipIntro() {
+      if (introDone) return;
+      introTl.kill();
+      fireRise();
+      land();
+    }
+    function unbindSkip() {
+      for (var si = 0; si < skipOn.length; si++) window.removeEventListener(skipOn[si], skipIntro, true);
+    }
+    for (var sj = 0; sj < skipOn.length; sj++) window.addEventListener(skipOn[sj], skipIntro, { capture: true, passive: true });
 
     var introTl = gsap.timeline({ onComplete: land });
     introTl.to(state, {
@@ -233,7 +273,7 @@
     if (ground) introTl.to(ground, { autoAlpha: 0, duration: 1.7, ease: 'power2.inOut' }, 1.05);
     /* the heading starts its rise here: the mobile hero video (hero-mob.js)
        starts on this cue so its spotlights switch on as the heading lifts */
-    introTl.call(function () { document.dispatchEvent(new CustomEvent('corte:hero-rise')); }, null, 1.0);
+    introTl.call(fireRise, null, 1.0);
 
     window.addEventListener('resize', function () { if (!introDone) placeFlip(); });
   }

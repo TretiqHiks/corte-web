@@ -27,14 +27,17 @@ BUNDLES = {
         'assets/fonts.css', 'styles.css', 'hero-seq.css', 'booking.css', 'team.css',
         'bg-texture.css', 'layout-tighten.css', 'hero-mob.css', 'type-scale.css',
         'mobile-fixes.css', 'peek-nav.css', 'clipper-progress.css', 'big-snip.css',
+        'phone-fixes.css',
     ],
     'portfolio.bundle.css': [
         'assets/fonts.css', 'styles.css', 'interior.css', 'portfolio-v2.css',
         'type-scale.css', 'layout-tighten.css', 'mobile-fixes.css',
+        'phone-fixes.css',
     ],
     'privacy.bundle.css': [
         'assets/fonts.css', 'styles.css', 'interior.css', 'prose.css',
         'type-scale.css', 'layout-tighten.css', 'mobile-fixes.css',
+        'phone-fixes.css',
     ],
 }
 

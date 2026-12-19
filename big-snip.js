@@ -39,7 +39,13 @@
     var V = vw < 768;
     el.classList.toggle('is-v', V);
     OPEN = V ? 18 : 24;
-    var p = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+    /* Phones pin for only ~10svh (owner decision 2026-12-19: 110svh, no
+       dead scroll before booking), so the cut starts while the block is
+       still coming up: from its top a quarter up the screen to the end of
+       the pin. */
+    var p = V
+      ? Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (vh * 0.75 + r.height - vh)))
+      : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
     var w = sc.offsetWidth, h = sc.offsetHeight, blade = w * 0.5;
     var L = V ? vh : vw;                                        /* length of the cut */
     var e1 = ease(seg(p, 0, .28)), e2 = seg(p, .28, .60), e3 = ease(seg(p, .66, .95));
@@ -63,8 +69,10 @@
     line.style.height = V ? cut : '';
     line.style.opacity = 1 - e3;
 
-    /* vertical halves travel further: they are narrow and the reveal sits between them */
-    var t = V ? 'translateX(' : 'translateY(', far = V ? 86 : 52;
+    /* vertical halves travel further: they are narrow and the reveal sits
+       between them; past 100% so no sliver of the cut word stays at the
+       screen edges (phone audit PVIS-03) */
+    var t = V ? 'translateX(' : 'translateY(', far = V ? 104 : 52;
     top.style.transform = t + (-e3 * far) + '%)';
     bot.style.transform = t + (e3 * far) + '%)';
     /* the reveal stays hidden through the messy in-between frames of the

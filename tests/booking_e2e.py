@@ -118,6 +118,29 @@ def run_a(browser):
     a.locator("#bk-go").click()
     a.locator(".bk-err").wait_for(timeout=4000)
     check("A: failed -> WhatsApp message, button active", "WhatsApp" in a.locator(".bk-err").inner_text() and not a.locator("#bk-go").is_disabled())
+    # PUX-15: the message sits above the button and offers a call too
+    check("A: failed message above the button, with a tel: link",
+          page.evaluate("document.querySelector('.bk-err').getBoundingClientRect().bottom <= document.getElementById('bk-go').getBoundingClientRect().top")
+          and a.locator(".bk-err a[href='tel:+359896146141']").count() == 1)
+    page.context.close()
+
+    # phone UX pass 2026-12-19: name "next" key, wash on the bill, 00359 numbers
+    page, errs = new_page(browser, A_URL)
+    a = a_section(page)
+    a_to_form(a, page)
+    a.locator("#bk-phone").fill("")
+    a.locator("#bk-name").fill("Иван"); a.locator("#bk-name").press("Enter"); page.wait_for_timeout(150)
+    check("A: Enter in name moves to phone, no phone error (PUX-06)",
+          page.evaluate("document.activeElement.id") == "bk-phone" and a.locator("#bk-phone").get_attribute("aria-invalid") is None
+          and a.locator("#bk-hint").inner_text() == "" and a.locator(".bk-card").count() == 0)
+    a.locator(".bk-bill__wash").click(); page.wait_for_timeout(150)
+    check("A: wash switched on from the bill, name kept (PUX-05)",
+          a.locator(".bk-bill__wash").get_attribute("aria-pressed") == "true" and a.locator("#bk-name").input_value() == "Иван")
+    a.locator("#bk-phone").fill("00359 888 123 456"); a.locator("#bk-go").click()
+    a.locator(".bk-card").wait_for(timeout=4000)
+    check("A: 00359 number books, wash on the card (PUX-19)", "измиване" in a.locator(".bk-card").inner_text())
+    check("A: price never splits from the euro sign (PUX-17)", "12\u00a0€" in a.locator(".bk-card").inner_text())
+    check("A: phone pass, no page errors", not errs)
     page.context.close()
 
     # reduced motion: no clip wait

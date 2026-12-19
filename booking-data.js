@@ -14,7 +14,7 @@
                                                     fresh = true skips the edge cache
      submitBooking({serviceId,wash,barberId,start,name,phone})
                                                  -> Promise<{ok:true,booking}|{ok:false,reason:'taken'|'failed'}>
-   Sync helpers: validPhone, firstFreeDay, memory.{load,save,clear}, icsFor.
+   Sync helpers: normPhone, validPhone, firstFreeDay, memory.{load,save,clear}, icsFor.
 
    LIVE mode (hosted over http(s), not localhost, no ?demo): getSlots and
    submitBooking go to the Altegio proxy (/api/slots, /api/book on Vercel;
@@ -144,8 +144,13 @@
     for (var i = 0; i < days.length; i++) if (days[i].starts && days[i].starts.length) return i;
     return -1;
   };
+  /* strip spaces, dashes, brackets; a leading international "00" becomes "+" (00359 888 ... from saved contacts) */
+  api.normPhone = function (p) {
+    var s = String(p || '').replace(/[\s\-().]/g, '');
+    return /^00[1-9]/.test(s) ? '+' + s.slice(2) : s;
+  };
   api.validPhone = function (p) {
-    var s = String(p || '').replace(/[\s\-()]/g, '');
+    var s = api.normPhone(p);
     return /^08[789]\d{7}$/.test(s) || /^\+3598[789]\d{7}$/.test(s) || (/^\+\d{8,15}$/.test(s) && s.indexOf('+359') !== 0);
   };
 

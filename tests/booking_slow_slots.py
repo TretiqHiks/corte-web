@@ -83,7 +83,7 @@ def run(browser):
     a = to_section(page)
     a.locator("[data-service='beard']").click()
     a.locator(".bk-fail").wait_for(timeout=4000)
-    txt = a.inner_text()
+    txt = a.inner_text().replace("\u00a0", " ")   # the number is joined with no-break spaces (PVIS-06)
     check("F-02: error state with the phone number", "089 614 6141" in txt and a.locator(".bk-fail a[href='tel:+359896146141']").count() == 1)
     check("F-02: no 'пълно' / 'Този ден съм пълен' on unloaded data", "пълно" not in txt and "пълен" not in txt)
     page.evaluate(RESTORE)

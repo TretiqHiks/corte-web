@@ -10,7 +10,7 @@
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
 <link rel="preload" href="assets/fonts/s_bodonimoda_v28_aFTQ7PxzY382XsXX63LUYJSKSKg.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="index.bundle.css?v=1219a">
+<link rel="stylesheet" href="index.bundle.css?v=1219c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -112,7 +112,6 @@
 
       <footer class="hero__foot">
         <div data-hero="6">
-          <p class="hero__foot-label">Локация</p>
           <p class="hero__foot-value">Шумен · ул. „Рафаил Попов“ 20</p>
         </div>
         <div class="hero__social" data-hero="7">
@@ -163,9 +162,11 @@
         <div class="hero__cta hero__cta--mob" data-hero="5">
           <a href="#booking" class="pill pill--primary pill--sm" data-cursor-invert="true">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
         </div>
-        <div class="hero__social" data-hero="7">
-          <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico ico--20"><use href="#i-instagram"/></svg></a>
-          <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico ico--20"><use href="#i-message-circle"/></svg></a>
+        <!-- address, hours, call and WhatsApp on the first screen (phone audit PUX-10) -->
+        <p class="hero__mob-info" data-hero="6">Шумен · <span class="nw">ул. „Рафаил Попов“ 20</span> · <span class="nw">Вт–Съб 9–18</span></p>
+        <div class="hero__social hero__social--mob" data-hero="7">
+          <a href="tel:+359896146141" aria-label="Обади се, 089 614 6141"><svg class="ico ico--20"><use href="#i-phone"/></svg><span>Обади се</span></a>
+          <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico ico--20"><use href="#i-message-circle"/></svg><span>WhatsApp</span></a>
         </div>
         <div class="hero__scrollcue hero__scrollcue--mob" data-hero="8" aria-hidden="true">
           <span class="hero__scrollcue-label">Надолу</span>
@@ -237,14 +238,14 @@
     </div>
     <div class="team__row" data-stagger="0.12" data-stagger-delay="0.1">
       <article class="team__card" data-reveal="up">
-        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-gyokay-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp 896w" sizes="(min-width: 768px) 410px, 84vw" width="896" height="1120" alt="Гьокай" loading="lazy" decoding="async"></div>
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-gyokay-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-gyokay-896.webp 896w" sizes="(min-width: 768px) 410px, 45vw" width="896" height="1120" alt="Гьокай" loading="lazy" decoding="async"></div>
         <h3 class="team__name">Гьокай</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
         <a href="#booking" data-book-barber="gyoko" class="pill pill--outline team__book" data-cursor="Запази час">Запази час <svg class="ico"><use href="#i-arrow-right"/></svg></a>
       </article>
       <article class="team__card" data-reveal="up">
-        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp 896w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-1344.webp 1344w" sizes="(min-width: 768px) 410px, 84vw" width="896" height="1120" alt="Александър" loading="lazy" decoding="async"></div>
+        <div class="team__frame corte-photo"><img src="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp" srcset="https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-480.webp 480w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-896.webp 896w, https://corte-studio.b-cdn.net/assets/barber-aleksandar-v002-1344.webp 1344w" sizes="(min-width: 768px) 410px, 45vw" width="896" height="1120" alt="Александър" loading="lazy" decoding="async"></div>
         <h3 class="team__name">Александър</h3>
         <p class="team__role">Основател и барбер</p>
         <!-- quote slot: copy to come from the client --><p class="team__quote" aria-hidden="true"></p>
@@ -274,27 +275,27 @@
          the cut, so the row does not repeat the team rail framing. -->
     <div class="work__row" data-stagger="0.09" data-stagger-delay="0.1">
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p01.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="1761" alt="Къдрав връх, скин фейд" loading="lazy" decoding="async" style="object-position:center 30%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/r06.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r06-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r06-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r06.webp 1156w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1156" height="1541" alt="Мълет с бърст фейд" loading="lazy" decoding="async" style="object-position:center 35%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p16.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p16-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p16-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p16.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="1196" alt="Фейд с линия" loading="lazy" decoding="async" style="object-position:center 40%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/r03.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r03-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r03-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r03.webp 900w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="900" height="1200" alt="Скин фейд и брада" loading="lazy" decoding="async" style="object-position:center 35%">
       </div>
       <div class="work__tile work__tile--short corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p12-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p12-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p12.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="2100" alt="Детайл: фейд" loading="lazy" decoding="async" style="object-position:center 40%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/r04.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r04-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r04-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r04.webp 1000w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1000" height="1333" alt="Дроп фейд" loading="lazy" decoding="async" style="object-position:center 35%">
       </div>
       <div class="work__tile work__tile--tall corte-photo" data-cursor="Виж" data-cursor-invert="true" data-reveal="up">
-        <img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p02.webp 1400w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1400" height="2100" alt="Тейпър фейд" loading="lazy" decoding="async" style="object-position:center 30%">
+        <img src="https://corte-studio.b-cdn.net/assets/portfolio/r08.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r08-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r08-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r08.webp 1000w" sizes="(min-width: 768px) min(400px, 23vw), 45vw" width="1000" height="1333" alt="Къдрав бретон, лоу тейпър" loading="lazy" decoding="async" style="object-position:center 35%">
       </div>
     </div>
 
     <div class="work__mob" id="work-mob">
       <div class="work__col" data-parallax="34">
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p01.webp 1400w" sizes="45vw" alt="Къдрав връх, скин фейд" loading="lazy" decoding="async" style="object-position:center 30%"></div>
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p19.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p19-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p19-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p19.webp 1400w" sizes="45vw" alt="Едгар кроп" loading="lazy" decoding="async" style="object-position:center 25%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r06.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r06-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r06-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r06.webp 1156w" sizes="45vw" alt="Мълет с бърст фейд" loading="lazy" decoding="async" style="object-position:center 35%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r02.webp 950w" sizes="45vw" alt="Мид фейд с бретон" loading="lazy" decoding="async" style="object-position:center 35%"></div>
       </div>
       <div class="work__col" data-parallax="-34">
-        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p12.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p12-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p12-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p12.webp 1400w" sizes="45vw" alt="Детайл: фейд" loading="lazy" decoding="async" style="object-position:center 40%"></div>
-        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/p02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/p02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/p02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/p02.webp 1400w" sizes="45vw" alt="Тейпър фейд" loading="lazy" decoding="async" style="object-position:center 30%"></div>
+        <div class="work__mtile work__mtile--710 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r04.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r04-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r04-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r04.webp 1000w" sizes="45vw" alt="Дроп фейд" loading="lazy" decoding="async" style="object-position:center 35%"></div>
+        <div class="work__mtile work__mtile--45 corte-photo"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r08.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r08-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r08-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r08.webp 1000w" sizes="45vw" alt="Къдрав бретон, лоу тейпър" loading="lazy" decoding="async" style="object-position:center 35%"></div>
       </div>
     </div>
 
@@ -459,7 +460,7 @@
         </div>
         <div class="contact__row">
           <span class="contact__rowlabel">Адрес</span>
-          <a class="contact__rowvalue" href="https://www.google.com/maps/search/?api=1&query=Cort%C3%A9%20Studio%2C%20%D1%83%D0%BB.%20%E2%80%9E%D0%A0%D0%B0%D1%84%D0%B0%D0%B8%D0%BB%20%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%E2%80%9C%2020%2C%209703%20%D0%A8%D1%83%D0%BC%D0%B5%D0%BD" target="_blank" rel="noopener" aria-label="ул. „Рафаил Попов“ 20, 9703 Шумен, отваря в Google Карти">УЛ. „РАФАИЛ ПОПОВ“ 20, 9703 ШУМЕН</a>
+          <a class="contact__rowvalue" href="https://www.google.com/maps/search/?api=1&query=Cort%C3%A9%20Studio%2C%20%D1%83%D0%BB.%20%E2%80%9E%D0%A0%D0%B0%D1%84%D0%B0%D0%B8%D0%BB%20%D0%9F%D0%BE%D0%BF%D0%BE%D0%B2%E2%80%9C%2020%2C%209703%20%D0%A8%D1%83%D0%BC%D0%B5%D0%BD" target="_blank" rel="noopener" aria-label="ул. „Рафаил Попов“ 20, 9703 Шумен, отваря в Google Карти">ул. „Рафаил Попов“ 20, 9703 Шумен</a>
         </div>
         <div class="contact__row">
           <span class="contact__rowlabel">Социални мрежи</span>
@@ -488,6 +489,7 @@
               <li><a href="portfolio.html">Портфолио</a></li>
               <li><a href="#reviews">Отзиви</a></li>
               <li><a href="#faq">Въпроси</a></li>
+              <li><a href="#contact">Контакти</a></li>
               <li><a href="#booking">Запази час</a></li>
             </ul>
           </nav>
@@ -501,7 +503,7 @@
             </ul>
           </div>
           <div>
-            <h3 class="foot__h3">Последвай ни</h3>
+            <h3 class="foot__h3">Връзка</h3>
             <div class="foot__socials">
               <a href="https://wa.me/359896146141" target="_blank" rel="noopener" aria-label="WhatsApp, 089 614 6141"><svg class="ico"><use href="#i-message-circle"/></svg></a>
               <a href="https://www.instagram.com/cortethename/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
@@ -559,6 +561,9 @@
   </div>
 </header>
 <button type="button" class="totop" id="totop" aria-label="Нагоре" data-cursor="Нагоре"><svg class="ico ico--20"><use href="#i-arrow-up"/></svg></button>
+<!-- Phones: one "Запази час" pill, bottom right, from the end of the hero on
+     (peek-nav.js shows it; hidden over booking, the footer and the menu). -->
+<a href="#booking" class="pill pill--primary bookfab" id="bookfab">Запази час</a>
 
 <!-- ==========================================================================
      0.8 FULLSCREEN MENU OVERLAY
@@ -566,6 +571,11 @@
 <div class="menuov" id="menu-overlay" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <div class="menuov__top">
     <a href="#page" class="menuov__mark" data-menu-link aria-label="Corté Studio, към началната страница">CORT<span class="wordmark__accent">É</span></a>
+    <!-- phones: BG/EN lives here, not in the peek bar (phone audit PUX-08) -->
+    <div class="langswitch menuov__lang" aria-label="Език / Language">
+      <button type="button" class="langswitch__btn is-active" aria-current="true">BG</button>
+      <button type="button" class="langswitch__btn">EN</button>
+    </div>
     <button type="button" class="menuov__close" aria-label="Затвори" data-menu-close><span></span><span></span></button>
   </div>
   <div class="menuov__grid">
@@ -616,19 +626,19 @@
   <div class="intro__ground" id="intro-ground"></div>
 </div>
 
-<script src="assets/gsap.min.js?v=1219a"></script>
+<script src="assets/gsap.min.js?v=1219c"></script>
 <!-- Lenis is not published on cdnjs, so the pinned 1.1.18 UMD build is
      vendored locally. Everything else that is remote comes from cdnjs. -->
-<script src="assets/lenis.min.js?v=1219a"></script>
-<script src="hero-seq.js?v=1219a"></script>
-<script src="script-v2.js?v=1219a"></script>
-<script src="booking-data.js?v=1219a"></script>
-<script src="booking-shared.js?v=1219a"></script>
-<script src="booking-a.js?v=1219a"></script>
-<script src="team-bg.js?v=1219a"></script>
-<script src="hero-mob.js?v=1219a"></script>
-<script src="peek-nav.js?v=1219a"></script>
-<script src="clipper-progress.js?v=1219a"></script>
-<script src="big-snip.js?v=1219a"></script>
+<script src="assets/lenis.min.js?v=1219c"></script>
+<script src="hero-seq.js?v=1219c"></script>
+<script src="script-v2.js?v=1219c"></script>
+<script src="booking-data.js?v=1219c"></script>
+<script src="booking-shared.js?v=1219c"></script>
+<script src="booking-a.js?v=1219c"></script>
+<script src="team-bg.js?v=1219c"></script>
+<script src="hero-mob.js?v=1219c"></script>
+<script src="peek-nav.js?v=1219c"></script>
+<script src="clipper-progress.js?v=1219c"></script>
+<script src="big-snip.js?v=1219c"></script>
 </body>
 </html>

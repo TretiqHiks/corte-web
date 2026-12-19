@@ -63,6 +63,11 @@ test('validPhone', () => {
   const B = fresh(MON);
   ['0888 123 456', '+359 88 812 3456', '+44 7700 900123', '(089) 614-6141'].forEach((p) => assert.equal(B.validPhone(p), true, p));
   ['123', '0288123456', 'abc', ''].forEach((p) => assert.equal(B.validPhone(p), false, p));
+  /* PUX-19: international "00" prefix, as saved in contacts */
+  ['00359888123456', '00359 888 123 456', '0044 7700 900123'].forEach((p) => assert.equal(B.validPhone(p), true, p));
+  ['0035928123456', '00'].forEach((p) => assert.equal(B.validPhone(p), false, p));
+  assert.equal(B.normPhone('00359 888 123 456'), '+359888123456');
+  assert.equal(B.normPhone('0888 123 456'), '0888123456');
 });
 
 test('memory', () => {

@@ -7,6 +7,10 @@
   var DL = ['неделя', 'понеделник', 'вторник', 'сряда', 'четвъртък', 'петък', 'събота'];
   var WHATSAPP = 'https://wa.me/359896146141';
   var TEL = 'tel:+359896146141';
+  var TEL_TEXT = '089\u00a0614\u00a06141';   /* never split across lines (PVIS-06) */
+  /* "· 12 €" as one unbreakable piece, so a narrow line never strands the € or the dot (PUX-17, PVIS-06) */
+  function eur(n) { return n + '\u00a0€'; }
+  function priceTail(n) { return ' <span class="bk-price">·\u00a0' + eur(n) + '</span>'; }
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function hm(m) { return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); }
@@ -66,7 +70,7 @@
   }
 
   function summaryLine(st, svc) {
-    return dayShort(st.day) + ' в ' + hm(st.start) + ' · ' + svc.name + (st.wash ? ' + измиване' : '') + ' · ' + svc.price + ' €';
+    return dayShort(st.day) + ' в ' + hm(st.start) + ' · ' + svc.name + (st.wash ? ' + измиване' : '') + ' ·\u00a0' + eur(svc.price);
   }
 
   /* field errors: shown on blur (phone) or after a tap on "Запази" with something missing (both) */
@@ -90,19 +94,20 @@
       '<p class="bk-hint" id="bk-name-hint" aria-live="polite">' + ne + '</p>' +
       '<label class="bk-fl" for="bk-phone">Телефон</label><input class="bk-inp" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" required aria-required="true" value="' + esc(st.phone) + '"' +
       (pe ? ' aria-invalid="true"' : '') + ' aria-describedby="bk-hint">' +
-      '<p class="bk-hint" id="bk-hint" aria-live="polite">' + pe + '</p></div>' +
-      '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="privacy.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p>' +
-      '<div class="bk-ts-slot"></div>' +
-      '<button type="submit" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (st.busy ? ' aria-disabled="true"' : '') + '>' + label + '</button></form>';
-    if (st.error === 'failed') h += '<p class="bk-err" role="alert" tabindex="-1">Нещо се обърка. Опитай пак или ми пиши във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.</p>';
-    if (st.error === 'robot') h += '<p class="bk-err" role="alert" tabindex="-1">Не успяхме да потвърдим, че не си робот. Опитай пак или се обади на <a href="' + TEL + '">089 614 6141</a> и ще те запишем.</p>';
-    return h;
+      '<p class="bk-hint" id="bk-hint" aria-live="polite">' + pe + '</p></div>';
+    /* a failed submit says so right above the button, not under it at the screen edge (PUX-15) */
+    if (st.error === 'failed') h += '<p class="bk-err" role="alert" tabindex="-1">Нещо се обърка. Опитай пак, пиши ми във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a> или се обади на <a href="' + TEL + '">' + TEL_TEXT + '</a>.</p>';
+    if (st.error === 'robot') h += '<p class="bk-err" role="alert" tabindex="-1">Не успяхме да потвърдим, че не си робот. Опитай пак или се обади на <a href="' + TEL + '">' + TEL_TEXT + '</a> и ще те запишем.</p>';
+    /* consent under the button: the button is what has to fit in the first view (PUX-07) */
+    return h + '<div class="bk-ts-slot"></div>' +
+      '<button type="submit" class="bk-go' + (st.busy ? ' is-busy' : '') + '" id="bk-go"' + (st.busy ? ' aria-disabled="true"' : '') + '>' + label + '</button>' +
+      '<p class="bk-fine">Само за да ти напомня ден преди часа. Натискайки „Запази“, се съгласяваш с <a href="privacy.html" target="_blank" rel="noopener">политиката за поверителност</a>.</p></form>';
   }
 
   /* free times could not be loaded (live mode, API down): say so, never "пълно" */
   function slotsError() {
-    return '<div class="bk-fail" role="alert"><p>Не успяхме да заредим свободните часове. Обади се на 089 614 6141 и ще те запишем.</p>' +
-      '<a class="bk-call" href="' + TEL + '">Обади се: 089 614 6141</a>' +
+    return '<div class="bk-fail" role="alert"><p>Не успяхме да заредим свободните часове. Обади се на ' + TEL_TEXT + ' и ще те запишем.</p>' +
+      '<a class="bk-call" href="' + TEL + '">Обади се: ' + TEL_TEXT + '</a>' +
       '<button type="button" class="bk-retry" data-retry>Опитай пак</button></div>';
   }
   function slotsWait() { return '<p class="bk-wait bk-loading" role="status">Зареждам свободните часове…</p>'; }
@@ -114,10 +119,15 @@
       return '<button type="button" class="bk-bill__row is-edit" data-edit="' + edit + '"><span>' + k + '</span><i aria-hidden="true"></i><span>' + v +
         '</span><span class="bk-bill__e">Смени</span></button>';
     }
+    /* the free wash can be switched here too, not only before picking a service (PUX-05) */
+    function wash(on) {
+      return '<button type="button" class="bk-bill__row is-edit bk-bill__wash" data-wash aria-pressed="' + on + '"><span>' + (on ? 'Измиване' : '+ Измиване') +
+        '</span><i aria-hidden="true"></i><span>безплатно</span><span class="bk-bill__e">' + (on ? 'Махни' : 'Добави') + '</span></button>';
+    }
     return '<div class="bk-bill"><button type="button" class="bk-bill__when" data-edit="2"><span class="bk-bill__wt"><b>' + dayShort(st.day) + ' · ' + hm(st.start) + '</b>' +
       '<small>При ' + esc(barber.name) + ' · ' + (svc.dur < 60 ? svc.dur + ' мин' : '1 ч') + '</small></span><span class="bk-bill__e">Смени</span></button>' +
-      row(esc(svc.name), svc.price + ' €', 0) + (st.wash ? row('Измиване', 'безплатно') : '') + row('Барбер', esc(barber.name), 1) +
-      '<div class="bk-bill__tot"><span>Общо</span><span>' + svc.price + ' €</span></div><p class="bk-bill__note">Плащаш на място.</p></div>';
+      row(esc(svc.name), eur(svc.price), 0) + wash(st.wash) + row('Барбер', esc(barber.name), 1) +
+      '<div class="bk-bill__tot"><span>Общо</span><span>' + eur(svc.price) + '</span></div><p class="bk-bill__note">Плащаш на място.</p></div>';
   }
   function formReady(st) { return String(st.name || '').trim().length >= 2 && B.validPhone(st.phone); }
 
@@ -128,17 +138,17 @@
       '<p class="bk-card__say" tabindex="-1">„Ще те чакам ' + dayWord(d) + ' в ' + hm(m) + '.“</p></div><div class="bk-card__body">' +
       '<div class="bk-card__when">' + dayShort(d) + ' · ' + hm(m) + '</div>' +
       '<div class="bk-card__row"><span>Барбер</span><span>' + esc(barber.name) + '</span></div>' +
-      '<div class="bk-card__row"><span>Услуга</span><span>' + esc(svc.name) + (bk.wash ? ' + измиване' : '') + ' · ' + svc.price + ' €</span></div>' +
+      '<div class="bk-card__row"><span>Услуга</span><span>' + esc(svc.name) + (bk.wash ? ' + измиване' : '') + priceTail(svc.price) + '</span></div>' +
       '<div class="bk-card__row"><span>Адрес</span><span>' + esc(B.ADDRESS) + '</span></div>' +
       '<div class="bk-card__acts"><button type="button" data-ics>В календара</button>' +
       '<a href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Corté Studio, ' + B.ADDRESS) + '" target="_blank" rel="noopener">Упътване</a></div>' +
-      '<p class="bk-card__foot">Ако нещо се промени, пиши ми във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a> или звънни на <a href="' + TEL + '">089 614 6141</a>. Плащаш на място.</p>' +
+      '<p class="bk-card__foot">Ако нещо се промени, пиши ми във <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a> или звънни на <a href="' + TEL + '">' + TEL_TEXT + '</a>. Плащаш на място.</p>' +
       '<button type="button" class="bk-link" data-again>Нова резервация</button></div></div>';
   }
 
   function rebookCard(last, barber, svc) {
     return '<div class="bk-rebook"><img src="' + esc(barber.img) + '" alt=""><div class="bk-rebook__t">Пак при ' + esc(barber.short) + ', ' +
-      esc(svc.name.toLowerCase()) + (last.wash ? ' и измиване' : '') + '?<small>Като миналия път · ' + svc.price + ' € · ' + (svc.dur < 60 ? svc.dur + ' мин' : '1 ч') + '</small>' +
+      esc(svc.name.toLowerCase()) + (last.wash ? ' и измиване' : '') + '?<small>Като миналия път ·\u00a0' + eur(svc.price) + ' ·\u00a0' + (svc.dur < 60 ? svc.dur + '\u00a0мин' : '1\u00a0ч') + '</small>' +
       '<div class="bk-rebook__a"><button type="button" class="bk-yes" data-rebook-yes>Да</button>' +
       '<button type="button" class="bk-link" data-forget>Не си ти?</button></div></div></div>';
   }
@@ -155,6 +165,7 @@
     daysRow: daysRow, timeChips: timeChips, nudge: nudge, form: form, bill: bill, formReady: formReady,
     nameErr: nameErr, phoneErr: phoneErr, slotsError: slotsError, slotsWait: slotsWait,
     card: card, rebookCard: rebookCard, downloadIcs: downloadIcs, summaryLine: summaryLine,
+    eur: eur, priceTail: priceTail,
     HORIZON: 14, WHATSAPP: WHATSAPP, TEL: TEL
   };
 })();

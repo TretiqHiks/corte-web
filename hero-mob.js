@@ -13,6 +13,14 @@
     v.removeAttribute('preload');
     return;
   }
+  /* No playable source (codec unsupported, clip failed to load): show the
+     lit last frame instead of the dark first one (phone audit PVIS-14).
+     A blocked autoplay (iOS Low Power Mode) is handled in start(). */
+  function lit() { v.poster = LAST; }
+  var srcs = v.querySelectorAll('source');
+  if (srcs.length) srcs[srcs.length - 1].addEventListener('error', lit);
+  v.addEventListener('error', lit);
+  if (v.preload !== 'none' && v.networkState === 3) lit();   /* failed before this ran */
   var started = false;
   function start() {
     if (started || !v.offsetWidth) return;   /* desktop layout: not shown */

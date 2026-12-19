@@ -191,7 +191,7 @@
     var h = '', s = svc();
     if (st.step === 3) return '';   /* the bill on the last step shows all of it */
     if (st.step > 0 && s) h += '<button type="button" class="bk-dl" data-edit="0"><span class="bk-dl__k">Услуга</span><span class="bk-dl__v">' +
-      esc(s.name) + (st.wash ? ' + измиване' : '') + ' · ' + s.price + ' €</span><span class="bk-dl__e">Смени</span></button>';
+      esc(s.name) + (st.wash ? ' + измиване' : '') + U.priceTail(s.price) + '</span><span class="bk-dl__e">Смени</span></button>';
     if ((st.step > 1 || st.step === 0) && st.barberId) h += '<button type="button" class="bk-dl" data-edit="1"><span class="bk-dl__k">Барбер</span><img src="' + esc(bar().img) + '" alt=""><span class="bk-dl__v">' +
       esc(bar().name) + '</span><span class="bk-dl__e">Смени</span></button>';
     if (st.step > 2 && st.start >= 0) h += '<button type="button" class="bk-dl" data-edit="2"><span class="bk-dl__k">Кога</span><span class="bk-dl__v">' +
@@ -204,12 +204,12 @@
     if (st.step === 0) {
       if (st.rebook && !st.serviceId) {
         var rs = B.service(st.rebook.serviceId), rb = B.barber(st.rebook.barberId);
-        h += U.rebookCard(st.rebook, rb, rs) + '<p class="bk-or">Или избери друго</p>';
+        h += U.rebookCard(st.rebook, rb, rs) + '<p class="bk-or">Или избери друго:</p>';
       }
       h += '<div class="bk-svc">' + SERVICES.map(function (s) {
         return '<button type="button" class="bk-svc__row" data-service="' + s.id + '" aria-pressed="' + (st.serviceId === s.id) + '"><span class="bk-svc__n">' +
           esc(s.name) + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</span><span class="bk-svc__d">' +
-          (s.dur < 60 ? s.dur + ' мин' : '1 ч') + '</span><span class="bk-svc__p">' + s.price + ' €</span></button>';
+          (s.dur < 60 ? s.dur + '\u00a0мин' : '1\u00a0ч') + '</span><span class="bk-svc__p">' + U.eur(s.price) + '</span></button>';
       }).join('') + '</div><button type="button" class="bk-wash" data-wash aria-pressed="' + st.wash + '"><i aria-hidden="true">' +
         (st.wash ? '✓' : '') + '</i> Добави измиване (безплатно)</button>';
     } else if (st.slotErr && slotsMissing()) {
@@ -273,6 +273,8 @@
       if (animate && !REDUCED) heightEnd(h0);
       var say = root.querySelector('.bk-card__say');
       if (say) say.focus({ preventScroll: true });
+      var ct = root.getBoundingClientRect().top;      /* after a long bill the card can start above the screen */
+      if (ct < 0) window.scrollBy(0, ct - 90);
       live.textContent = 'Записан си. ' + say.textContent;
       return;
     }
@@ -331,7 +333,15 @@
     if (prev && changed) runClip(prev, -1);             /* the one you left rewinds from where he is */
     runClip(id, 1, function () { later(function () { loadSlots().then(function () { if (st.barberId !== id) return; fitDayAndTime(); go(nextStep()); }); }, AFTER_CLIP); });
   }
-  function focusErr() { var e = root.querySelector('.bk-err'); if (e) e.focus({ preventScroll: false }); }
+  /* the message sits right above "Запази": bring both into view, not just the message at the screen edge (PUX-15) */
+  function focusErr() {
+    var e = root.querySelector('.bk-err'), g = document.getElementById('bk-go');
+    if (!e) return;
+    e.focus({ preventScroll: true });
+    var top = e.getBoundingClientRect().top, bottom = g ? g.getBoundingClientRect().bottom : e.getBoundingClientRect().bottom;
+    if (bottom > window.innerHeight - 16) window.scrollBy(0, Math.min(top - 90, bottom - window.innerHeight + 24));
+    else if (top < 90) window.scrollBy(0, top - 90);
+  }
   function submit() {
     if (st.busy || st.start < 0) return;
     if (!U.formReady(st)) {                            /* the button stays enabled: say what is missing, under each field */
@@ -346,7 +356,7 @@
     var noToken = false;
     tsToken().then(function (token) {
       noToken = B.LIVE && !token;
-      return B.submitBooking({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, start: start, name: st.name.trim(), phone: st.phone.trim(),
+      return B.submitBooking({ serviceId: st.serviceId, wash: st.wash, barberId: st.barberId, start: start, name: st.name.trim(), phone: B.normPhone(st.phone.trim()),
         ts: token, hp: hp, elapsed: Date.now() - T0 });
     })
       .then(function (r) {
@@ -404,7 +414,14 @@
       });
     }
   });
-  /* Enter in a field, the phone keyboard's "send" key and the button all land here */
+  /* the name field's "next" key moves to the phone field; it must not submit and flag the empty phone red (PUX-06) */
+  root.addEventListener('keydown', function (e) {
+    if (e.target.id !== 'bk-name' || e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    var ph = document.getElementById('bk-phone');
+    if (ph) ph.focus();
+  });
+  /* Enter in the phone field, its keyboard's "send" key and the button all land here */
   root.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
   root.addEventListener('input', function (e) {
     if (e.target.id === 'bk-name') { st.name = e.target.value; if (st.tried) hint('bk-name', 'bk-name-hint', U.nameErr(st)); }
