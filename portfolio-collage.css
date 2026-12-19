@@ -17,10 +17,11 @@
   margin: 0; z-index: 0; pointer-events: none; white-space: nowrap;
   font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
   font-size: 13cqw; line-height: 1; letter-spacing: -.02em;
-  color: transparent; -webkit-text-stroke: 1px rgba(237, 234, 225, .22);
+  /* filled, not outlined (owner 2026-12-19: the outline was barely visible) */
+  color: var(--corte-text); opacity: .9;
   transform: translate3d(0, var(--py, 0px), 0);
 }
-.pcoll__word--red { -webkit-text-stroke-color: rgba(200, 16, 30, .55); }
+.pcoll__word--red { color: var(--corte-red-bright); opacity: 1; }
 
 .pcoll__item {
   position: absolute; z-index: 1;
@@ -44,7 +45,7 @@
 .pcoll__num {
   position: absolute; z-index: 2; top: 0; left: 0; transform: translate(-28%, -46%);
   font-family: var(--corte-font-heading); font-weight: 900; font-size: clamp(44px, 6cqw, 96px); line-height: 1;
-  color: transparent; -webkit-text-stroke: 1.5px var(--corte-text); pointer-events: none;
+  color: var(--corte-text); pointer-events: none;   /* filled, like the words */
   transition: color 500ms ease-out;
 }
 .pcoll__name {
@@ -96,7 +97,7 @@
   .pcoll { padding: 8px 24px 24px; }
   .pcoll__stage { --stage-h: 1030; }
   .pcoll__word { font-size: 21cqw; }
-  .pcoll__num { font-size: 15cqw; -webkit-text-stroke-width: 1px; }
+  .pcoll__num { font-size: 15cqw; }
   .pcoll__name { font-size: 18px; margin-top: 10px; }
   .pcoll [data-i="1"] { --x: 8;  --y: 8;   --w: 78; --r: 0; }
   .pcoll [data-i="2"] { --x: 34; --y: 180; --w: 62; --r: 2; }
