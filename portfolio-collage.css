@@ -1,0 +1,117 @@
+/* Portfolio collage (portfolio.html, owner ask 2026-12-19: "not so even, artsy").
+   An uneven, overlapping composition: every photo is placed by hand in units of
+   the collage's own width (cqw), so the layout scales as one picture. Big outlined
+   italic words sit behind the photos; each cut carries an outlined number and its
+   name. Photos are black and white until hovered (desktop) or centred on screen
+   (touch), then go to colour. Positions: --x --y --w (cqw), --r (deg), --s (parallax). */
+.pcoll {
+  position: relative; max-width: 1440px; margin: 0 auto; padding: 24px 48px 40px;
+}
+.pcoll__stage {
+  position: relative; container-type: inline-size;
+  aspect-ratio: 100 / var(--stage-h, 170);   /* height in units of its own width */
+}
+
+.pcoll__word {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 100% / var(--stage-h, 170));
+  margin: 0; z-index: 0; pointer-events: none; white-space: nowrap;
+  font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
+  font-size: 13cqw; line-height: 1; letter-spacing: -.02em;
+  color: transparent; -webkit-text-stroke: 1px rgba(237, 234, 225, .22);
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+.pcoll__word--red { -webkit-text-stroke-color: rgba(200, 16, 30, .55); }
+
+.pcoll__item {
+  position: absolute; z-index: 1;
+  left: calc(var(--x) * 1%); top: calc(var(--y) * 100% / var(--stage-h, 170)); width: calc(var(--w) * 1%);
+  margin: 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: inherit;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(calc(var(--r, 0) * 1deg));
+  transition: transform 700ms var(--corte-ease-blade), opacity 900ms ease-out;
+  will-change: transform;
+}
+.pcoll__frame {
+  position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--corte-radius-frame); background: var(--corte-void);
+  box-shadow: 0 24px 60px rgba(4, 3, 3, .55), 0 0 0 1px rgba(237, 234, 225, .08);
+}
+.pcoll__frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%;
+  filter: grayscale(1) contrast(1.12) brightness(.92);
+  transform: scale(1.02);
+  transition: filter 700ms ease-out, transform 1200ms var(--corte-ease-blade);
+}
+.pcoll__num {
+  position: absolute; z-index: 2; top: 0; left: 0; transform: translate(-28%, -46%);
+  font-family: var(--corte-font-heading); font-weight: 900; font-size: clamp(44px, 6cqw, 96px); line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--corte-text); pointer-events: none;
+  transition: color 500ms ease-out;
+}
+.pcoll__name {
+  display: block; margin-top: 12px;
+  font-family: var(--corte-font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(18px, 1.7cqw, 26px); line-height: 1.2; color: var(--corte-text);
+}
+.pcoll__name::before {
+  content: ""; display: inline-block; width: 28px; height: 2px; margin: 0 10px 0 0; vertical-align: middle;
+  background: var(--corte-red-bright); transform-origin: left; transform: scaleX(.4);
+  transition: transform 500ms var(--corte-ease-blade);
+}
+
+/* colour on: hover (mouse), keyboard focus, or centred on a touch screen (.is-live from JS) */
+.pcoll__item.is-live .pcoll__frame img,
+.pcoll__item:focus-visible .pcoll__frame img { filter: none; transform: scale(1.06); }
+.pcoll__item.is-live .pcoll__num { color: var(--corte-text); }
+.pcoll__item.is-live .pcoll__name::before { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .pcoll__item:hover { z-index: 5; transform: translate3d(0, var(--py, 0px), 0) rotate(0deg) scale(1.03); }
+  .pcoll__item:hover .pcoll__frame img { filter: none; transform: scale(1.06); }
+  .pcoll__item:hover .pcoll__num { color: var(--corte-text); }
+  .pcoll__item:hover .pcoll__name::before { transform: none; }
+}
+.pcoll__item:focus-visible { outline: none; }
+.pcoll__item:focus-visible .pcoll__frame { outline: 2px solid var(--corte-text); outline-offset: 4px; }
+
+/* entrance: rises into place the first time it comes into view */
+.pcoll.js .pcoll__item:not(.is-in) { opacity: 0; }
+.pcoll.js .pcoll__item:not(.is-in) .pcoll__frame img { transform: scale(1.18); }
+
+/* ---- desktop / tablet composition. Photos may overlap other photos at the
+   corners, never another cut's name. Units are % of the stage width. ---- */
+.pcoll__stage { --stage-h: 202; }
+.pcoll [data-i="1"] { --x: 3;  --y: 4;   --w: 38; --r: 0; }
+.pcoll [data-i="2"] { --x: 56; --y: 16;  --w: 28; --r: 2; }
+.pcoll [data-i="3"] { --x: 40; --y: 62;  --w: 20; --r: -3; }
+.pcoll [data-i="4"] { --x: 70; --y: 64;  --w: 26; --r: 0; }
+.pcoll [data-i="5"] { --x: 6;  --y: 106; --w: 28; --r: -1.5; }
+.pcoll [data-i="6"] { --x: 40; --y: 116; --w: 24; --r: 0; }
+.pcoll [data-i="7"] { --x: 72; --y: 110; --w: 18; --r: 3; }
+.pcoll [data-i="8"] { --x: 14; --y: 154; --w: 30; --r: 0; }
+.pcoll [data-w="1"] { --x: 44; --y: 0; }
+.pcoll [data-w="2"] { --x: 4;  --y: 88; }
+.pcoll [data-w="3"] { --x: 50; --y: 166; }
+
+/* ---- phones: a tall staggered column, corners overlapping, never even ---- */
+@media (max-width: 767px) {
+  .pcoll { padding: 8px 24px 24px; }
+  .pcoll__stage { --stage-h: 880; }
+  .pcoll__word { font-size: 21cqw; }
+  .pcoll__num { font-size: 15cqw; -webkit-text-stroke-width: 1px; }
+  .pcoll__name { font-size: 18px; margin-top: 10px; }
+  .pcoll [data-i="1"] { --x: 8;  --y: 8;   --w: 78; --r: 0; }
+  .pcoll [data-i="2"] { --x: 34; --y: 150; --w: 62; --r: 2; }
+  .pcoll [data-i="3"] { --x: 4;  --y: 264; --w: 52; --r: -3; }
+  .pcoll [data-i="4"] { --x: 30; --y: 350; --w: 66; --r: 0; }
+  .pcoll [data-i="5"] { --x: 2;  --y: 480; --w: 58; --r: -1.5; }
+  .pcoll [data-i="6"] { --x: 44; --y: 584; --w: 52; --r: 1.5; }
+  .pcoll [data-i="7"] { --x: 6;  --y: 676; --w: 48; --r: 3; }
+  .pcoll [data-i="8"] { --x: 40; --y: 756; --w: 56; --r: 0; }
+  .pcoll [data-w="1"] { --x: 0;  --y: 126; }
+  .pcoll [data-w="2"] { --x: 4;  --y: 456; }
+  .pcoll [data-w="3"] { --x: 2;  --y: 852; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcoll__item, .pcoll__frame img, .pcoll__num, .pcoll__name::before { transition: none; }
+  .pcoll.js .pcoll__item:not(.is-in) { opacity: 1; }
+}

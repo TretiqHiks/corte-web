@@ -32,7 +32,7 @@ BUNDLES = {
     'portfolio.bundle.css': [
         'assets/fonts.css', 'styles.css', 'interior.css', 'portfolio-v2.css',
         'type-scale.css', 'layout-tighten.css', 'mobile-fixes.css',
-        'phone-fixes.css',
+        'phone-fixes.css', 'portfolio-collage.css',
     ],
     'privacy.bundle.css': [
         'assets/fonts.css', 'styles.css', 'interior.css', 'prose.css',

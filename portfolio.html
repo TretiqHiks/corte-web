@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/corte-logo.png" type="image/png">
 <!-- Cyrillic type set, per brand/cyrillic-type-contract.md. Bodoni Moda is
      loaded for the Latin CORTÉ wordmark only; it carries no Cyrillic. -->
-<link rel="stylesheet" href="portfolio.bundle.css?v=1219c">
+<link rel="stylesheet" href="portfolio.bundle.css?v=1219d">
 <!-- JSON-LD stripped, not reskinned. See INTERIOR-CONTRACT.md section 8. -->
 </head>
 <body>
@@ -70,41 +70,55 @@
          grey slab. Replace with commissioned photography, never with an
          upscale of something smaller.
          ================================================================== -->
-    <!-- Gallery. Masonry columns: 3 on desktop, 2 on phones.
-         The shop's own work (r01-r08, from the owner 2026-12-19), cropped 3:4. -->
-    <section class="pgal" aria-label="Портфолио">
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Мълет с бърст фейд" aria-label="Виж, Мълет с бърст фейд" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r06.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r06-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r06-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r06.webp 1156w" sizes="(min-width: 1024px) 30vw, 45vw" width="1156" height="1541" alt="Мълет с бърст фейд" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Мълет с бърст фейд</span>
+    <!-- Gallery: an uneven, overlapping collage (owner: "not so even, artsy").
+         The shop's own work (r01-r08, from the owner 2026-12-19), cropped 3:4.
+         Placement lives in portfolio-collage.css; parallax + colour-on-centre in portfolio-collage.js. -->
+    <section class="pcoll" aria-label="Портфолио">
+      <div class="pcoll__stage">
+        <p class="pcoll__word" data-w="1" data-speed="0.18" aria-hidden="true">Детайл.</p>
+        <p class="pcoll__word pcoll__word--red" data-w="2" data-speed="-0.15" aria-hidden="true">Текстура.</p>
+        <p class="pcoll__word" data-w="3" data-speed="0.2" aria-hidden="true">Линия.</p>
+        <button type="button" class="pcoll__item" data-i="1" data-speed="-0.06" data-lightbox-item data-lb-caption="Мълет с бърст фейд" aria-label="Виж, Мълет с бърст фейд" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r06.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r06-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r06-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r06.webp 1156w" sizes="(min-width: 768px) 40vw, 80vw" width="1156" height="1541" alt="Мълет с бърст фейд" loading="eager" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">01</span>
+          <span class="pcoll__name">Мълет с бърст фейд</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Скин фейд и брада" aria-label="Виж, Скин фейд и брада" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r03.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r03-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r03-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r03.webp 900w" sizes="(min-width: 1024px) 30vw, 45vw" width="900" height="1200" alt="Скин фейд и брада" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Скин фейд и брада</span>
+        <button type="button" class="pcoll__item" data-i="2" data-speed="0.1" data-lightbox-item data-lb-caption="Скин фейд и брада" aria-label="Виж, Скин фейд и брада" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r03.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r03-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r03-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r03.webp 900w" sizes="(min-width: 768px) 40vw, 80vw" width="900" height="1200" alt="Скин фейд и брада" loading="eager" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">02</span>
+          <span class="pcoll__name">Скин фейд и брада</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Къдрав бретон, лоу тейпър" aria-label="Виж, Къдрав бретон, лоу тейпър" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r08.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r08-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r08-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r08.webp 1000w" sizes="(min-width: 1024px) 30vw, 45vw" width="1000" height="1333" alt="Къдрав бретон, лоу тейпър" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Къдрав бретон, лоу тейпър</span>
+        <button type="button" class="pcoll__item" data-i="3" data-speed="-0.12" data-lightbox-item data-lb-caption="Дроп фейд" aria-label="Виж, Дроп фейд" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r04.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r04-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r04-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r04.webp 1000w" sizes="(min-width: 768px) 40vw, 80vw" width="1000" height="1333" alt="Дроп фейд" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">03</span>
+          <span class="pcoll__name">Дроп фейд</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Дроп фейд" aria-label="Виж, Дроп фейд" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r04.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r04-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r04-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r04.webp 1000w" sizes="(min-width: 1024px) 30vw, 45vw" width="1000" height="1333" alt="Дроп фейд" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Дроп фейд</span>
+        <button type="button" class="pcoll__item" data-i="4" data-speed="0.05" data-lightbox-item data-lb-caption="Къдрав бретон, лоу тейпър" aria-label="Виж, Къдрав бретон, лоу тейпър" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r08.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r08-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r08-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r08.webp 1000w" sizes="(min-width: 768px) 40vw, 80vw" width="1000" height="1333" alt="Къдрав бретон, лоу тейпър" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">04</span>
+          <span class="pcoll__name">Къдрав бретон, лоу тейпър</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Текстуриран връх, тейпър" aria-label="Виж, Текстуриран връх, тейпър" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r01.webp 900w" sizes="(min-width: 1024px) 30vw, 45vw" width="900" height="1200" alt="Текстуриран връх, тейпър" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Текстуриран връх, тейпър</span>
+        <button type="button" class="pcoll__item" data-i="5" data-speed="0.12" data-lightbox-item data-lb-caption="Текстуриран връх, тейпър" aria-label="Виж, Текстуриран връх, тейпър" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r01.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r01-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r01-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r01.webp 900w" sizes="(min-width: 768px) 40vw, 80vw" width="900" height="1200" alt="Текстуриран връх, тейпър" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">05</span>
+          <span class="pcoll__name">Текстуриран връх, тейпър</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Бъз кът, фейд и брада" aria-label="Виж, Бъз кът, фейд и брада" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r05.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r05-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r05-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r05.webp 900w" sizes="(min-width: 1024px) 30vw, 45vw" width="900" height="1200" alt="Бъз кът, фейд и брада" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Бъз кът, фейд и брада</span>
+        <button type="button" class="pcoll__item" data-i="6" data-speed="-0.04" data-lightbox-item data-lb-caption="Бъз кът, фейд и брада" aria-label="Виж, Бъз кът, фейд и брада" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r05.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r05-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r05-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r05.webp 900w" sizes="(min-width: 768px) 40vw, 80vw" width="900" height="1200" alt="Бъз кът, фейд и брада" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">06</span>
+          <span class="pcoll__name">Бъз кът, фейд и брада</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Мид фейд с бретон" aria-label="Виж, Мид фейд с бретон" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r02.webp 950w" sizes="(min-width: 1024px) 30vw, 45vw" width="950" height="1267" alt="Мид фейд с бретон" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Мид фейд с бретон</span>
+        <button type="button" class="pcoll__item" data-i="7" data-speed="0.14" data-lightbox-item data-lb-caption="Мид фейд с бретон" aria-label="Виж, Мид фейд с бретон" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r02.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r02-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r02-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r02.webp 950w" sizes="(min-width: 768px) 40vw, 80vw" width="950" height="1267" alt="Мид фейд с бретон" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">07</span>
+          <span class="pcoll__name">Мид фейд с бретон</span>
         </button>
-        <button type="button" class="pgal__item corte-photo" data-lightbox-item data-lb-caption="Къдрав връх, тейпър" aria-label="Виж, Къдрав връх, тейпър" data-cursor="Виж" data-cursor-invert="true">
-          <img src="https://corte-studio.b-cdn.net/assets/portfolio/r07.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r07-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r07-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r07.webp 860w" sizes="(min-width: 1024px) 30vw, 45vw" width="860" height="1147" alt="Къдрав връх, тейпър" loading="lazy" decoding="async">
-          <span class="pgal__cap" aria-hidden="true">Къдрав връх, тейпър</span>
+        <button type="button" class="pcoll__item" data-i="8" data-speed="-0.08" data-lightbox-item data-lb-caption="Къдрав връх, тейпър" aria-label="Виж, Къдрав връх, тейпър" data-cursor="Виж" data-cursor-invert="true">
+          <span class="pcoll__frame"><img src="https://corte-studio.b-cdn.net/assets/portfolio/r07.webp" srcset="https://corte-studio.b-cdn.net/assets/portfolio/r07-480.webp 480w, https://corte-studio.b-cdn.net/assets/portfolio/r07-800.webp 800w, https://corte-studio.b-cdn.net/assets/portfolio/r07.webp 860w" sizes="(min-width: 768px) 40vw, 80vw" width="860" height="1147" alt="Къдрав връх, тейпър" loading="lazy" decoding="async"></span>
+          <span class="pcoll__num" aria-hidden="true">08</span>
+          <span class="pcoll__name">Къдрав връх, тейпър</span>
         </button>
+      </div>
     </section>
 
     <!-- ==================================================================
@@ -247,8 +261,9 @@
 <!-- Required stub, see INTERIOR-CONTRACT.md section 3. Do not add gsap here. -->
 <div class="intro" id="intro" aria-hidden="true"></div>
 
-<script src="assets/lenis.min.js?v=1219c"></script>
-<script src="script.js?v=1219c"></script>
-<script src="interior.js?v=1219c"></script>
+<script src="assets/lenis.min.js?v=1219d"></script>
+<script src="script.js?v=1219d"></script>
+<script src="interior.js?v=1219d"></script>
+<script src="portfolio-collage.js?v=1219d"></script>
 </body>
 </html>
