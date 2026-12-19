@@ -39,7 +39,7 @@
         var py = parseFloat(el.style.getPropertyValue('--py')) || 0;
         var c = r.top - py + r.height / 2 - mid;
         /* photos drift less than the words, and less again on phones */
-        var k = el.classList.contains('pcoll__item') ? (touch ? 0.3 : 0.6) : (touch ? 0.5 : 1);
+        var k = el.classList.contains('pcoll__item') ? (touch ? 0.12 : 0.25) : (touch ? 0.5 : 1);
         el.style.setProperty('--py', (-c * k * parseFloat(el.getAttribute('data-speed'))).toFixed(1) + 'px');
       }
     }

@@ -262,3 +262,17 @@
   .lightbox__frame { height: 62vh; }
 }
 @media (max-width: 374px) { .rev__ratingtext { white-space: nowrap; letter-spacing: .5px; } }
+
+/* Desktop header controls a size up (owner 2026-12-19: "nav buttons a bit too small on desktop").
+   Applies to the landing hero header, the scroll-up peek bar and the interior page header. */
+@media (min-width: 1024px) {
+  .burger, .burger--sm, .ihead__btn, .ihead .burger, .peek .burger, .peek__tel { width: 56px; height: 56px; }
+  .burger__bars { gap: 6px; }
+  .burger__bars span { width: 24px; height: 1.5px; }
+  .ihead__btn .ico, .peek__tel .ico { width: 22px; height: 22px; }
+  .langswitch { font-size: 15px; padding: 3px; }
+  .langswitch__btn { min-height: 48px; padding: 0 20px; }
+  .peek__book { min-height: 52px; padding: 0 28px; font-size: 15px; }
+  .peek__mark, .ihead__mark { font-size: 32px; }
+  .peek__right, .ihead__right { gap: 14px; }
+}
