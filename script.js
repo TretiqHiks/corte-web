@@ -763,7 +763,7 @@
         '<div class="priv__ctarow" style="justify-content:center;margin-top:20px">' +
         '<button type="button" class="pill pill--outline pill--xs" data-act="ics">Добави в календара</button>' +
         '<button type="button" class="pill pill--outline pill--xs" data-act="new">Нова резервация</button></div>' +
-        '<p class="book__note"><a class="form__link" href="#randevu">Управлявай резервацията</a></p></div>';
+        '<p class="book__note"><a class="form__link" href="#booking">Управлявай резервацията</a></p></div>';
     } else if (S.step === 0) {
       h = '<h2 class="book__h">Избери услуга</h2><p class="book__hint">Можеш да избереш повече от една услуга.</p><div class="book__opts">';
       SERVICES.forEach(function (s, i) {
@@ -813,7 +813,7 @@
         '<div class="form__field"><label class="form__label" for="b-phone">Телефон</label><input class="form__input" id="b-phone" inputmode="tel" value="' + esc(S.phone) + '"></div>' +
         '<div class="form__field"><label class="form__label" for="b-note">Бележка (по избор)</label><input class="form__input" id="b-note" value="' + esc(S.note) + '"></div>' +
         '<div class="form__consent"><input type="checkbox" class="consent-check" id="b-consent"' + (S.consent ? ' checked' : '') + '>' +
-        '<label for="b-consent" class="form__consent-text">Прочетох <a href="gizlilik.html" class="form__link" target="_blank" rel="noopener">Политиката за поверителност</a> и се съгласявам данните ми да бъдат обработени за целите на резервацията.</label></div>';
+        '<label for="b-consent" class="form__consent-text">Прочетох <a href="privacy.html" class="form__link" target="_blank" rel="noopener">Политиката за поверителност</a> и се съгласявам данните ми да бъдат обработени за целите на резервацията.</label></div>';
       if (S.name && S.phone && S.consent) {
         h += '<div style="border-top:1px solid var(--corte-hairline);padding-top:16px">' +
           '<h2 class="book__h" style="margin-bottom:8px">Потвърди телефона си</h2>' +
